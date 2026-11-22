@@ -48,7 +48,7 @@ export class NewDriverComponent  implements OnInit {
         lastname: new FormControl(this.driverValue?.lastname || '', [Validators.required]),
         email: new FormControl(this.driverValue?.email || '', [Validators.required, Validators.email]),
         password: new FormControl(this.driverValue?.password || 'password'),
-        phoneNum: new FormControl(this.driverValue?.phoneNbr || '', [Validators.required, Validators.pattern('^[0-9]*$')]),
+        phoneNbr: new FormControl(this.driverValue?.phoneNbr || '', [Validators.required, Validators.pattern('^[0-9]*$')]),
         dateOfBirth: new FormControl(this.driverValue?.birthDate || '', [Validators.required]),
         drivinglicenseNbr: new FormControl(this.driverValue?.drivinglicenseNbr || '', [Validators.required, Validators.pattern(/^\d{12}$/)]),
         drivingLicenseType: new FormControl(this.driverValue?.drivinglicenseType || '', [Validators.required]),
@@ -321,8 +321,8 @@ export class NewDriverComponent  implements OnInit {
     return `${prefix}${digits.slice(0, 2)}${digits.slice(2, 4)}${digits.slice(4, 6)}${digits.slice(6)}`;
   }
   onGeneratePhoneNumClick() {
-    const phoneNum= this.generateFrenchPhoneNumber();
-    this.driverForm.get('phoneNum')?.setValue(phoneNum);
+    const phoneNbr= this.generateFrenchPhoneNumber();
+    this.driverForm.get('phoneNbr')?.setValue(phoneNbr);
 
     const generatedIBAN = this.generateIBAN();
     this.driverForm.get('rib')?.setValue(generatedIBAN);

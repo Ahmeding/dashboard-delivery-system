@@ -169,12 +169,15 @@ jobs:
 
       # 3. Déployer avec Docker Compose (en LOCAL)
       - name: Set ENV variable and deploy
+        env:
+          EMAIL_HOSTNAME: ${{ secrets.EMAIL_HOSTNAME }}
+          EMAIL_USERNAME: ${{ secrets.EMAIL_USERNAME }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          INITIAL_ADMIN_EMAIL: ${{ secrets.INITIAL_ADMIN_EMAIL }}
+          INITIAL_ADMIN_PASSWORD: ${{ secrets.INITIAL_ADMIN_PASSWORD }}
+
         run: |
-          cd ci-cd
-          echo "EMAIL_HOSTNAME=${{secrets.EMAIL_HOSTNAME}}" > .env
-          echo "EMAIL_USERNAME=${{secrets.EMAIL_USERNAME}}" > .env
-          echo "EMAIL_PASSWORD=${{secrets.EMAIL_PASSWORD}}" > .env
-          
+          cd ci-cd         
           docker compose -f docker-compose.yml pull -q
           docker compose -f docker-compose.yml up -d
 

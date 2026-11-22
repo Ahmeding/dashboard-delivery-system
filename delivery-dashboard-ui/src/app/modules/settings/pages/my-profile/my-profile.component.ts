@@ -17,7 +17,7 @@ interface User {
   id: number;
   fullname: string;
   email: string;
-  phoneNum: string;
+  phoneNbr: string;
   role: string;
   enabled: boolean;
   accountLocked: boolean;
@@ -43,7 +43,7 @@ export class MyProfileComponent implements OnInit{
     id: 1,
     fullname: 'John Doe',
     email: 'john.doe@example.com',
-    phoneNum: '+1 (555) 123-4567',
+    phoneNbr: '+1 (555) 123-4567',
     role: 'ADMIN',
     enabled: true,
     accountLocked: false,
