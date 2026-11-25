@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DeliveryServiceValidator {
+
     public static List<String> validate(DeliveryServiceRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

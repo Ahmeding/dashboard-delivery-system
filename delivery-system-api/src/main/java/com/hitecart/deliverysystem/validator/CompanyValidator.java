@@ -10,6 +10,7 @@ import java.util.List;
 public class CompanyValidator {
     public static List<String> validate(CompanyRequest request){
         List<String> errors= new ArrayList<>();
+
         if (request == null) {
             errors.add("Please provide the company name!");
             errors.add("Please provide the company phone number!");

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SignupRequestValidator {
+
     public static List<String> validate(SignupRequest signupRequest){
         List<String> errors= new ArrayList<>();
 

@@ -48,6 +48,7 @@ public class ClientValidator {
         return errors;
     }
 
+
     public static List<String> validate(ClientUpdateRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

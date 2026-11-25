@@ -41,32 +41,6 @@ public class AuthentificationServiceImpl implements AuthentificationService{
     private final UserMapper userMapper;
 
 
-    @Override
-    public UserResponse signup(SignupRequest request) {
-        var userRole = roleRepository.findByName(RoleType.ROLE_USER)
-                .orElseThrow(()->new IllegalStateException("ROLE USER was not initialized"));
-        checkDto(request,
-                "User n'est valid",
-                "l'utilisateur n'est pas valid");
-
-            Integer createdBy=-1;
-        if(userRepository.findAll().isEmpty()){
-            createdBy=0;
-        }
-
-
-        var userToRegister = User.builder()
-                .lastname(request.getLastName())
-                .firstname(request.getFirstName())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .accountLocked(false)
-                .enabled(true)
-                .roles(List.of(userRole))
-                .createdBy(createdBy)
-                .build();
-        return userMapper.toResponse(userRepository.save(userToRegister));
-    }
 
     @Override
     public JwtAuthenticationResponse signin(SigninRequest signinRequest) {

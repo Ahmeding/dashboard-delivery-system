@@ -9,6 +9,7 @@ import java.util.List;
 
 public class DeliveryPointContactValidator {
 
+
     public static List<String> validate(DeliveryPointContactRequest deliveryPointContactRequest) {
         List<String> errors = new ArrayList<>();
 

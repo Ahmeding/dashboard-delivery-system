@@ -107,15 +107,15 @@ public class DriverServiceImpl implements DriverService {
         checkDuplicatUser(driverToSave, userRepository);
 
 
-        var usertRole = roleRepository.findByName(RoleType.ROLE_USER)
+        var driverRole = roleRepository.findByName(RoleType.ROLE_DRIVER)
                 .orElseThrow(() -> new IllegalStateException("ROLE USER was not initialized"));
 
 
         driverToSave.setFirstname(capitalizeFirstLetter(request.firstname()));
         driverToSave.setLastname(capitalizeFirstLetter(request.lastname()));
-        driverToSave.setEmail(request.lastname().toLowerCase());
+        driverToSave.setEmail(request.email().toLowerCase());
         driverToSave.setPassword(passwordEncoder.encode(request.password()));
-        driverToSave.setRoles(List.of(usertRole));
+        driverToSave.setRoles(List.of(driverRole));
 
         EmploymentContract employmentContractToSave = EmploymentContract.builder()
                 .contractType(ContractType.CDD)

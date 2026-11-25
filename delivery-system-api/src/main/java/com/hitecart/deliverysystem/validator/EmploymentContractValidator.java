@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EmploymentContractValidator {
+
     public static List<String> validate(EmploymentContractRequest request){
         List<String> errors= new ArrayList<>();
         if (request == null) {

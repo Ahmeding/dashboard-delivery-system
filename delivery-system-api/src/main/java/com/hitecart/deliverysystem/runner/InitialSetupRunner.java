@@ -63,9 +63,14 @@ public class InitialSetupRunner implements ApplicationRunner {
             return;
         }
 
-        Role adminRole = ensureRole(RoleType.ROLE_ADMIN);
-        ensureRole(RoleType.ROLE_USER);
+        Role adminRole =
+        ensureRole(RoleType.ROLE_ADMIN);
+        ensureRole(RoleType.ROLE_MANAGER);
+        ensureRole(RoleType.ROLE_DISPATCHER);
         ensureRole(RoleType.ROLE_DRIVER);
+        ensureRole(RoleType.ROLE_MECHANIC);
+        ensureRole(RoleType.ROLE_FLEET_AGENT);
+
 
         ensureCategory("Standard-Range", "Livraison standard.", 0.0);
         ensureCategory("Mid-Range", "Livraison avec prestations supplémentaires.", 10.0);

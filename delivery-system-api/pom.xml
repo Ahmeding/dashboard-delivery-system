@@ -156,6 +156,7 @@
 				</configuration>
 			</plugin>
 
+
 			<plugin>
 				<groupId>org.springdoc</groupId>
 				<artifactId>springdoc-openapi-maven-plugin</artifactId>

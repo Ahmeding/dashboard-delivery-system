@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MissionStartingValidator {
+
     public static List<String> validate(MissionStartEndRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

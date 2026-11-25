@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -56,6 +57,7 @@ public interface DriverApi {
                             description = "Driver object is not valid",
                             content = @Content(mediaType = "application/json"))
             })
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     ResponseEntity<Integer> saveDriver(@RequestBody DriverRequest driverRequest);
 
     /**
@@ -85,6 +87,7 @@ public interface DriverApi {
                             description = "Driver object is not valid",
                             content = @Content(mediaType = "application/json"))
             })
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     ResponseEntity<Integer> updateDriverInfo(@PathVariable("driverId") Integer driverId, @RequestBody DriverUpdateRequest request);
 
     /**
@@ -115,6 +118,7 @@ public interface DriverApi {
                     )
             }
     )
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER') or (hasRole('DRIVER') and #id == authentication.principal.id)")
     ResponseEntity<DriverResponse> findDriverById(@PathVariable("id") Integer id);
 
     /**
@@ -146,6 +150,7 @@ public interface DriverApi {
                     )
             }
     )
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     ResponseEntity<DriverResponse> findDriverByEmail(@PathVariable("email") String email);
 
     /**
@@ -158,6 +163,7 @@ public interface DriverApi {
             value = FIND_ALL_BY_ISACTIVE_DRIVER_ENDPOINT,
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "findAllDriverIsActive")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     ResponseEntity<List<DriverResponse>> findAllDriverIsActive(@PathVariable("isactive") Boolean isActive);
 
     /**
@@ -180,6 +186,7 @@ public interface DriverApi {
                     )
             }
     )
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     ResponseEntity<List<DriverResponse>> findAllDriver();
 
     /**
@@ -192,6 +199,7 @@ public interface DriverApi {
      */
     @Operation(operationId = "updateDriverIsActive")
     @PutMapping(value = UPDATE_ISACTIVE_DRIVER_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     ResponseEntity<DriverResponse> updateDriverIsActive(@PathVariable("id") Integer id, @PathVariable("isactive") Boolean isActive);
 
     /**
@@ -203,6 +211,7 @@ public interface DriverApi {
      */
     @Operation(operationId = "findAllDriversPageable")
     @GetMapping(value = FIND_ALL_DRIVERS_PAGEABLE_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     ResponseEntity<PageResponse<DriverResponse>> findAllDriversPageable(
             @RequestParam(name = "page", defaultValue = "0", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size
@@ -233,5 +242,6 @@ public interface DriverApi {
                     )
             }
     )
+    @PreAuthorize("hasRole('ADMIN')")
     ResponseEntity<?> deleteDriver(@PathVariable("id") Integer id);
 }

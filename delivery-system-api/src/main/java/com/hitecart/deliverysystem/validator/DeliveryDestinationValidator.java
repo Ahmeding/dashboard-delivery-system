@@ -7,6 +7,7 @@ import java.util.List;
 
 public class DeliveryDestinationValidator {
 
+
     public static List<String> validate(DeliveryDestinationRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DriverValidator {
+
     public static List<String> validate(DriverRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

@@ -1,16 +1,18 @@
 spring:
+  config:
+    import: "file:./delivery-system-api/.env[.properties]"
   datasource:
-    url: jdbc:postgresql://localhost:5432/ds_db?createDatabaseIfNotExist=true #jdbc:mysql://localhost:3306/delivery_db?createDatabaseIfNotExist=true&userSSL=false&useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC
-    username: postgres #root
-    password: admin #
-    driver-class-name: org.postgresql.Driver #com.mysql.cj.jdbc.Driver
+    url: jdbc:postgresql://localhost:5432/ds_db?createDatabaseIfNotExist=true
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl:-auto: update
+      ddl-auto: update
     show-sql: false
     properties:
 
-      dialect: org.hibernate.dialect.PostgreSQLDialect #org.hibernate.dialect.MySQL8Dialect
+      dialect: org.hibernate.dialect.PostgreSQLDialect
       hibernate:
         jdbc:
           batch_size: 50
@@ -18,7 +20,7 @@ spring:
         order_updates: true
         session_factory:
           statement_inspector: com.hitecart.deliverysystem.interceptor.Interceptor
-    database   : postgresql #MYSQL
+    database   : postgresql
 
   jackson:
     serialization.write-date-keys-as-timestamps: false
@@ -34,15 +36,15 @@ server:
 #  servlet:
 #    context-path: /api/v1/
 flickr:
-  apiKey: 9a28a3fd0fbcbfaa8df1b065cbc1308c
+  apiKey: ${FLICKR_API_KEY}
   apiSecret: 44cb0abb59042a17
   appKey: 72157720904761931-ed09cbdb9cd327d0
   appSecret: e4d84547efa4c530
 jwt:
-  secret: "EAqQ+S5bV4X3MCvg0i5jqvk2rfaHQX67NOeIy7xliXY="
+  secret: ${JWT_SECRET}
 application:
   cors:
-    origins: "http://localhost:4200, http://192.168.158.128:8088" #http://192.168.158.128:8088,http://192.168.158.128:8080
+    origins: "http://localhost:4200, http://192.168.158.128:8088"
 
 logging:
   level:
