@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.deliverypoint.DeliveryPointRequest;
 import com.hitecart.deliverysystem.dto.deliverypoint.DeliveryPointResponse;
+import com.hitecart.deliverysystem.security.authorization.DeliveryPoint.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -42,6 +43,7 @@ public interface DeliveryPointApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateDeliveryPoint
     ResponseEntity<DeliveryPointResponse> saveDeliveryPoint(@RequestBody DeliveryPointRequest dto);
 
     @PatchMapping(
@@ -66,6 +68,7 @@ public interface DeliveryPointApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateDeliveryPoint
     ResponseEntity<DeliveryPointResponse> updateDeliveryPointInfo(
             @PathVariable("deliveryPointId")Integer deliveryPointId,@RequestBody DeliveryPointRequest deliveryPointRequest);
 
@@ -95,6 +98,7 @@ public interface DeliveryPointApi {
                     )
             }
     )
+    @CanReadDeliveryPoint
     ResponseEntity<DeliveryPointResponse> findDeliveryPointById(@PathVariable("id") Integer id);
 
     @GetMapping(
@@ -122,6 +126,7 @@ public interface DeliveryPointApi {
                     )
             }
     )
+    @CanReadDeliveryPoints
     ResponseEntity<List<DeliveryPointResponse>> findAllDeliveryPointByCity(@PathVariable("city") String city);
     @GetMapping(
             value = FIND_ALL_DELIVERY_POINT_ENDPOINT,
@@ -140,11 +145,13 @@ public interface DeliveryPointApi {
                     )
             }
     )
+    @CanReadDeliveryPoints
     ResponseEntity<List<DeliveryPointResponse>> findAllDeliveryPoint();
 
     @PutMapping(value = UPDATE_ISACTIVE_DELIVERY_POINT_ENDPOINT,produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "updateDeliveryPointIsActive"
     )
+    @CanUpdateDeliveryPoint
     ResponseEntity<DeliveryPointResponse> updateDeliveryPointIsActive(@PathVariable("id") Integer id, @PathVariable("isactive") Boolean isActive);
 
     @DeleteMapping(value = DELETE_DELIVERY_POINT_ENDPOINT)
@@ -168,12 +175,14 @@ public interface DeliveryPointApi {
                     )
             }
     )
+    @CanDeleteDeliveryPoint
     ResponseEntity<?> deleteDeliveryPoint(@PathVariable("id") Integer id);
 
     @GetMapping(value =FIND_ALL_DELIVERY_POINT_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )
     @Operation(operationId = "findAllDeliveryPointsPageable"
 )
+    @CanReadDeliveryPoints
     ResponseEntity<PageResponse<DeliveryPointResponse>> findAllDeliveryPointsPageable(
       @RequestParam(name = "page",defaultValue = "1", required = false) int page,
       @RequestParam(name = "size",defaultValue = "10", required = false) int size

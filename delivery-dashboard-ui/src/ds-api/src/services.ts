@@ -24,5 +24,6 @@ export { DeliveryPointCategoriesService } from './services/delivery-point-catego
 export { DeliveryDestinationService } from './services/delivery-destination.service';
 export { EmploymentContractService } from './services/employment-contract.service';
 export { CompanyControllerService } from './services/company-controller.service';
+export { ClaimService } from './services/claim.service';
 export { AuthenticationEnregistrementService } from './services/authentication-enregistrement.service';
 export { MissionStartEndService } from './services/mission-start-end.service';

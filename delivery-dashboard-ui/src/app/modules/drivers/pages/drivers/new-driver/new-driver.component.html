@@ -36,11 +36,11 @@
             <div class="row">
               <div class="col-md-4">
                 <div class="form-group">
-                  <input formControlName="dateOfBirth" id="dateOfBirth" type="date" class="form-control"
-                         [class.is-invalid]="driverForm.get('dateOfBirth')?.invalid && driverForm.get('dateOfBirth')?.touched"
+                  <input formControlName="birthDate" id="birthDate" type="date" class="form-control"
+                         [class.is-invalid]="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched"
                   >
-                  <label for="dateOfBirth">Date of Birth</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('dateOfBirth')?.invalid && driverForm.get('dateOfBirth')?.touched">
+                  <label for="birthDate">Date of Birth</label>
+                  <small class="invalid-feedback" *ngIf="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched">
                     Please select a valid date of birth.
                   </small>
                 </div>
@@ -74,10 +74,10 @@
 
               <div class="col-md-6">
                 <div class="form-group">
-                  <input formControlName="drivinglicenseNbr" id="drivinglicenseNbr" type="number" class="form-control" placeholder=""
-                         [class.is-invalid]="driverForm.get('drivinglicenseNbr')?.invalid && driverForm.get('drivinglicenseNbr')?.touched">
-                  <label for="drivinglicenseNbr">Driving License Number</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('drivinglicenseNbr')?.invalid && driverForm.get('drivinglicenseNbr')?.touched">
+                  <input formControlName="drivingLicenseNbr" id="drivingLicenseNbr" type="number" class="form-control" placeholder=""
+                         [class.is-invalid]="driverForm.get('drivingLicenseNbr')?.invalid && driverForm.get('drivingLicenseNbr')?.touched">
+                  <label for="drivingLicenseNbr">Driving License Number</label>
+                  <small class="invalid-feedback" *ngIf="driverForm.get('drivingLicenseNbr')?.invalid && driverForm.get('drivingLicenseNbr')?.touched">
                     Please enter a valid driving license number.
                   </small>
                 </div>
@@ -113,10 +113,10 @@
 
                 <div class="col-md-6">
                   <div class="form-group">
-                    <input formControlName="numSecu" id="numSecu" type="number" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('numSecu')?.invalid && driverForm.get('numSecu')?.touched">
-                    <label for="numSecu">Social Security Number</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('numSecu')?.invalid && driverForm.get('numSecu')?.touched">
+                    <input formControlName="secuNbr" id="secuNbr" type="number" class="form-control" placeholder=""
+                           [class.is-invalid]="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
+                    <label for="secuNbr">Social Security Number</label>
+                    <small class="invalid-feedback" *ngIf="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
                       Please enter a valid social security number.
                     </small>
                   </div>
@@ -126,48 +126,48 @@
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <input formControlName="adresse1" id="adresse1" type="text" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('address.adresse1')?.invalid && driverForm.get('address.adresse1')?.touched">
-                   <label for="adresse1">Address Line 1</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.adresse1')?.invalid && driverForm.get('address.adresse1')?.touched">
+                    <input formControlName="street" id="street" type="text" class="form-control" placeholder=""
+                           [class.is-invalid]="driverForm.get('address.street')?.invalid && driverForm.get('address.street')?.touched">
+                   <label for="street">Address Line 1</label>
+                    <small class="invalid-feedback" *ngIf="driverForm.get('address.street')?.invalid && driverForm.get('address.street')?.touched">
                       Please enter a valid adsress.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <input formControlName="adresse2" id="adresse2" type="text" class="form-control" placeholder="">
-                    <label for="adresse2">Address Line 2</label>
+                    <input formControlName="additionalInfo" id="additionalInfo" type="text" class="form-control" placeholder="">
+                    <label for="additionalInfo">Address Line 2</label>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="codepostal" id="codepostal" type="number" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('address.codepostal')?.invalid && driverForm.get('address.codepostal')?.touched">
-                    <label for="codepostal">Postal Code</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.codepostal')?.invalid && driverForm.get('address.codepostal')?.touched">
+                    <input formControlName="postalCode" id="postalCode" type="number" class="form-control" placeholder=""
+                           [class.is-invalid]="driverForm.get('address.postalCode')?.invalid && driverForm.get('address.postalCode')?.touched">
+                    <label for="postalCode">Postal Code</label>
+                    <small class="invalid-feedback" *ngIf="driverForm.get('address.postalCode')?.invalid && driverForm.get('address.postalCode')?.touched">
                       Please enter a valid RIB.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="ville" id="city" type="text" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('address.ville')?.invalid && driverForm.get('address.ville')?.touched">
+                    <input formControlName="city" id="city" type="text" class="form-control" placeholder=""
+                           [class.is-invalid]="driverForm.get('address.city')?.invalid && driverForm.get('address.city')?.touched">
                     <label for="city">City</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.ville')?.invalid && driverForm.get('address.ville')?.touched">
+                    <small class="invalid-feedback" *ngIf="driverForm.get('address.city')?.invalid && driverForm.get('address.city')?.touched">
                       Please enter a valid RIB.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="pays" id="pays" type="text" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('address.pays')?.invalid && driverForm.get('address.pays')?.touched">
-                    <label for="pays">Country</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.pays')?.invalid && driverForm.get('address.pays')?.touched">
+                    <input formControlName="country" id="country" type="text" class="form-control" placeholder=""
+                           [class.is-invalid]="driverForm.get('address.country')?.invalid && driverForm.get('address.country')?.touched">
+                    <label for="country">Country</label>
+                    <small class="invalid-feedback" *ngIf="driverForm.get('address.country')?.invalid && driverForm.get('address.country')?.touched">
                       Please enter a valid RIB.
                     </small>
                   </div>

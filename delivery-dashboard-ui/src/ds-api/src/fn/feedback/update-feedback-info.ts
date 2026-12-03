@@ -12,12 +12,14 @@ import { ClientResponse } from '../../models/client-response';
 import { FeedbackRequest } from '../../models/feedback-request';
 
 export interface UpdateFeedbackInfo$Params {
+  feedbackId: number;
       body: FeedbackRequest
 }
 
 export function updateFeedbackInfo(http: HttpClient, rootUrl: string, params: UpdateFeedbackInfo$Params, context?: HttpContext): Observable<StrictHttpResponse<ClientResponse>> {
   const rb = new RequestBuilder(rootUrl, updateFeedbackInfo.PATH, 'patch');
   if (params) {
+    rb.path('feedbackId', params.feedbackId, {});
     rb.body(params.body, 'application/json');
   }
 

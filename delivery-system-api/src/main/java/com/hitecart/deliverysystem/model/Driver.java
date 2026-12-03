@@ -29,10 +29,10 @@ public class Driver extends User {
 
     private String reference;
     @Column(name = "driving_license_nbr",nullable = false,unique = true)
-    private String drivinglicenseNbr;
+    private String drivingLicenseNbr;
     @Enumerated(EnumType.STRING)  // or EnumType.ORDINAL for integer mapping
     @Column(name="driving_license_type")
-    private DrivingLicenseType drivinglicenseType;
+    private DrivingLicenseType drivingLicenseType;
     @Column(name="secu_nbr")
     private String secuNbr;
     @Column(name="rib")

@@ -26,6 +26,7 @@ public interface DriverMapper {
     @Mapping(target = "employmentContracts", source = "employmentContracts")
     @Mapping(target = "assignments", source = "assignments")
     @Mapping(target = "roles", source = "roles")
+    @Mapping(target = "drivingLicenseNbr", source = "drivingLicenseNbr")
     Driver toEntity(DriverRequest request);
 
     @Mapping(target = "address", source = "address")

@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.missionexpense.MissionExpenseRequest;
 import com.hitecart.deliverysystem.dto.missionexpense.MissionExpenseResponse;
+import com.hitecart.deliverysystem.security.authorization.MissionExpense.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,6 +40,7 @@ public interface MissionExpenseApi {
                             description = "L'objet MissionExpense n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateMissionExpense
     ResponseEntity<MissionExpenseResponse> saveMissionExpense(@RequestBody MissionExpenseRequest missionExpenseRequest);
 
 
@@ -60,6 +62,7 @@ public interface MissionExpenseApi {
                             description = "L'objet MissionExpense n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateMissionExpense
     ResponseEntity<MissionExpenseResponse> updateMissionExpenseInfo(@PathVariable("expenseId") Integer expenseId, @RequestBody MissionExpenseRequest missionExpenseRequest);
 
 
@@ -81,6 +84,7 @@ public interface MissionExpenseApi {
                             description = "La qte n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateMissionExpense
     ResponseEntity<MissionExpenseResponse> updateMissionExpenseQuantity(@PathVariable("idFM") Integer idMF, @PathVariable("qte") BigDecimal qte);
 
 
@@ -105,6 +109,7 @@ public interface MissionExpenseApi {
                     )
             }
     )
+    @CanReadMissionExpense
     ResponseEntity<MissionExpenseResponse> findMissionExpenseById(@PathVariable("id") Integer id);
 
 
@@ -129,6 +134,7 @@ public interface MissionExpenseApi {
                     )
             }
     )
+    @CanReadMissionExpense
     ResponseEntity<MissionExpenseResponse> findMissionExpenseByIdMission(@PathVariable("idMission") Integer idMission);
 
     @GetMapping(value = FIND_ALL_MISSION_EXPENSE_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -144,6 +150,7 @@ public interface MissionExpenseApi {
                     )
             }
     )
+    @CanReadMissionExpenses
     ResponseEntity<List<MissionExpenseResponse>> findAllMissionExpense();
 
     @DeleteMapping(value = DELETE_MISSION_EXPENSE_ENDPOINT)
@@ -166,12 +173,14 @@ public interface MissionExpenseApi {
                     )
             }
     )
+    @CanDeleteMissionExpense
     ResponseEntity<?> deleteMissionExpense(@PathVariable("id") Integer id);
 
 
     @GetMapping(value = FIND_ALL_MISSION_EXPENSE_PAGEABLE_ENDPOINT,
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "findAllExpenseMissionsPageable")
+    @CanReadMissionExpenses
     ResponseEntity<PageResponse<MissionExpenseResponse>> findAllExpenseMissionsPageable(
             @RequestParam(name = "page", defaultValue = "1", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size

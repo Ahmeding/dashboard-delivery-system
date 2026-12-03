@@ -2,7 +2,6 @@ package com.hitecart.deliverysystem.dto.driver;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.hitecart.deliverysystem.dto.address.AddressResponse;
-import com.hitecart.deliverysystem.dto.drivervehicle.DriverVehicleResponse;
 import com.hitecart.deliverysystem.dto.role.RoleResponse;
 import com.hitecart.deliverysystem.model.DriverStats;
 import com.hitecart.deliverysystem.model.enums.DriverExperience;
@@ -42,8 +41,8 @@ public class DriverResponse {
     private boolean accountLocked;
     private boolean enabled;
     //Driver
-    private String drivinglicenseNbr;
-    private DrivingLicenseType drivinglicenseType;
+    private String drivingLicenseNbr;
+    private DrivingLicenseType drivingLicenseType;
     private String secuNbr;
     private String rib;
 

@@ -55,7 +55,7 @@ import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.compone
     }),
     BrowserAnimationsModule,
     NgSelectModule,
-    ApiModule.forRoot({rootUrl:'http://192.168.158.128:8080/api/v1'})//'http://20.238.16.155:8080/api/v1'})
+    ApiModule.forRoot({rootUrl:apiRootUrlFactory()})//'http://20.238.16.155:8080/api/v1'})
   ],
   providers: [
     ThemeService,
@@ -69,3 +69,10 @@ import { UnauthorizedComponent } from './pages/unauthorized/unauthorized.compone
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+export function apiRootUrlFactory(): string {
+  const host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') {
+    return 'http://localhost:8080/api/v1';
+  }
+  return 'http://192.168.158.128:8080/api/v1';
+}

@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.order.OrderRequest;
 import com.hitecart.deliverysystem.dto.order.OrderResponse;
+import com.hitecart.deliverysystem.security.authorization.Order.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -41,6 +42,7 @@ public interface OrderApi {
                             description = "L'objet Order  n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateOrder
     ResponseEntity<OrderResponse> saveOrder(
             @RequestBody OrderRequest orderRequest
     );
@@ -65,6 +67,7 @@ public interface OrderApi {
                             description = "L'objet Order  n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateOrder
     ResponseEntity<OrderResponse> updateOrderInfo(@PathVariable("orderId") Integer orderId ,@RequestBody OrderRequest orderRequest);
 
     @GetMapping(value = FIND_ORDER_BY_ID_ENDPOINT,
@@ -90,6 +93,7 @@ public interface OrderApi {
                     )
             }
     )
+    @CanReadOrder
     ResponseEntity<OrderResponse> findOrderById(@PathVariable("id") Integer id);
 
 
@@ -115,6 +119,7 @@ public interface OrderApi {
                     )
             }
     )
+    @CanReadOrder
     ResponseEntity<OrderResponse> findOrderByCode(@PathVariable("code") String code);
 
 
@@ -132,6 +137,7 @@ public interface OrderApi {
                     )
             }
     )
+    @CanReadOrders
     ResponseEntity<List<OrderResponse>> findAllOrder();
 
 
@@ -155,6 +161,7 @@ public interface OrderApi {
                     )
             }
     )
+    @CanDeleteOrder
      ResponseEntity<?> deleteOrder(@PathVariable("id") Integer id);
 
     @GetMapping(value = FIND_ALL_ORDER_PAGEABLE_ENDPOINT,
@@ -173,6 +180,7 @@ public interface OrderApi {
                     )
             }*/
     )
+    @CanReadOrders
     ResponseEntity<PageResponse<OrderResponse>> findAllOrdersPageable(
             @RequestParam(name = "page", defaultValue = "1", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size

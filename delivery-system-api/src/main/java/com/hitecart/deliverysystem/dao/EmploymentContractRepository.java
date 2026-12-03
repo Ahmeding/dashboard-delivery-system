@@ -13,6 +13,11 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface EmploymentContractRepository extends JpaRepository<EmploymentContract, Integer> {
 
+
+    boolean existsByIdAndDriver_Id(
+            Integer contractId,
+            Integer driverId
+    );
         List<EmploymentContract> findAllByDriverId(Integer idChauffeur);
 
         @Query("""

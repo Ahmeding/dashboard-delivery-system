@@ -16,7 +16,7 @@ export interface DeleteFeedback$Params {
 export function deleteFeedback(http: HttpClient, rootUrl: string, params: DeleteFeedback$Params, context?: HttpContext): Observable<StrictHttpResponse<any>> {
   const rb = new RequestBuilder(rootUrl, deleteFeedback.PATH, 'delete');
   if (params) {
-    rb.query('feedbackId', params.feedbackId, {});
+    rb.path('feedbackId', params.feedbackId, {});
   }
 
   return http.request(
@@ -29,4 +29,4 @@ export function deleteFeedback(http: HttpClient, rootUrl: string, params: Delete
   );
 }
 
-deleteFeedback.PATH = '/feedbacks/by-id/{id}';
+deleteFeedback.PATH = '/feedbacks/delete/by-id/{feedbackId}';

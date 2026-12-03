@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.deliverydestination.DeliveryDestinationRequest;
 import com.hitecart.deliverysystem.dto.deliverydestination.DeliveryDestinationResponse;
+import com.hitecart.deliverysystem.security.authorization.deliveryDestination.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -43,6 +44,7 @@ public interface DeliveryDestinationApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateDeliveryDestination
     ResponseEntity<DeliveryDestinationResponse> saveDeliveryDestination(@RequestBody DeliveryDestinationRequest deliveryDestinationRequest);
 
     @PatchMapping(
@@ -66,6 +68,7 @@ public interface DeliveryDestinationApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateDeliveryDestination
     ResponseEntity<DeliveryDestinationResponse> updateDeliveryDestinationInfo(
             @PathVariable("deliveryDestinationId")Integer deliveryDestinationId,@RequestBody DeliveryDestinationRequest dto);
 
@@ -94,6 +97,7 @@ public interface DeliveryDestinationApi {
                     )
             }
     )
+    @CanReadDeliveryDestination
     ResponseEntity<DeliveryDestinationResponse> findDeliveryDestinationById(@PathVariable("id") Integer id);
 
     @GetMapping(
@@ -121,6 +125,7 @@ public interface DeliveryDestinationApi {
                     )
             }
     )
+    @CanReadDeliveryDestinations
     ResponseEntity<List<DeliveryDestinationResponse>> findAllDeliveryDestinationByClientId(@PathVariable("clientId") Integer clientId);
 
     @GetMapping(
@@ -142,6 +147,7 @@ public interface DeliveryDestinationApi {
                     )
             }
     )
+    @CanReadDeliveryDestinations
     ResponseEntity<List<DeliveryDestinationResponse>> findAllDeliveryDestination();
 
     @DeleteMapping(value = DELETE_DELIVERY_DESTINATION_ENDPOINT)
@@ -165,12 +171,14 @@ public interface DeliveryDestinationApi {
                     )
             }
     )
+    @CanDeleteDeliveryDestination
     ResponseEntity<?> deleteDeliveryDestination(@PathVariable("id") Integer id);
 
     @GetMapping(value =FIND_ALL_DELIVERY_DESTINATION_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )
     @Operation(operationId = "findAllDeliveryDestinationsPageable"
 )
+    @CanReadDeliveryDestinations
     ResponseEntity<PageResponse<DeliveryDestinationResponse>> findAllDeliveryDestinationsPageable(
             @RequestParam(name = "page",defaultValue = "1", required = false) int page,
             @RequestParam(name = "size",defaultValue = "10", required = false) int size

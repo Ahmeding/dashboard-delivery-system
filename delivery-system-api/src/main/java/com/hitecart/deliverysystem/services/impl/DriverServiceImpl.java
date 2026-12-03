@@ -229,9 +229,6 @@ public class DriverServiceImpl implements DriverService {
 
     @Override
     public List<DriverResponse> findAll() {
-        List<Driver> drivers = driverRepository.findAll();
-        List<DriverResponse> driverBasicDtos = drivers.stream().map(driverMapper::toResponse).toList();
-        // return driverBasicDtos;
         return driverRepository.findAll().stream()
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
@@ -243,7 +240,6 @@ public class DriverServiceImpl implements DriverService {
     @Override
     public List<DriverResponse> findAllIsActive(Boolean isActive) {
         return driverRepository.findAllByEnabled(isActive).stream()
-                //.map(DriverFullDto::fromEntity)
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
                     return driverBasicDto;
@@ -256,7 +252,6 @@ public class DriverServiceImpl implements DriverService {
         Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
         Page<Driver> drivers = driverRepository.findAllDrivers(pageable);
         List<DriverResponse> driverBasicDtos = drivers.stream()
-                //.map(DriverFullDto::fromEntity)
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
                     return driverBasicDto;

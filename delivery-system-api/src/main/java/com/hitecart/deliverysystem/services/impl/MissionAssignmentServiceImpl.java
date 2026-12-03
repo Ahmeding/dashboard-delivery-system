@@ -274,13 +274,16 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
             MissionVehicle newMissionVehicle,
             List<DriverVehicleRequest> driverVehicleRequests
     ) {
+
         driverVehicleRequests.forEach(driverVehicleRequest -> {
             Driver driver = driverRepository.findById(driverVehicleRequest.driverId())
                     .orElseThrow(() -> new EntityNotFoundException(
                             "Driver with ID: " + driverVehicleRequest.driverId() + " Not Found",
                             ErrorCodes.DRIVER_NOT_FOUND
                     ));
-
+            // add in 26/11/2026
+            checkDriverAccountStatus(driver);
+            //
             DriverVehicle driverVehicle = new DriverVehicle();
             driverVehicle.setDriver(driver);
             driverVehicle.setMissionVehicle(newMissionVehicle);
@@ -608,8 +611,8 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
      *  Check the driver's account (to assign this driver, the account must be enabled and not locked)
      * @param driver
      */
-    private void checkDriverAccountStatus(Driver driver) {
-        if (driver.isAccountLocked() && !driver.isEnabled()) {
+     void checkDriverAccountStatus(Driver driver) {
+        if (driver.isAccountLocked() || !driver.isEnabled()) {
             throw new InvalidOperationException(
                     "Cannot assign the driver " + driver.fullName() +
                             ". Please verify that the account is not locked or disabled.",

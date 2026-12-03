@@ -146,16 +146,16 @@ public record DriverRequest(
         )
         @NotBlank(message = "License number is required")
         @Size(min = 5, max = 20, message = "License number must be 5-20 characters")
-        String drivinglicenseNbr,
+        String drivingLicenseNbr,
 
         @Schema(
                 description = "License classification type",
                 implementation = DrivingLicenseType.class,
-                example = "CLASS_C",
+                example = "E",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
         @NotNull(message = "License type is required")
-        DrivingLicenseType drivinglicenseType,
+        DrivingLicenseType drivingLicenseType,
 
         @Schema(
                 description = "15-digit social security number",

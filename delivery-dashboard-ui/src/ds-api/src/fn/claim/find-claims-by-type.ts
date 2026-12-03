@@ -8,17 +8,15 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
-import { SignupRequest } from '../../models/signup-request';
-import { UserResponse } from '../../models/user-response';
 
-export interface Signup$Params {
-      body: SignupRequest
+export interface FindClaimsByType$Params {
+  type: 'DRIVER_ISSUE' | 'VEHICLE_PROBLEM' | 'MISSION_COMPLAINT' | 'DELIVERY_ISSUE' | 'OTHER';
 }
 
-export function signup(http: HttpClient, rootUrl: string, params: Signup$Params, context?: HttpContext): Observable<StrictHttpResponse<UserResponse>> {
-  const rb = new RequestBuilder(rootUrl, signup.PATH, 'post');
+export function findClaimsByType(http: HttpClient, rootUrl: string, params: FindClaimsByType$Params, context?: HttpContext): Observable<StrictHttpResponse<any>> {
+  const rb = new RequestBuilder(rootUrl, findClaimsByType.PATH, 'get');
   if (params) {
-    rb.body(params.body, 'application/json');
+    rb.path('type', params.type, {});
   }
 
   return http.request(
@@ -26,9 +24,9 @@ export function signup(http: HttpClient, rootUrl: string, params: Signup$Params,
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<UserResponse>;
+      return r as StrictHttpResponse<any>;
     })
   );
 }
 
-signup.PATH = '/auth/signup';
+findClaimsByType.PATH = '/claims/by-type/{type}';

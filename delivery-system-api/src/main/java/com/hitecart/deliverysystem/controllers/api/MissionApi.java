@@ -5,6 +5,7 @@ import com.hitecart.deliverysystem.dto.mission.MissionRequest;
 import com.hitecart.deliverysystem.dto.mission.MissionResponse;
 import com.hitecart.deliverysystem.dto.missionexpense.MissionExpenseRequest;
 import com.hitecart.deliverysystem.dto.stoppoint.StopPointRequest;
+import com.hitecart.deliverysystem.security.authorization.mission.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -43,6 +44,7 @@ public interface MissionApi {
                             description = "L'objet Mission n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateMission
     ResponseEntity<MissionResponse> saveMission(@RequestBody MissionRequest missionRequest);
 
     @PatchMapping(value = UPDATE_MISSION_ENDPOINT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -63,6 +65,7 @@ public interface MissionApi {
                             description = "L'objet Mission n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateMission
     ResponseEntity<MissionResponse> updateMissionInfo(@PathVariable("missionId") Integer missionId,@RequestBody MissionRequest missionRequest);
 
     @PatchMapping(value = UPDATE_EXPENSES_MISSION_ENDPOINT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -83,6 +86,7 @@ public interface MissionApi {
                             description = "L'etat de l'objet Mission n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateMissionExpense
     ResponseEntity<MissionResponse> updateExpensesMission(@PathVariable("id") Integer idMission, @RequestBody  List<MissionExpenseRequest> missionExpenseRequests) ;
 
     @PatchMapping(value = UPDATE_STOP_POINT_MISSION_ENDPOINT, consumes = MediaType.APPLICATION_JSON_VALUE,
@@ -104,6 +108,7 @@ public interface MissionApi {
                             description = "L'etat de l'objet Mission n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateMissionStopPoints
     ResponseEntity<MissionResponse> updateStopPointMission(@PathVariable("id") Integer idMission, @RequestBody  List<StopPointRequest> stopPointRequests) ;
 
     @GetMapping(value = FIND_MISSION_BY_ID_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -126,6 +131,7 @@ public interface MissionApi {
                     )
             }
     )
+    @CanReadMission
     ResponseEntity<MissionResponse> findMissionById(@PathVariable("id") Integer id);
 
     @GetMapping(value = FIND_MISSION_BY_DATE_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -149,6 +155,7 @@ public interface MissionApi {
                     )
             }
     )
+    @CanReadMissions
     ResponseEntity<List<MissionResponse>> findAllMissionByDate(@PathVariable("dateMission") Instant dateMission);
 
     @GetMapping(value = FIND_ALL_MISSION_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -167,6 +174,7 @@ public interface MissionApi {
                     )
             }
     )
+    @CanReadMissions
     ResponseEntity<List<MissionResponse>> findAllMission();
 
     @DeleteMapping(value = DELETE_MISSION_ENDPOINT)
@@ -189,12 +197,14 @@ public interface MissionApi {
                     )
             }
     )
+    @CanDeleteMission
     ResponseEntity<?> deleteMission(@PathVariable("id") Integer id);
 
     @GetMapping(value =FIND_ALL_MISSION_PAGEABLE_ENDPOINT ,
             produces =MediaType.APPLICATION_JSON_VALUE )
     @Operation(operationId = "findAllMissionsPageable",
             summary = "find All Missions pageable")
+    @CanReadMissions
     ResponseEntity<PageResponse<MissionResponse>> findAllMissionsPageable(
             @RequestParam(name = "page",defaultValue = "1", required = false) int page,
             @RequestParam(name = "size",defaultValue = "10", required = false) int size
@@ -204,6 +214,7 @@ public interface MissionApi {
             produces =MediaType.APPLICATION_JSON_VALUE )
     @Operation(operationId = "findAllMissionsByDriverIdPageable",
             summary = "find All Missions By Driver Id Pageable")
+    @CanReadMissions
     ResponseEntity<PageResponse<MissionResponse>> findAllMissionsByDriverIdPageable(
        @RequestParam(name = "page",defaultValue = "1",required = false)int page,
        @RequestParam(name = "size",defaultValue = "10",required = false)int size,
@@ -214,6 +225,7 @@ public interface MissionApi {
     @Operation(operationId = "findAllMissionsByConnectedDriver",
             summary = "find All Missions By Driver"
     )
+    @CanReadOwnMissions
     ResponseEntity<List<MissionResponse>> findAllMissionsByConnectedDriver(Authentication connectedUser);
 
 }

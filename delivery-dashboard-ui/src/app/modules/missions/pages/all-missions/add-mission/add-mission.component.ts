@@ -4,7 +4,7 @@ import {DeliveryDestinationService} from "../../../../../../ds-api/src/services/
 import {AlertService} from "../../../../../services/alert/alert.service";
 import {DeliveryDestinationResponse} from "../../../../../../ds-api/src/models/delivery-destination-response";
 import {ActivatedRoute, Router} from "@angular/router";
-import {addHours, differenceInDays, differenceInHours, endOfWeek, format, isAfter, isBefore, parseISO} from "date-fns";
+import {addHours, differenceInDays, differenceInHours, endOfWeek, format, isAfter, isBefore, parseISO,isValid } from "date-fns";
 import {DeliveryPointsService} from "../../../../../../ds-api/src/services/delivery-points.service";
 import {MissionService} from "../../../../../../ds-api/src/services/mission.service";
 import {VehicleResponse} from "../../../../../../ds-api/src/models/vehicle-response";
@@ -596,13 +596,17 @@ export class AddMissionComponent implements OnInit {
     this.endDate = this.dateDay;
   }
 
-  convertToDate(dateString: string): string {
+  convertToDate(dateString: string | undefined | null): string {
+    if (!dateString) return '';
     const dateParsed = parseISO(dateString);
+    if (!isValid(dateParsed)) return '';
     return format(dateParsed, "dd-MM-yyyy");
   }
 
-  convertToTime(dateString: string): string {
+  convertToTime(dateString: string | undefined | null): string {
+    if (!dateString) return '';
     const dateParsed = parseISO(dateString);
+    if (!isValid(dateParsed)) return '';
     return format(dateParsed, "HH:mm");
   }
 }

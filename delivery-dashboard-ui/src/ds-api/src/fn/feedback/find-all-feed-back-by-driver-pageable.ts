@@ -8,7 +8,7 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
-import { PageResponseFeedBackResponse } from '../../models/page-response-feed-back-response';
+import { PageResponseFeedbackResponse } from '../../models/page-response-feedback-response';
 
 export interface FindAllFeedBackByDriverPageable$Params {
   driverId: number;
@@ -16,7 +16,7 @@ export interface FindAllFeedBackByDriverPageable$Params {
   size?: number;
 }
 
-export function findAllFeedBackByDriverPageable(http: HttpClient, rootUrl: string, params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<StrictHttpResponse<PageResponseFeedBackResponse>> {
+export function findAllFeedBackByDriverPageable(http: HttpClient, rootUrl: string, params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<StrictHttpResponse<PageResponseFeedbackResponse>> {
   const rb = new RequestBuilder(rootUrl, findAllFeedBackByDriverPageable.PATH, 'get');
   if (params) {
     rb.path('driverId', params.driverId, {});
@@ -29,9 +29,9 @@ export function findAllFeedBackByDriverPageable(http: HttpClient, rootUrl: strin
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<PageResponseFeedBackResponse>;
+      return r as StrictHttpResponse<PageResponseFeedbackResponse>;
     })
   );
 }
 
-findAllFeedBackByDriverPageable.PATH = '/feedbacks/{driverId}';
+findAllFeedBackByDriverPageable.PATH = '/feedbacks/pageable/by-driver-id/{driverId}';
