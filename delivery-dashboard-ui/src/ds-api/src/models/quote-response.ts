@@ -7,16 +7,26 @@ import { QuoteLineResponse } from '../models/quote-line-response';
 export interface QuoteResponse {
   client?: ClientResponse;
   code?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   expDate?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   quoteDate?: string;
   quoteLines?: Array<QuoteLineResponse>;
   quoteStatus?: 'PENDING_APPROVAL' | 'ACCEPTED' | 'REJECTED' | 'CONFIRMED' | 'EXPIRED';
   reference?: string;
   totalAmountHT?: number;
   totalAmountTTC?: number;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

@@ -12,14 +12,21 @@ export interface ClientResponse {
   accountLocked?: boolean;
   address?: AddressRequest;
   birthDate?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   deliveryPoints?: Array<DeliveryPointResponse>;
   description?: string;
   email?: string;
   enabled?: boolean;
   firstname?: string;
   id?: number;
+  lastModifiedBy?: number;
+  lastModifiedByName?: string;
   lastname?: string;
   notifications?: Array<NotificationResponse>;
   orders?: Array<OrderResponse>;
@@ -29,4 +36,9 @@ export interface ClientResponse {
   roles?: Array<RoleResponse>;
   siren?: string;
   siret?: string;
+
+  /**
+   * Updating timestamp
+   */
+  updatedAt?: string;
 }

@@ -5,18 +5,28 @@
 export interface EmploymentContractResponse {
   contractStatus?: 'CREATED' | 'ACTIVE' | 'SUSPENDED' | 'TERMINATED' | 'EXPIRED' | 'RENEWED' | 'COMPLETED';
   contractType?: 'CDD' | 'CDI';
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   driverFirstname?: string;
   driverId?: number;
   driverLastname?: string;
   endDate?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   reference?: string;
   startDate?: string;
   terminationComment?: string;
   terminationDate?: string;
   terminationReason?: 'RESIGNATION' | 'DISMISSAL' | 'MUTUAL_AGREEMENT' | 'RETIREMENT' | 'PROBATION_TERMINATION' | 'DEATH' | 'OTHER';
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

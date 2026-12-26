@@ -10,8 +10,13 @@ export interface DriverResponse {
   address?: AddressResponse;
   assigned?: boolean;
   assignmentIds?: Array<number>;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   drivingLicenseNbr?: string;
   drivingLicenseType?: 'B' | 'E' | 'CD';
 
@@ -37,6 +42,7 @@ export interface DriverResponse {
    */
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
 
   /**
    * User's family name
@@ -53,5 +59,9 @@ export interface DriverResponse {
   roles?: Array<RoleResponse>;
   secuNbr?: string;
   stats?: DriverStats;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

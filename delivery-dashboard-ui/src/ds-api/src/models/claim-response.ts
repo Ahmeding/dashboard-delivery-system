@@ -4,8 +4,17 @@
 
 export interface ClaimResponse {
   claimType?: 'DRIVER_ISSUE' | 'VEHICLE_PROBLEM' | 'MISSION_COMPLAINT' | 'DELIVERY_ISSUE' | 'OTHER';
+
+  /**
+   * Creation timestamp
+   */
+  createdAt?: string;
+  createdBy?: number;
+  createdByName?: string;
   description?: string;
   id?: number;
+  lastModifiedBy?: number;
+  lastModifiedByName?: string;
   priority?: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
   relatedEntityType?: string;
   reportedByUserId?: number;
@@ -15,4 +24,9 @@ export interface ClaimResponse {
   status?: 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
   subjectEntityId?: number;
   title?: string;
+
+  /**
+   * Updating timestamp
+   */
+  updatedAt?: string;
 }
