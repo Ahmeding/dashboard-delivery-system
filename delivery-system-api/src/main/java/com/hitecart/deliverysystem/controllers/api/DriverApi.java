@@ -200,7 +200,6 @@ public interface DriverApi {
      */
     @Operation(operationId = "updateDriverIsActive")
     @PutMapping(value = UPDATE_ISACTIVE_DRIVER_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     @CanUpdateDriver
     ResponseEntity<DriverResponse> updateDriverIsActive(@PathVariable("id") Integer id, @PathVariable("isactive") Boolean isActive);
 

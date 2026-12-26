@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.controllers.api;
 
 import com.hitecart.deliverysystem.common.PageResponse;
+import com.hitecart.deliverysystem.dto.employmentcontract.ContractTerminationRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractResponse;
 import com.hitecart.deliverysystem.security.authorization.EmploymentContract.*;
@@ -9,6 +10,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +41,7 @@ public interface EmploymentContractApi {
                             content = @Content(mediaType = "application/json"))
             })
     @CanCreateEmploymentContract
-    ResponseEntity<EmploymentContractResponse> saveEmploymentContract(@RequestBody EmploymentContractRequest employmentContractRequest);
+    ResponseEntity<EmploymentContractResponse> saveEmploymentContract(@RequestBody @Valid EmploymentContractRequest employmentContractRequest);
 
     @PatchMapping(value = UPDATE_EMPLOYMENT_CONTRACT_ENDPOINT,consumes = MediaType.APPLICATION_JSON_VALUE,produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "updateEmploymentContractInfo",
@@ -147,6 +149,30 @@ public interface EmploymentContractApi {
     )
     @CanDeleteEmploymentContract
     ResponseEntity<?> deleteEmploymentContract(@PathVariable("id") Integer id);
+
+    @PatchMapping(value = TERMINATE_EMPLOYMENT_CONTRACT_ENDPOINT)
+    @Operation(operationId = "terminateEmploymentContract",
+            description = "Terminate un EmploymentContract par ID! Cette methode permet de terminate un contrat par son ID",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Le contrat a été  terminate de la BBD",
+                            content = @Content(
+                                    mediaType = "application/json"
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Le contrat avec L'ID frounie terminate",
+                            content = @Content(
+                                    mediaType = "application/json"
+                            )
+                    )
+            }
+    )
+    @CanTerminateEmploymentContract
+    ResponseEntity<?> terminateEmploymentContract(@PathVariable("id") Integer id,@RequestBody @Valid ContractTerminationRequest contractTerminationRequest);
+
 
     @GetMapping(value =FIND_ALL_EMPLOYMENT_CONTRACT_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )

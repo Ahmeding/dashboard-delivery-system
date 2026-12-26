@@ -15,10 +15,6 @@ import { checkOverlappingDrivers } from '../fn/missions-assignment/check-overlap
 import { CheckOverlappingDrivers$Params } from '../fn/missions-assignment/check-overlapping-drivers';
 import { checkOverlappingVehicles } from '../fn/missions-assignment/check-overlapping-vehicles';
 import { CheckOverlappingVehicles$Params } from '../fn/missions-assignment/check-overlapping-vehicles';
-import { generateMissions } from '../fn/missions-assignment/generate-missions';
-import { GenerateMissions$Params } from '../fn/missions-assignment/generate-missions';
-import { generateWeeklyAssignments } from '../fn/missions-assignment/generate-weekly-assignments';
-import { GenerateWeeklyAssignments$Params } from '../fn/missions-assignment/generate-weekly-assignments';
 import { managingVehicleDriverAssigment } from '../fn/missions-assignment/managing-vehicle-driver-assigment';
 import { ManagingVehicleDriverAssigment$Params } from '../fn/missions-assignment/managing-vehicle-driver-assigment';
 import { MissionResponse } from '../models/mission-response';
@@ -105,56 +101,6 @@ export class MissionsAssignmentService extends BaseService {
   managingVehicleDriverAssigment(params: ManagingVehicleDriverAssigment$Params, context?: HttpContext): Observable<MissionResponse> {
     return this.managingVehicleDriverAssigment$Response(params, context).pipe(
       map((r: StrictHttpResponse<MissionResponse>): MissionResponse => r.body)
-    );
-  }
-
-  /** Path part for operation `generateMissions()` */
-  static readonly GenerateMissionsPath = '/missions/gener-mission';
-
-  /**
-   * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `generateMissions()` instead.
-   *
-   * This method doesn't expect any request body.
-   */
-  generateMissions$Response(params?: GenerateMissions$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<number>>> {
-    return generateMissions(this.http, this.rootUrl, params, context);
-  }
-
-  /**
-   * This method provides access only to the response body.
-   * To access the full response (for headers, for example), `generateMissions$Response()` instead.
-   *
-   * This method doesn't expect any request body.
-   */
-  generateMissions(params?: GenerateMissions$Params, context?: HttpContext): Observable<Array<number>> {
-    return this.generateMissions$Response(params, context).pipe(
-      map((r: StrictHttpResponse<Array<number>>): Array<number> => r.body)
-    );
-  }
-
-  /** Path part for operation `generateWeeklyAssignments()` */
-  static readonly GenerateWeeklyAssignmentsPath = '/missions/gener-assign';
-
-  /**
-   * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `generateWeeklyAssignments()` instead.
-   *
-   * This method doesn't expect any request body.
-   */
-  generateWeeklyAssignments$Response(params?: GenerateWeeklyAssignments$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
-    return generateWeeklyAssignments(this.http, this.rootUrl, params, context);
-  }
-
-  /**
-   * This method provides access only to the response body.
-   * To access the full response (for headers, for example), `generateWeeklyAssignments$Response()` instead.
-   *
-   * This method doesn't expect any request body.
-   */
-  generateWeeklyAssignments(params?: GenerateWeeklyAssignments$Params, context?: HttpContext): Observable<void> {
-    return this.generateWeeklyAssignments$Response(params, context).pipe(
-      map((r: StrictHttpResponse<void>): void => r.body)
     );
   }
 

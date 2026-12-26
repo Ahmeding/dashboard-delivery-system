@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
-@Component("employmentContractRepository")
+@Component("employmentContractSecurity")
 @RequiredArgsConstructor
 public class EmploymentContractSecurity {
     private final EmploymentContractRepository employmentContractRepository;

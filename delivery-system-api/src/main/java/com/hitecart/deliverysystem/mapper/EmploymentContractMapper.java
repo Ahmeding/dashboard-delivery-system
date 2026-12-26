@@ -14,6 +14,8 @@ public interface EmploymentContractMapper {
     EmploymentContract toEntity(EmploymentContractRequest request);
 
     @Mapping(target = "driverId",source ="driver.id")
+    @Mapping(target = "driverFirstname",source="driver.firstname")
+    @Mapping(target = "driverLastname",source="driver.lastname")
     EmploymentContractResponse toResponse(EmploymentContract entity);
     // Map driverId to Driver entity
 

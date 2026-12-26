@@ -250,7 +250,7 @@ export class UserService extends BaseService {
   }
 
   /** Path part for operation `findAllUsersPageable()` */
-  static readonly FindAllUsersPageablePath = '/users/';
+  static readonly FindAllUsersPageablePath = '/users/all/users';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.

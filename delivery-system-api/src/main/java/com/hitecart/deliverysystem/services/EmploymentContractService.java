@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.services;
 
 import com.hitecart.deliverysystem.common.PageResponse;
+import com.hitecart.deliverysystem.dto.employmentcontract.ContractTerminationRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractResponse;
 
@@ -14,7 +15,7 @@ public interface EmploymentContractService {
     List<EmploymentContractResponse> findAllByIdChauffeur(Integer idChauffeur);
     List<EmploymentContractResponse> findAll();
     void delete(Integer id);
-
+    void terminateContract(Integer id, ContractTerminationRequest request);
     PageResponse<EmploymentContractResponse> findAllContracts(int page, int size);
 
 }

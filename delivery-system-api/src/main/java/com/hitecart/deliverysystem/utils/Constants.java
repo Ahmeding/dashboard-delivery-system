@@ -115,6 +115,8 @@ public interface Constants {
     String FIND_EMPLOYMENT_CONTRACT_BY_DRIVER_ID_ENDPOINT = "/by-driver-id/{driverId}";
     String FIND_ALL_EMPLOYMENT_CONTRACT_ENDPOINT = "/all";
     String DELETE_EMPLOYMENT_CONTRACT_ENDPOINT = "/delete/{id}";
+    String TERMINATE_EMPLOYMENT_CONTRACT_ENDPOINT = "/{id}/terminate";
+
     /////////////////////////////////////////////////////////////////////////
     String QUOTE_ENDPOINT = "/quotes";
     String CREATE_QUOTE_ENDPOINT = "/create";

@@ -25,6 +25,8 @@ import { FindEmploymentContractById$Params } from '../fn/employment-contract/fin
 import { PageResponseEmploymentContractResponse } from '../models/page-response-employment-contract-response';
 import { saveEmploymentContract } from '../fn/employment-contract/save-employment-contract';
 import { SaveEmploymentContract$Params } from '../fn/employment-contract/save-employment-contract';
+import { terminateEmploymentContract } from '../fn/employment-contract/terminate-employment-contract';
+import { TerminateEmploymentContract$Params } from '../fn/employment-contract/terminate-employment-contract';
 import { updateEmploymentContractInfo } from '../fn/employment-contract/update-employment-contract-info';
 import { UpdateEmploymentContractInfo$Params } from '../fn/employment-contract/update-employment-contract-info';
 
@@ -60,6 +62,35 @@ export class EmploymentContractService extends BaseService {
   saveEmploymentContract(params: SaveEmploymentContract$Params, context?: HttpContext): Observable<EmploymentContractResponse> {
     return this.saveEmploymentContract$Response(params, context).pipe(
       map((r: StrictHttpResponse<EmploymentContractResponse>): EmploymentContractResponse => r.body)
+    );
+  }
+
+  /** Path part for operation `terminateEmploymentContract()` */
+  static readonly TerminateEmploymentContractPath = '/contracts/{id}/terminate';
+
+  /**
+   * Terminate un EmploymentContract par ID! Cette methode permet de terminate un contrat par son ID
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `terminateEmploymentContract()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  terminateEmploymentContract$Response(params: TerminateEmploymentContract$Params, context?: HttpContext): Observable<StrictHttpResponse<any>> {
+    return terminateEmploymentContract(this.http, this.rootUrl, params, context);
+  }
+
+  /**
+   * Terminate un EmploymentContract par ID! Cette methode permet de terminate un contrat par son ID
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `terminateEmploymentContract$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  terminateEmploymentContract(params: TerminateEmploymentContract$Params, context?: HttpContext): Observable<any> {
+    return this.terminateEmploymentContract$Response(params, context).pipe(
+      map((r: StrictHttpResponse<any>): any => r.body)
     );
   }
 

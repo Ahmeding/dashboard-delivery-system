@@ -51,7 +51,7 @@ public class DriverServiceImpl implements DriverService {
     private final UserServiceImpl userServiceImpl;
     private final DriverMapper driverMapper;
     private final UserRepository userRepository;
-    private final ThreadPoolTaskSchedulerBuilder threadPoolTaskSchedulerBuilder;
+
 
     @Transactional
     public void initializeMissingStats() {
@@ -108,7 +108,7 @@ public class DriverServiceImpl implements DriverService {
 
 
         var driverRole = roleRepository.findByName(RoleType.ROLE_DRIVER)
-                .orElseThrow(() -> new IllegalStateException("ROLE USER was not initialized"));
+                .orElseThrow(() -> new IllegalStateException("ROLE Driver was not initialized"));
 
 
         driverToSave.setFirstname(capitalizeFirstLetter(request.firstname()));
@@ -117,16 +117,7 @@ public class DriverServiceImpl implements DriverService {
         driverToSave.setPassword(passwordEncoder.encode(request.password()));
         driverToSave.setRoles(List.of(driverRole));
 
-        EmploymentContract employmentContractToSave = EmploymentContract.builder()
-                .contractType(ContractType.CDD)
-                .contractStatus(ContractStatus.CREATED)
-                .startDate(LocalDate.now())
-                .endDate(LocalDate.now().plusMonths(6))
-                .build();
-
         driverToSave = driverRepository.save(driverToSave);
-        employmentContractToSave.setDriver(driverToSave);
-        contratRepository.save(employmentContractToSave);
         return driverToSave.getId();
 
     }

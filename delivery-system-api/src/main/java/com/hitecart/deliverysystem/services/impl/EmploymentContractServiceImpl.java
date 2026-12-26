@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.services.impl;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dao.DriverRepository;
 import com.hitecart.deliverysystem.dao.EmploymentContractRepository;
+import com.hitecart.deliverysystem.dto.employmentcontract.ContractTerminationRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractResponse;
 import com.hitecart.deliverysystem.exception.EntityNotFoundException;
@@ -12,10 +13,13 @@ import com.hitecart.deliverysystem.exception.InvalidOperationException;
 import com.hitecart.deliverysystem.mapper.EmploymentContractMapper;
 import com.hitecart.deliverysystem.model.Driver;
 import com.hitecart.deliverysystem.model.EmploymentContract;
+import com.hitecart.deliverysystem.model.enums.ContractStatus;
+import com.hitecart.deliverysystem.services.AuditService;
 import com.hitecart.deliverysystem.services.EmploymentContractService;
 import com.hitecart.deliverysystem.services.UserService;
 import com.hitecart.deliverysystem.utils.CheckParmasUtil;
 import com.hitecart.deliverysystem.validator.EmploymentContractValidator;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -24,6 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +41,7 @@ public class EmploymentContractServiceImpl implements EmploymentContractService 
     private final EmploymentContractMapper employmentContractMapper;
     private final UserService userServiceImpl;
     private final DriverRepository driverRepository;
+    private final AuditService auditService;
 
     @Override
     public EmploymentContractResponse save(EmploymentContractRequest request) {
@@ -64,11 +70,34 @@ public class EmploymentContractServiceImpl implements EmploymentContractService 
                 ()-> new EntityNotFoundException("Driver with ID :: " + request.driverId()+"Not Found ")
         );
         EmploymentContract employmentContract = employmentContractMapper.toEntity(request);
+        // Détermination automatique du statut
+        employmentContract.setContractStatus(
+                determineInitialStatus(
+                        request.startDate(),
+                        request.endDate()
+                )
+        );
+
         employmentContract.setDriver(driver);
 
         return employmentContractMapper.toResponse(employmentContractRepository.save(employmentContract));
     }
+    @Transactional
+    public void terminateContract(
+            Integer id,
+            ContractTerminationRequest request) {
 
+        EmploymentContract contract = employmentContractRepository
+                .findById(id)
+                .orElseThrow(() ->
+                        new EntityNotFoundException("Contract not found"));
+
+        contract.setTerminationDate(request.terminationDate());
+        contract.setTerminationReason(request.terminationReason());
+        contract.setTerminationComment(request.terminationComment());
+
+        employmentContractRepository.save(contract);
+    }
     /**
      *
      * @param request
@@ -105,7 +134,12 @@ public class EmploymentContractServiceImpl implements EmploymentContractService 
                         "Aucun EmploymentContract avec L'ID "+id+" n'a ete trouvé dans la base des données",
                         ErrorCodes.CONTRACT_NOT_FOUND)
         );
-
+       /* EmploymentContractResponse response =
+                employmentContractMapper.toResponse(contractById);
+        response.setCreatedByName(
+                auditService.getCreatorName(response.getCreatedBy())
+        );*/
+        employmentContractMapper.toResponse(contractById);
         return employmentContractMapper.toResponse(contractById);
     }
 
@@ -145,7 +179,6 @@ public class EmploymentContractServiceImpl implements EmploymentContractService 
                 = PageRequest.of(page,size, Sort.by("createdAt").descending());
         Page<EmploymentContract> contrats = employmentContractRepository.findAllContracts(pageable);
         List<EmploymentContractResponse> employmentContractResponses = contrats.stream()
-                //.map(EmploymentContractFullDto::fromEntity)
                 .map(employmentContractMapper::toResponse)
                 .toList();
         return new PageResponse<>(
@@ -166,7 +199,17 @@ public class EmploymentContractServiceImpl implements EmploymentContractService 
             throw new InvalidEntityException(msgException, errorCodes,errors);
         }
     }
+private ContractStatus determineInitialStatus(
+LocalDate startDate,
+LocalDate endDate){
 
-
-
+        LocalDate today=LocalDate.now();
+        if(endDate !=null && endDate.isBefore(today)){
+            return ContractStatus.EXPIRED;
+        }
+        if(startDate.isAfter(today)){
+            return ContractStatus.CREATED;
+        }
+return ContractStatus.ACTIVE;
+    }
 }

@@ -10,6 +10,7 @@ export { ClientRequest } from './models/client-request';
 export { ClientResponse } from './models/client-response';
 export { CompanyRequest } from './models/company-request';
 export { CompanyResponse } from './models/company-response';
+export { ContractTerminationRequest } from './models/contract-termination-request';
 export { DeliveryDestinationRequest } from './models/delivery-destination-request';
 export { DeliveryDestinationResponse } from './models/delivery-destination-response';
 export { DeliveryPointCategoryRequest } from './models/delivery-point-category-request';
