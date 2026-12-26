@@ -18,9 +18,6 @@
         class="bi bi-plus fa-sm text-white-50"></i>New Driver</a>
 
     </div>
-
-
-    <!-- DataTales Example -->
     <div class="card shadow mb-4">
       <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">Drivers List</h6>
@@ -47,7 +44,7 @@
               <td>{{ capitalizeName(driver.firstname) }}&nbsp;{{ capitalizeName(driver.lastname) }}</td>
               <td>{{ driver.phoneNbr }}</td>
               <td>{{ driver.email }}</td>
-              <td>{{ driver.drivinglicenseType }}</td>
+              <td>{{ driver.drivingLicenseType }}</td>
               <td>Not Yet</td>
               <td><i
                 [ngClass]="driver.enabled
@@ -206,12 +203,12 @@
             <div class="row mb-3">
               <div class="col-md-6">
                 <div class="form-floating mb-3 mb-md-0">
-                  <span class="text-primary">Driving License N°</span>: {{ selectedDriver.drivinglicenseNbr }}
+                  <span class="text-primary">Driving License N°</span>: {{ selectedDriver.drivingLicenseNbr }}
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-floating mb-3 mb-md-0">
-                  <span class="text-primary">Type Permis</span>: {{selectedDriver.drivinglicenseType}}
+                  <span class="text-primary">Type Permis</span>: {{selectedDriver.drivingLicenseType}}
                 </div>
               </div>
             </div>

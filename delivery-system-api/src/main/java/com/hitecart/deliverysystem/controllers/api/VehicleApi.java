@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.vehicle.VehicleRequest;
 import com.hitecart.deliverysystem.dto.vehicle.VehicleResponse;
+import com.hitecart.deliverysystem.security.authorization.vehicle.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -37,6 +38,7 @@ public interface VehicleApi {
                             description = "L'objet Vehicle n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateVehicle
     ResponseEntity<VehicleResponse> saveVehicle(@RequestBody VehicleRequest vehicleRequest);
 
 
@@ -57,6 +59,7 @@ public interface VehicleApi {
                             description = "L'objet Vehicle n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateVehicle
     ResponseEntity<VehicleResponse> updateVehicleInfo(@PathVariable("vehicleId") Integer vehicleId, @RequestBody  VehicleRequest request);
 
 
@@ -82,6 +85,7 @@ public interface VehicleApi {
                     )
             }
     )
+    @CanReadVehicle
     ResponseEntity<VehicleResponse> findVehicleById(@PathVariable("id") Integer id);
 
 
@@ -107,6 +111,7 @@ public interface VehicleApi {
                     )
             }
     )
+    @CanReadVehicle
     ResponseEntity<VehicleResponse> findVehicleByRegisterNbr(@PathVariable("regisNbr") String regisNbr);
 
 
@@ -124,12 +129,14 @@ public interface VehicleApi {
                     )
             }
     )
+    @CanReadVehicles
     ResponseEntity<List<VehicleResponse>> findAllVehicle();
 
 
 
     @PutMapping(value = UPDATE_ISACTIVE_VEHICLE_ENDPOINT,produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "updateVehicleIsActive")
+    @CanChangeVehicleStatus
     ResponseEntity<VehicleResponse> updateVehicleIsActive(@PathVariable("id") Integer id, @PathVariable("isactive") Boolean isActive);
 
 
@@ -154,6 +161,7 @@ public interface VehicleApi {
                     )
             }
     )
+    @CanDeleteVehicle
      ResponseEntity<?> deleteVehicle(@PathVariable("id") Integer id);
 
 
@@ -161,6 +169,7 @@ public interface VehicleApi {
     @GetMapping(value =FIND_ALL_VEHICLE_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )
     @Operation(operationId = "findAllVehiclesPageable")
+    @CanReadVehicles
     ResponseEntity<PageResponse<VehicleResponse>> findAllVehiclesPageable(
             @RequestParam(name = "page",defaultValue = "1", required = false) int page,
             @RequestParam(name = "size",defaultValue = "10", required = false) int size

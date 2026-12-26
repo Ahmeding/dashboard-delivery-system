@@ -122,7 +122,7 @@ isValidField(currentForm:FormGroup,fieldName:string): boolean{
         email: ['',[Validators.required,Validators.email] ],
         firstname: ['', Validators.required],
         lastname: ['', Validators.required],
-        phoneNum: ['', Validators.required]
+        phoneNbr: ['', Validators.required]
       })
     })
   }
@@ -248,7 +248,7 @@ isValidField(currentForm:FormGroup,fieldName:string): boolean{
       this.currentPointForm.get('contact.email')?.setValue(name.email)
 
       const numPhone = this.fillInputService.generateFrenchPhoneNumber();
-      this.currentPointForm.get('contact.phoneNum')?.setValue(numPhone)
+      this.currentPointForm.get('contact.phoneNbr')?.setValue(numPhone)
 
       const numNameStreet = this.fillInputService.generateRandomFrenchAddress();
       this.currentPointForm.get('addressDto.adresse1')?.setValue(numNameStreet)

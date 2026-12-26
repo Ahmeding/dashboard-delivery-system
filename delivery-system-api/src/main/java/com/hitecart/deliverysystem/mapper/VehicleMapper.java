@@ -8,7 +8,7 @@ import com.hitecart.deliverysystem.model.Vehicle;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
-       // RepairMapper.class
+        AuditNameMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface VehicleMapper {
 

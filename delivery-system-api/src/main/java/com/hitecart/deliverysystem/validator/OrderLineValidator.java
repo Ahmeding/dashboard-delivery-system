@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrderLineValidator {
+
     public static List<String> validate(OrderLineRequest orderLineRequest){
         List<String> errors= new ArrayList<>();
 

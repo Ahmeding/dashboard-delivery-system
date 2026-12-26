@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring",
         uses = {AddressMapper.class,
-                RoleMapper.class
+                RoleMapper.class,AuditNameMapper.class
 })
 public interface ClientMapper {
 

@@ -49,7 +49,7 @@ export class NewClientComponent implements OnInit {
       firstname: [this.clientValue.firstname||'', Validators.required],
       lastname: [this.clientValue.lastname||'', Validators.required],
       email: [this.clientValue.email||'', [Validators.required, Validators.email]],
-      phoneNum: [this.clientValue.phoneNbr||'', Validators.required],
+      phoneNbr: [this.clientValue.phoneNbr||'', Validators.required],
       siren: [this.clientValue.siren||''],
       siret: [this.clientValue.siret||''],
       description: [this.clientValue.description||''],
@@ -136,7 +136,7 @@ export class NewClientComponent implements OnInit {
    this.clientForm.get('email')?.setValue(name.email)
 
    const numPhone= this.fillInputService.generateFrenchPhoneNumber();
-   this.clientForm.get('phoneNum')?.setValue(numPhone)
+   this.clientForm.get('phoneNbr')?.setValue(numPhone)
 
     const numNameStreet = this.fillInputService.generateRandomFrenchAddress();
     this.clientForm.get('address.adresse1')?.setValue(numNameStreet)

@@ -5,6 +5,7 @@ import com.hitecart.deliverysystem.dto.role.RoleRequest;
 import com.hitecart.deliverysystem.dto.user.UserRequest;
 import com.hitecart.deliverysystem.dto.user.UserResponse;
 import com.hitecart.deliverysystem.dto.user.UserUpdateRequest;
+import com.hitecart.deliverysystem.security.authorization.user.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,6 +40,7 @@ public interface UserApi {
                             description = "L'objet User n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateUser
     ResponseEntity<UserResponse> saveUser(@RequestBody UserRequest userRequest);
 
     @PatchMapping(value = UPDATE_USER_ENDPOINT,consumes = MediaType.APPLICATION_JSON_VALUE,produces = MediaType.APPLICATION_JSON_VALUE)
@@ -58,6 +60,7 @@ public interface UserApi {
                             description = "L'objet User n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateUser
     ResponseEntity<UserResponse> updateUserInfo(@PathVariable("userId") Integer userId, @RequestBody UserUpdateRequest request);
 
     @GetMapping(value = FIND_USER_BY_ID_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -81,6 +84,7 @@ public interface UserApi {
                     )
             }
     )
+    @CanReadUser
     ResponseEntity<UserResponse> findUserById(@PathVariable("id") Integer id);
 
 
@@ -106,6 +110,7 @@ public interface UserApi {
                     )
             }
     )
+    @CanReadUser
     ResponseEntity<UserResponse> findUserByEmail(@PathVariable("email") String email);
 
 
@@ -123,6 +128,7 @@ public interface UserApi {
                     )
             }
     )
+    @CanReadUsers
     ResponseEntity<List<UserResponse>> findAllUser();
 
     @DeleteMapping(value = DELETE_USER_ENDPOINT)
@@ -145,6 +151,7 @@ public interface UserApi {
                     )
             }
     )
+    @CanDeleteUser
      ResponseEntity<?> deleteUser(@PathVariable("id") Integer id);
 
 
@@ -160,6 +167,7 @@ public interface UserApi {
     @PatchMapping(UPDATE_USER_ROLES_ENDPOINT)
     @Operation(operationId = "updateUserRoles",
             summary = "update User Roles")
+    @CanUpdateUser
     ResponseEntity<UserResponse> updateUserRoles(@PathVariable Integer id, @RequestBody List<RoleRequest> rolesDto);
 
 
@@ -168,6 +176,7 @@ public interface UserApi {
     @Operation(operationId = "updateUserPassword",
             summary = "update User Password"  // ← stable, custom ID
     )
+    @CanUpdateUser
     ResponseEntity<UserResponse> updateUserPassword(
             @PathVariable Integer id,
             @RequestBody UserRequest userRequest);

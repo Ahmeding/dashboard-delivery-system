@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuoteLineValidator {
+
     public static List<String> validate(QuoteLineRequest quoteLineRequest){
         List<String> errors= new ArrayList<>();
         if (quoteLineRequest == null) {

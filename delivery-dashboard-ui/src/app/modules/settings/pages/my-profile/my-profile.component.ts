@@ -17,7 +17,7 @@ interface User {
   id: number;
   fullname: string;
   email: string;
-  phoneNum: string;
+  phoneNbr: string;
   role: string;
   enabled: boolean;
   accountLocked: boolean;
@@ -43,7 +43,7 @@ export class MyProfileComponent implements OnInit{
     id: 1,
     fullname: 'John Doe',
     email: 'john.doe@example.com',
-    phoneNum: '+1 (555) 123-4567',
+    phoneNbr: '+1 (555) 123-4567',
     role: 'ADMIN',
     enabled: true,
     accountLocked: false,
@@ -108,15 +108,18 @@ getUserById(){
   }
 
 
-  getAvatarColor(name: string): string {
+  getAvatarColor(name: string | undefined | null): string {
     const colors = [
       '#3498db', '#2ecc71', '#e74c3c', '#f1c40f', '#9b59b6',
       '#1abc9c', '#e67e22', '#34495e'
     ];
+    if (!name) {
+      return colors[0];
+    }
+
     const index = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return colors[index % colors.length];
   }
-
   get filteredMissions(): Mission[] {
     if (this.missionFilter === 'all') return this.missions;
     return this.missions.filter(m => m.status.toLowerCase() === this.missionFilter);

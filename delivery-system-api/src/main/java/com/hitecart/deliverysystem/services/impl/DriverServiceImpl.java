@@ -24,10 +24,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -49,7 +51,7 @@ public class DriverServiceImpl implements DriverService {
     private final UserServiceImpl userServiceImpl;
     private final DriverMapper driverMapper;
     private final UserRepository userRepository;
-    private final ThreadPoolTaskSchedulerBuilder threadPoolTaskSchedulerBuilder;
+
 
     @Transactional
     public void initializeMissingStats() {
@@ -105,26 +107,17 @@ public class DriverServiceImpl implements DriverService {
         checkDuplicatUser(driverToSave, userRepository);
 
 
-        var usertRole = roleRepository.findByName(RoleType.ROLE_USER)
-                .orElseThrow(() -> new IllegalStateException("ROLE USER was not initialized"));
+        var driverRole = roleRepository.findByName(RoleType.ROLE_DRIVER)
+                .orElseThrow(() -> new IllegalStateException("ROLE Driver was not initialized"));
 
 
         driverToSave.setFirstname(capitalizeFirstLetter(request.firstname()));
         driverToSave.setLastname(capitalizeFirstLetter(request.lastname()));
-        driverToSave.setEmail(request.lastname().toLowerCase());
+        driverToSave.setEmail(request.email().toLowerCase());
         driverToSave.setPassword(passwordEncoder.encode(request.password()));
-        driverToSave.setRoles(List.of(usertRole));
-
-        EmploymentContract employmentContractToSave = EmploymentContract.builder()
-                .contractType(ContractType.CDD)
-                .contractStatus(ContractStatus.CREATED)
-                .startDate(LocalDate.now())
-                .endDate(LocalDate.now().plusMonths(6))
-                .build();
+        driverToSave.setRoles(List.of(driverRole));
 
         driverToSave = driverRepository.save(driverToSave);
-        employmentContractToSave.setDriver(driverToSave);
-        contratRepository.save(employmentContractToSave);
         return driverToSave.getId();
 
     }
@@ -191,16 +184,25 @@ public class DriverServiceImpl implements DriverService {
         checkID(id, "Le parametre ID driver est null",
                 "Impossible de trouver un driver avec un ID null");
 
-        Driver driverById = driverRepository.findById(id).orElseThrow(
+        Driver existingDriver = driverRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException(
                         "Opps! Aucun driver avec l'id : "
                                 + id + "n'a ete trouvé dans la base donnée",
                         ErrorCodes.DRIVER_NOT_FOUND)
         );
 
-        return driverMapper.toResponse(driverById);
+        DriverResponse driverResponse = driverMapper.toResponse(existingDriver);
+        //driverResponse.setRate(existingDriver.getRate());
+        return driverResponse;
     }
-
+    public void uploadDriverProfilePicture(MultipartFile file, Authentication connectedUser, Integer driverId) {
+        Driver driver = driverRepository.findById(driverId)
+                .orElseThrow(() -> new EntityNotFoundException("No driver found with ID:: " + driverId));
+        User user = ((User) connectedUser.getPrincipal());
+        /*var profilePicture = fileStorageService.saveFile(file, driverId, user.getId());
+        driver.setBookCover(profilePicture);*/
+        driverRepository.save(driver);
+    }
     @Override
     public DriverResponse findByEmail(String email) {
         checkEmail(email, "ERREUR ! Le parametre EMAIL driver est null ",
@@ -218,9 +220,6 @@ public class DriverServiceImpl implements DriverService {
 
     @Override
     public List<DriverResponse> findAll() {
-        List<Driver> drivers = driverRepository.findAll();
-        List<DriverResponse> driverBasicDtos = drivers.stream().map(driverMapper::toResponse).toList();
-        // return driverBasicDtos;
         return driverRepository.findAll().stream()
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
@@ -232,7 +231,6 @@ public class DriverServiceImpl implements DriverService {
     @Override
     public List<DriverResponse> findAllIsActive(Boolean isActive) {
         return driverRepository.findAllByEnabled(isActive).stream()
-                //.map(DriverFullDto::fromEntity)
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
                     return driverBasicDto;
@@ -245,7 +243,6 @@ public class DriverServiceImpl implements DriverService {
         Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
         Page<Driver> drivers = driverRepository.findAllDrivers(pageable);
         List<DriverResponse> driverBasicDtos = drivers.stream()
-                //.map(DriverFullDto::fromEntity)
                 .map(driver -> {
                     DriverResponse driverBasicDto = driverMapper.toResponse(driver);
                     return driverBasicDto;

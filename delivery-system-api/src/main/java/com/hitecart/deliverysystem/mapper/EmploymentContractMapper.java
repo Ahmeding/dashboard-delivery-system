@@ -6,7 +6,7 @@ import com.hitecart.deliverysystem.model.Driver;
 import com.hitecart.deliverysystem.model.EmploymentContract;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring",
+@Mapper(componentModel = "spring", uses= AuditNameMapper.class,
         unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface EmploymentContractMapper {
 
@@ -14,6 +14,8 @@ public interface EmploymentContractMapper {
     EmploymentContract toEntity(EmploymentContractRequest request);
 
     @Mapping(target = "driverId",source ="driver.id")
+    @Mapping(target = "driverFirstname",source="driver.firstname")
+    @Mapping(target = "driverLastname",source="driver.lastname")
     EmploymentContractResponse toResponse(EmploymentContract entity);
     // Map driverId to Driver entity
 

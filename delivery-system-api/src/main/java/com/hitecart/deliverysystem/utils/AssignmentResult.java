@@ -13,6 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class AssignmentResult {
+
     private Mission mission;
     private Vehicle vehicle;
     private List<Driver> drivers;

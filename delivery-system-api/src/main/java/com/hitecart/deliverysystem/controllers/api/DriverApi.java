@@ -4,6 +4,7 @@ import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.driver.DriverRequest;
 import com.hitecart.deliverysystem.dto.driver.DriverResponse;
 import com.hitecart.deliverysystem.dto.driver.DriverUpdateRequest;
+import com.hitecart.deliverysystem.security.authorization.driver.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -56,6 +58,7 @@ public interface DriverApi {
                             description = "Driver object is not valid",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateDriver
     ResponseEntity<Integer> saveDriver(@RequestBody DriverRequest driverRequest);
 
     /**
@@ -85,6 +88,7 @@ public interface DriverApi {
                             description = "Driver object is not valid",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateDriver
     ResponseEntity<Integer> updateDriverInfo(@PathVariable("driverId") Integer driverId, @RequestBody DriverUpdateRequest request);
 
     /**
@@ -115,6 +119,7 @@ public interface DriverApi {
                     )
             }
     )
+    @CanReadDriverByID
     ResponseEntity<DriverResponse> findDriverById(@PathVariable("id") Integer id);
 
     /**
@@ -146,6 +151,7 @@ public interface DriverApi {
                     )
             }
     )
+    @CanReadDriver
     ResponseEntity<DriverResponse> findDriverByEmail(@PathVariable("email") String email);
 
     /**
@@ -158,6 +164,7 @@ public interface DriverApi {
             value = FIND_ALL_BY_ISACTIVE_DRIVER_ENDPOINT,
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "findAllDriverIsActive")
+    @CanReadDrivers
     ResponseEntity<List<DriverResponse>> findAllDriverIsActive(@PathVariable("isactive") Boolean isActive);
 
     /**
@@ -180,6 +187,7 @@ public interface DriverApi {
                     )
             }
     )
+    @CanReadDrivers
     ResponseEntity<List<DriverResponse>> findAllDriver();
 
     /**
@@ -192,6 +200,7 @@ public interface DriverApi {
      */
     @Operation(operationId = "updateDriverIsActive")
     @PutMapping(value = UPDATE_ISACTIVE_DRIVER_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
+    @CanUpdateDriver
     ResponseEntity<DriverResponse> updateDriverIsActive(@PathVariable("id") Integer id, @PathVariable("isactive") Boolean isActive);
 
     /**
@@ -203,6 +212,7 @@ public interface DriverApi {
      */
     @Operation(operationId = "findAllDriversPageable")
     @GetMapping(value = FIND_ALL_DRIVERS_PAGEABLE_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
+    @CanReadDrivers
     ResponseEntity<PageResponse<DriverResponse>> findAllDriversPageable(
             @RequestParam(name = "page", defaultValue = "0", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size
@@ -233,5 +243,6 @@ public interface DriverApi {
                     )
             }
     )
+    @CanDeleteDriver
     ResponseEntity<?> deleteDriver(@PathVariable("id") Integer id);
 }

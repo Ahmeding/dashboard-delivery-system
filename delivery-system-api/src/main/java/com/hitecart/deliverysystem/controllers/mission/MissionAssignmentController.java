@@ -4,8 +4,6 @@ import com.hitecart.deliverysystem.controllers.api.MissionAssignmentApi;
 import com.hitecart.deliverysystem.dto.mission.MissionAssignmentRequest;
 import com.hitecart.deliverysystem.dto.mission.MissionResponse;
 import com.hitecart.deliverysystem.dto.missionvehicle.MissionVehicleRequest;
-import com.hitecart.deliverysystem.services.AutoGenerateMissionAssigmentService;
-import com.hitecart.deliverysystem.services.AutoGeneratingWeeklyPlanningService;
 import com.hitecart.deliverysystem.services.MissionAssignmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +15,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MissionAssignmentController implements MissionAssignmentApi {
     private final MissionAssignmentService missionAssignmentService;
-    private final AutoGeneratingWeeklyPlanningService autoGeneratingWeeklyPlanningService;
-    private final AutoGenerateMissionAssigmentService autoGenerateMissionAssigmentService;
 
 
     @Override
@@ -38,14 +34,5 @@ public class MissionAssignmentController implements MissionAssignmentApi {
         return ResponseEntity.ok( missionAssignmentService.managingVehicleDriverAssigment(missionId,missionAssignmentRequest));
     }
 
-    @Override
-    public ResponseEntity<List<Integer>> generateMissions() {
-        return ResponseEntity.ok( autoGeneratingWeeklyPlanningService.generateMissions());
-    }
-
-    @Override
-    public void generateWeeklyAssignments() {
-        autoGenerateMissionAssigmentService.generateWeeklyAssignments();
-    }
 
 }

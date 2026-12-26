@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrderValidator {
+
     public static List<String> validate(OrderRequest orderRequest){
         List<String> errors= new ArrayList<>();
 

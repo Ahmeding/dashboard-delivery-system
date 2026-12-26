@@ -32,4 +32,4 @@ export function findAllUsersPageable(http: HttpClient, rootUrl: string, params?:
   );
 }
 
-findAllUsersPageable.PATH = '/users/';
+findAllUsersPageable.PATH = '/users/all/users';

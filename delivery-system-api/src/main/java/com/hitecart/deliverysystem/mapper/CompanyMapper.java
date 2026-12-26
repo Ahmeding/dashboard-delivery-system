@@ -8,7 +8,7 @@ import com.hitecart.deliverysystem.model.Driver;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
-        AddressMapper.class,
+        AddressMapper.class,AuditNameMapper.class
 
 },unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface CompanyMapper {

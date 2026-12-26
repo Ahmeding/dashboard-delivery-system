@@ -12,7 +12,7 @@ uses = {
         AddressMapper.class,
         DeliveryPointContactMapper.class,
         RecurrencePatternMapper.class,
-        //DeliveryDestinationMapper.class,
+        AuditNameMapper.class,
         ClientMapper.class,
         DeliveryPointCategoryMapper.class
 })

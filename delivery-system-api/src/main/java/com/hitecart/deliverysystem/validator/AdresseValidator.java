@@ -8,6 +8,7 @@ import java.util.List;
 
 public class AdresseValidator {
 
+
     public static List<String> validate(AddressRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

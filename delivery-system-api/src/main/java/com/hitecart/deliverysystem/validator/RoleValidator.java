@@ -9,6 +9,7 @@ import java.util.List;
 
 public class RoleValidator {
 
+
     public static List<String> validate(RoleRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

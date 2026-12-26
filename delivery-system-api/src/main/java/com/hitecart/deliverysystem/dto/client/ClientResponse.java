@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.client;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.dto.address.AddressRequest;
 import com.hitecart.deliverysystem.dto.deliverypoint.DeliveryPointResponse;
 import com.hitecart.deliverysystem.dto.notification.NotificationResponse;
@@ -16,10 +17,8 @@ import java.util.List;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class ClientResponse {
+public class ClientResponse extends AbstractAuditResponse {
 
     private Integer id;
     private String reference;
@@ -37,11 +36,6 @@ public class ClientResponse {
     private String siren;
     private boolean accountLocked;
     private boolean enabled;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime createdAt;
-    private Integer createdBy;
 
     private List<RoleResponse> roles;
     private List<NotificationResponse> notifications;

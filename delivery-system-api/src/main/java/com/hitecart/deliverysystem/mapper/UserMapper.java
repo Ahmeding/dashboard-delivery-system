@@ -8,7 +8,7 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
         AddressMapper.class,
-        RoleMapper.class
+        RoleMapper.class,AuditNameMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface UserMapper {
 

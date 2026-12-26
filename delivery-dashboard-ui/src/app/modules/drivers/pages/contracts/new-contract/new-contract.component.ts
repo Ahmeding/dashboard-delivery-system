@@ -48,45 +48,57 @@ export class NewContractComponent  implements OnInit{
   private getAllDrivers() {
     this.driverService.findAllDriver().subscribe({
       next:(allDriversResponse)=>{
-        console.log("-------------> "+allDriversResponse.length);
         this.allDrivers=allDriversResponse  ;
-        console.log(this.allDrivers.length);
         this.contractForm.patchValue({
-          vehiculeDto: this.contractValue?.driverId || null
+          driver: this.contractValue?.driverId || null
         });
       },
       error:(err)=>{
-        console.log(err);
       }
     })
   }
   initForm(){
     this.contractForm= new FormGroup({
       id: new FormControl(this.contractValue?.id || null), // Ensure id is included
-      chauffeurDto: new FormControl(this.contractValue?.driverId || null,Validators.required),
-      typeContrat: new FormControl(this.contractValue?.contractType || '',Validators.required),
-      dateDebut: new FormControl(this.contractValue?.startDate || '',Validators.required),
-      dateFin: new FormControl(this.contractValue?.endDate || '',Validators.required),
+      driverId: new FormControl(this.contractValue?.driverId || null,Validators.required),
+      contractType: new FormControl(this.contractValue?.contractType || '',Validators.required),
+      startDate: new FormControl(this.contractValue?.startDate || '',Validators.required),
+      endDate: new FormControl(this.contractValue?.endDate ?? null),
     });
+
+    this.updateEndDateValidation(this.contractForm.get('contractType')?.value);
+    this.contractForm.get('contractType')?.valueChanges
+      .subscribe(type=>{
+        this.updateEndDateValidation(type);
+      });
+  }
+  private updateEndDateValidation(type: string | null): void {
+    const endDate = this.contractForm.get('endDate');
+
+    if (type === 'CDD') {
+      endDate?.setValidators([Validators.required]);
+    } else {
+      endDate?.clearValidators();
+      endDate?.setValue(null);
+    }
+
+    endDate?.updateValueAndValidity();
   }
 
   loadRepairToEdit(rId:number){
     this.contractService.findEmploymentContractById({id:rId}).subscribe({
       next:(contractToEditResponse)=>{
         this.contractValue= contractToEditResponse;
-
         // Find and set the matching vehicle object reference
         const matchingDriver = this.allDrivers.find(d => d.id === this.contractValue.driverId);
-        console.log(matchingDriver);
         this.contractForm.patchValue({
-          vehiculeDto: matchingDriver, // Set the vehicle reference
-          type: this.contractValue.contractType,
-          dateDebut: this.dateUtils.setToInputDate(this.contractValue.startDate),
-          dateFin: this.dateUtils.setToInputDate(this.contractValue.endDate),
+          driver: matchingDriver, // Set the vehicle reference
+          contractType: this.contractValue.contractType,
+          startDate: this.dateUtils.setToInputDate(this.contractValue.startDate),
+          endDate: this.dateUtils.setToInputDate(this.contractValue.endDate),
         });
       },
       error:(err)=>{
-        console.log(err);
       }
     })
   }
@@ -96,24 +108,21 @@ export class NewContractComponent  implements OnInit{
       const contractData: EmploymentContractRequest=this.contractForm.value;
       if(this.contractValue?.id){
         contractData.id =this.contractValue.id;
-        console.log("updating");
-        this.saveRepair(contractData,"Updating","updating");
+        this.saveContract(contractData,"Updating","updating");
       }else{
-        this.saveRepair(contractData,"Registration","registering");
-        console.log("register");
+        this.saveContract(contractData,"Registration","registering");
       }
     }
   }
 
-  saveRepair(contractData: EmploymentContractRequest, successMsg: string, errorMsg: string){
+  saveContract(contractData: EmploymentContractRequest, successMsg: string, errorMsg: string){
     this.contractService.saveEmploymentContract({body:contractData}).subscribe({
       next:(response)=>{
         this.alertService.alertSuccess(successMsg+" completed successfully!")
-        this.router.navigate(['dirvers','contracts']);
+        this.navigateToContractList();
       },
       error:(err)=>{
-        console.log(err);
-        this.alertService.alertError("An error occurred while "+errorMsg+" the reparation.")
+        this.alertService.alertError("An error occurred while "+errorMsg+" the contract.")
 
       }
     });

@@ -20,11 +20,6 @@ public class AuthenticationController implements AuthenticationApi {
     private final AuthentificationService authentificationService;
 
     @Override
-    public ResponseEntity<UserResponse> signup(SignupRequest signupRequest) {
-        return ResponseEntity.ok(authentificationService.signup(signupRequest));
-    }
-
-    @Override
     public ResponseEntity<JwtAuthenticationResponse> signin(SigninRequest signinRequest) {
   /*
         authenticationManager.authenticate(

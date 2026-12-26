@@ -5,6 +5,7 @@ import com.hitecart.deliverysystem.dto.order.OrderRequest;
 import com.hitecart.deliverysystem.dto.order.OrderResponse;
 import com.hitecart.deliverysystem.dto.quote.QuoteRequest;
 import com.hitecart.deliverysystem.dto.quote.QuoteResponse;
+import com.hitecart.deliverysystem.security.authorization.Quote.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -43,6 +44,7 @@ public interface QuoteApi {
                             description = "L'objet Quote n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateQuote
     ResponseEntity<QuoteResponse> saveQuote(@RequestBody QuoteRequest quoteRequest);
 
 
@@ -66,6 +68,7 @@ public interface QuoteApi {
                             description = "L'objet Order  n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateQuote
     ResponseEntity<QuoteResponse> updateQuoteInfo(@PathVariable("quoteId")Integer quoteId, @RequestBody QuoteRequest quoteRequest);
 
 
@@ -91,6 +94,7 @@ public interface QuoteApi {
                     )
             }
     )
+    @CanReadQuote
     ResponseEntity<QuoteResponse> findQuoteById(@PathVariable("id") Integer id);
 
 
@@ -117,6 +121,7 @@ public interface QuoteApi {
                     )
             }
     )
+    @CanReadQuote
     ResponseEntity<QuoteResponse> findQuoteByCode(@PathVariable("code") String code);
 
 
@@ -135,6 +140,7 @@ public interface QuoteApi {
                     )
             }
     )
+    @CanReadQuotes
     ResponseEntity<List<QuoteResponse>> findAllQuote();
 
 
@@ -158,11 +164,13 @@ public interface QuoteApi {
                     )
             }
     )
+    @CanDeleteQuote
      ResponseEntity<?> deleteQuote(@PathVariable("id") Integer id);
 
     @GetMapping(value =FIND_ALL_QUOTE_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )
     @Operation(operationId = "findAllQuotesPageable")
+    @CanReadQuotes
     ResponseEntity<PageResponse<QuoteResponse>> findAllQuotesPageable(
             @RequestParam(name = "page",defaultValue = "1", required = false) int page,
             @RequestParam(name = "size",defaultValue = "10", required = false) int size

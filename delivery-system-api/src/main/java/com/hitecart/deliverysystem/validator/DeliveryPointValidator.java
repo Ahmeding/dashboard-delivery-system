@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DeliveryPointValidator {
+
     public static List<String> validate(DeliveryPointRequest request){
         List<String> errors= new ArrayList<>();
         if (request == null) {

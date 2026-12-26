@@ -14,11 +14,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring",
-        uses = {
-
-/*                DriverVehicleMapper.class,
-                RoleMapper.class,
-                DriverStatsMapper.class */},
+        uses = AuditNameMapper.class,
                 unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface DriverMapper {
 
@@ -26,6 +22,7 @@ public interface DriverMapper {
     @Mapping(target = "employmentContracts", source = "employmentContracts")
     @Mapping(target = "assignments", source = "assignments")
     @Mapping(target = "roles", source = "roles")
+    @Mapping(target = "drivingLicenseNbr", source = "drivingLicenseNbr")
     Driver toEntity(DriverRequest request);
 
     @Mapping(target = "address", source = "address")
@@ -33,6 +30,7 @@ public interface DriverMapper {
     @Mapping(target = "assignmentIds", source = "assignments")
     @Mapping(target = "roles", source = "roles")
     @Mapping(target = "stats", source = "stats")
+    @Mapping(target = "rate" , expression = "java(entity.getRate())")
     DriverResponse toResponse(Driver entity);
 
     default List<Integer> mapEmploymentContractsIds(List<EmploymentContract> employmentContracts) {
@@ -42,7 +40,7 @@ public interface DriverMapper {
     }
 
     default List<Integer> mapAssignmentIds(List<DriverVehicle> assignments) {
-        return assignments == null ?null:assignments.stream()
+        return assignments == null ? null:assignments.stream()
                 .map(DriverVehicle::getId)
                 .collect(Collectors.toList());
     }

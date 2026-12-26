@@ -12,7 +12,7 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
         VehicleMapper.class,
-        //SparePartMapper.class
+        AuditNameMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface RepairMapper {
 

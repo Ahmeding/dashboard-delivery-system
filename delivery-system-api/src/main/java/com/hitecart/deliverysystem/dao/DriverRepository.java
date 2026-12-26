@@ -23,6 +23,7 @@ public interface DriverRepository extends JpaRepository<Driver,Integer> {
 
    Optional<Driver> findDriverByEmail(String email);
    List<Driver> findAllByEnabled(Boolean isActive);
+
    @Query("""
             SELECT driver
             FROM Driver driver
@@ -54,6 +55,6 @@ public interface DriverRepository extends JpaRepository<Driver,Integer> {
     Boolean existsByEmailIgnoreCase(String email);
     Boolean existsBySecuNbr(String secuNbr);
     Boolean existsByRib(String rib);
-    Boolean existsByDrivinglicenseNbr(String drivinglicenseNbr);
+    Boolean existsByDrivingLicenseNbr(String drivingLicenseNbr);
     Boolean existsByPhoneNbr(String phoneNbr);
 }

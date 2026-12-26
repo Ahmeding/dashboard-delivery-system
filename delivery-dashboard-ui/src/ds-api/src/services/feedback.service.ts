@@ -14,9 +14,12 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { ClientResponse } from '../models/client-response';
 import { deleteFeedback } from '../fn/feedback/delete-feedback';
 import { DeleteFeedback$Params } from '../fn/feedback/delete-feedback';
+import { FeedbackResponse } from '../models/feedback-response';
+import { findAllFeedBackByDriver } from '../fn/feedback/find-all-feed-back-by-driver';
+import { FindAllFeedBackByDriver$Params } from '../fn/feedback/find-all-feed-back-by-driver';
 import { findAllFeedBackByDriverPageable } from '../fn/feedback/find-all-feed-back-by-driver-pageable';
 import { FindAllFeedBackByDriverPageable$Params } from '../fn/feedback/find-all-feed-back-by-driver-pageable';
-import { PageResponseFeedBackResponse } from '../models/page-response-feed-back-response';
+import { PageResponseFeedbackResponse } from '../models/page-response-feedback-response';
 import { saveFeedback } from '../fn/feedback/save-feedback';
 import { SaveFeedback$Params } from '../fn/feedback/save-feedback';
 import { updateFeedbackInfo } from '../fn/feedback/update-feedback-info';
@@ -87,7 +90,7 @@ export class FeedbackService extends BaseService {
   }
 
   /** Path part for operation `findAllFeedBackByDriverPageable()` */
-  static readonly FindAllFeedBackByDriverPageablePath = '/feedbacks/{driverId}';
+  static readonly FindAllFeedBackByDriverPageablePath = '/feedbacks/pageable/by-driver-id/{driverId}';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
@@ -95,7 +98,7 @@ export class FeedbackService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  findAllFeedBackByDriverPageable$Response(params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<StrictHttpResponse<PageResponseFeedBackResponse>> {
+  findAllFeedBackByDriverPageable$Response(params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<StrictHttpResponse<PageResponseFeedbackResponse>> {
     return findAllFeedBackByDriverPageable(this.http, this.rootUrl, params, context);
   }
 
@@ -105,14 +108,39 @@ export class FeedbackService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  findAllFeedBackByDriverPageable(params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<PageResponseFeedBackResponse> {
+  findAllFeedBackByDriverPageable(params: FindAllFeedBackByDriverPageable$Params, context?: HttpContext): Observable<PageResponseFeedbackResponse> {
     return this.findAllFeedBackByDriverPageable$Response(params, context).pipe(
-      map((r: StrictHttpResponse<PageResponseFeedBackResponse>): PageResponseFeedBackResponse => r.body)
+      map((r: StrictHttpResponse<PageResponseFeedbackResponse>): PageResponseFeedbackResponse => r.body)
+    );
+  }
+
+  /** Path part for operation `findAllFeedBackByDriver()` */
+  static readonly FindAllFeedBackByDriverPath = '/feedbacks/by-driver-id/{driverId}';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `findAllFeedBackByDriver()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  findAllFeedBackByDriver$Response(params: FindAllFeedBackByDriver$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<FeedbackResponse>>> {
+    return findAllFeedBackByDriver(this.http, this.rootUrl, params, context);
+  }
+
+  /**
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `findAllFeedBackByDriver$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  findAllFeedBackByDriver(params: FindAllFeedBackByDriver$Params, context?: HttpContext): Observable<Array<FeedbackResponse>> {
+    return this.findAllFeedBackByDriver$Response(params, context).pipe(
+      map((r: StrictHttpResponse<Array<FeedbackResponse>>): Array<FeedbackResponse> => r.body)
     );
   }
 
   /** Path part for operation `deleteFeedback()` */
-  static readonly DeleteFeedbackPath = '/feedbacks/by-id/{id}';
+  static readonly DeleteFeedbackPath = '/feedbacks/delete/by-id/{feedbackId}';
 
   /**
    * Supprimer un Client par ID! Cette methode permet de suprimmer un client par son ID

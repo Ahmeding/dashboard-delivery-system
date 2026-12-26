@@ -41,28 +41,29 @@ export class NewDriverComponent  implements OnInit {
   }
 
 
-  private initForm() {
-    this.driverForm = new FormGroup({
-      id: new FormControl(null),
-      firstname: new FormControl(this.driverValue?.firstname || '', [Validators.required]),
-      lastname: new FormControl(this.driverValue?.lastname || '', [Validators.required]),
-      email: new FormControl(this.driverValue?.email || '', [Validators.required, Validators.email]),
-      password: new FormControl(this.driverValue?.password || 'password'),
-      phoneNum: new FormControl(this.driverValue?.phoneNbr || '', [Validators.required, Validators.pattern('^[0-9]*$')]),
-      dateOfBirth: new FormControl(this.driverValue?.birthDate || '', [Validators.required]),
-      drivinglicenseNbr: new FormControl(this.driverValue?.drivinglicenseNbr || '', [Validators.required, Validators.pattern(/^\d{12}$/)]),
-      drivingLicenseType: new FormControl(this.driverValue?.drivinglicenseType || '', [Validators.required]),
-      rib: new FormControl(this.driverValue?.rib || '', [Validators.required, Validators.pattern(/^[A-Z]{2}\d{2}\d{5}\d{5}\d{11}\d{2}$/)]),
-      numSecu: new FormControl(this.driverValue?.secuNbr || '', [Validators.required, Validators.pattern(/^\d{13}$/)]),
-      address: new FormGroup({
-        adresse1: new FormControl(this.driverValue.address?.street || '', [Validators.required]),
-        adresse2: new FormControl(this.driverValue.address?.additionalInfo || ''),
-        codepostal: new FormControl(this.driverValue.address?.postalCode || '', [Validators.required, Validators.pattern('^[0-9]{5}$')]),
-        pays: new FormControl(this.driverValue.address?.country || '', [Validators.required]),
-        ville: new FormControl(this.driverValue.address?.city || '', [Validators.required])
+    private initForm() {
+      this.driverForm = new FormGroup({
+        id: new FormControl(null),
+        firstname: new FormControl(this.driverValue?.firstname || '', [Validators.required]),
+        lastname: new FormControl(this.driverValue?.lastname || '', [Validators.required]),
+        email: new FormControl(this.driverValue?.email || '', [Validators.required, Validators.email]),
+        password: new FormControl(this.driverValue?.password || 'password'),
+        phoneNbr: new FormControl(this.driverValue?.phoneNbr || '', [Validators.required, Validators.pattern('^[0-9]*$')]),
+        birthDate: new FormControl(this.driverValue?.birthDate || '', [Validators.required]),
+        drivingLicenseNbr: new FormControl(this.driverValue?.drivingLicenseNbr || '', [Validators.required, Validators.pattern(/^\d{12}$/)]),
+        drivingLicenseType: new FormControl(this.driverValue?.drivingLicenseType || '', [Validators.required]),
+        rib: new FormControl(this.driverValue?.rib || '', [Validators.required, Validators.pattern(/^[A-Z]{2}\d{2}\d{5}\d{5}\d{11}\d{2}$/)]),
+        secuNbr: new FormControl(this.driverValue?.secuNbr || '', [Validators.required, Validators.pattern(/^\d{13}$/)]),
+        address: new FormGroup({
+
+          street: new FormControl(this.driverValue?.address?.street || '', [Validators.required]),
+          additionalInfo: new FormControl(this.driverValue?.address?.additionalInfo || ''),
+          postalCode: new FormControl(this.driverValue?.address?.postalCode || '', [Validators.required, Validators.pattern('^[0-9]{5}$')]),
+          country: new FormControl(this.driverValue?.address?.country || '', [Validators.required]),
+          city: new FormControl(this.driverValue?.address?.city || '', [Validators.required])
+        })
       })
-    })
-  }
+    }
 
   private loadDriverToEditing(vId: number) {
     this.isNewDriver = false;
@@ -320,23 +321,23 @@ export class NewDriverComponent  implements OnInit {
     return `${prefix}${digits.slice(0, 2)}${digits.slice(2, 4)}${digits.slice(4, 6)}${digits.slice(6)}`;
   }
   onGeneratePhoneNumClick() {
-    const phoneNum= this.generateFrenchPhoneNumber();
-    this.driverForm.get('phoneNum')?.setValue(phoneNum);
+    const phoneNbr= this.generateFrenchPhoneNumber();
+    this.driverForm.get('phoneNbr')?.setValue(phoneNbr);
 
     const generatedIBAN = this.generateIBAN();
     this.driverForm.get('rib')?.setValue(generatedIBAN);
 
     const random13DigitNumber = this.generateRandomNumSecu();
-    this.driverForm.get('numSecu')?.setValue(random13DigitNumber);
+    this.driverForm.get('secuNbr')?.setValue(random13DigitNumber);
 
     const generatedNumber = this.generateDrivingLicenseNumber();
-    this.driverForm.get('drivinglicenseNbr')?.setValue(generatedNumber);
+    this.driverForm.get('drivingLicenseNbr')?.setValue(generatedNumber);
 
     const randomCity : RandomCity=this.generateRandomCityAndPostalCode();
     const randomAddress = this.generateRandomFrenchAddress();
-    this.driverForm.get('address.adresse1')?.setValue(randomAddress);
-    this.driverForm.get('address.codepostal')?.setValue(randomCity.postalCode);
-    this.driverForm.get('address.ville')?.setValue(randomCity.city);
-    this.driverForm.get('address.pays')?.setValue("France");
+    this.driverForm.get('address.street')?.setValue(randomAddress);
+    this.driverForm.get('address.postalCode')?.setValue(randomCity.postalCode);
+    this.driverForm.get('address.city')?.setValue(randomCity.city);
+    this.driverForm.get('address.country')?.setValue("France");
   }
 }

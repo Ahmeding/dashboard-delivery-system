@@ -26,12 +26,12 @@ export interface DriverRequest {
   /**
    * Government-issued driving license number
    */
-  drivinglicenseNbr: string;
+  drivingLicenseNbr: string;
 
   /**
    * License classification type
    */
-  drivinglicenseType: 'B' | 'E' | 'CD';
+  drivingLicenseType: 'B' | 'E' | 'CD';
 
   /**
    * Professional email address

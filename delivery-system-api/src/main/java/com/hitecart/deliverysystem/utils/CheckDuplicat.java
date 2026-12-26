@@ -47,10 +47,10 @@ public class CheckDuplicat {
     }
 
     private static void checkDrivinglicenseNbr(DriverRequest driverRequest, DriverRepository driverRepository) {
-        Boolean  isExists=  driverRepository.existsByDrivinglicenseNbr(driverRequest.drivinglicenseNbr());
+        Boolean  isExists=  driverRepository.existsByDrivingLicenseNbr(driverRequest.drivingLicenseNbr());
         if(isExists) {
             throw new InvalidOperationException(
-                    "Driving license Nbr is already in use: " + driverRequest.drivinglicenseNbr(),
+                    "Driving license Nbr is already in use: " + driverRequest.drivingLicenseNbr(),
                     ErrorCodes.DRIVER_NOT_VALID_OPERATION // Use appropriate error code
             );
         }

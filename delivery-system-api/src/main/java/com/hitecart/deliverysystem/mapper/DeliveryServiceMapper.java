@@ -11,7 +11,9 @@ import org.mapstruct.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.WARN)
+@Mapper(componentModel = "spring",
+        uses = AuditNameMapper.class,
+        unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface DeliveryServiceMapper {
 
 

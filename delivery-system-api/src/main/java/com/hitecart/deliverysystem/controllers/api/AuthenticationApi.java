@@ -17,18 +17,6 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Authentication : enregistrement")
 public interface AuthenticationApi {
 
-    @PostMapping(value = "/signup", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(operationId = "signup", description = "Permet à un utilisateur à s'enregitrer",
-            responses = {
-                    @ApiResponse(responseCode = "200",
-                            description = "Le compte utilsateur à ete creer avec succés"),
-
-                    @ApiResponse(responseCode = "400",
-                            description = "Utilsateur invalide , la creation de compte à été echoué")
-            })
-    ResponseEntity<UserResponse> signup(@RequestBody SignupRequest signupRequest);
-
-
     @PostMapping(value = "/signin", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "signin", description = "Permet à un utilisateur de se connecter",
             responses = {

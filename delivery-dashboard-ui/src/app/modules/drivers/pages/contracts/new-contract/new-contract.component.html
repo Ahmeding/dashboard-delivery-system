@@ -13,17 +13,17 @@
           <form  [formGroup]="contractForm" (ngSubmit)="onSubmit()">
             <div class="row g-4">
               <div class="col-md-6"><div class="form-group">
-                <select id="driver" class="form-control" formControlName="driverBasicDto"
-                        [class.is-invalid]="contractForm.get('driverBasicDto')?.invalid && contractForm.get('driverBasicDto')?.touched">
-                  <option [ngValue]="undefined" disabled selected>Select Vehicle</option>
-                  <option *ngFor="let d of allDrivers" [ngValue]="d">{{d.firstname}}&nbsp;{{d.lastname}}</option>
+                <select id="driverId" class="form-control" formControlName="driverId"
+                        [class.is-invalid]="contractForm.get('driverId')?.invalid && contractForm.get('driverId')?.touched">
+                  <option [ngValue]="undefined" disabled selected>Select Driver</option>
+                  <option *ngFor="let d of allDrivers" [ngValue]="d.id">{{d.firstname}}&nbsp;{{d.lastname}}</option>
                 </select>
-                <label for="driver">Select Driver</label>
+                <label for="driverId">Select Driver</label>
                 <small class="invalid-feedback">Driver is required</small>
               </div></div>
               <div class="col-md-6"><div class="form-group">
-                <select id="type" class="form-control" formControlName="typeContrat"
-                        [class.is-invalid]="contractForm.get('typeContrat')?.invalid && contractForm.get('typeContrat')?.touched">
+                <select id="type" class="form-control" formControlName="contractType"
+                        [class.is-invalid]="contractForm.get('contractType')?.invalid && contractForm.get('contractType')?.touched">
                   <option [ngValue]="undefined" disabled selected>Select Contract Type</option>
                   <option  value="CDI">CDI</option>
                   <option  value="CDD">CDD</option>
@@ -36,20 +36,25 @@
                   type="date"
                   id="startdate"
                   class="form-control"
-                  formControlName="dateDebut"
-                  [class.is-invalid]="contractForm.get('dateDebut')?.invalid && contractForm.get('dateDebut')?.touched"/>
+                  formControlName="startDate"
+                  [class.is-invalid]="contractForm.get('startDate')?.invalid && contractForm.get('startDate')?.touched"/>
                 <label for="startdate">Start Date</label>
                 <small class="invalid-feedback">Start date is required</small>
               </div></div>
-              <div class="col-md-6"><div class="form-group">
+
+              <div class="col-md-6"
+                   *ngIf="contractForm.get('contractType')?.value === 'CDD'"><div class="form-group">
                 <input
                   type="date"
                   id="endDate"
                   class="form-control"
-                  formControlName="dateFin"
-                  [class.is-invalid]="contractForm.get('dateFin')?.invalid && contractForm.get('dateFin')?.touched"/>
+                  formControlName="endDate"
+                  [class.is-invalid]="contractForm.get('endDate')?.invalid &&
+                                     contractForm.get('endDate')?.touched"
+                  />
                 <label for="endDate">End Date</label>
                 <small class="invalid-feedback">End Date is required</small>
+
               </div></div>
             </div>
             <div class="form-actions mt-4">
@@ -60,7 +65,7 @@
                 type="submit"
                 class="btn btn-primary btn-block"
                 [disabled]="contractForm.invalid">
-                <i class="bi bi-save"></i> Save Repair
+                <i class="bi bi-save"></i> Save Contract
               </button></div>
           </form>
         </div>
