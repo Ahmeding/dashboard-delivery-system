@@ -6,7 +6,9 @@ import com.hitecart.deliverysystem.model.Driver;
 import com.hitecart.deliverysystem.model.Feedback;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring",unmappedTargetPolicy = ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring",
+        uses = AuditNameMapper.class,
+        unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface FeedbackMapper {
 
     @Mapping(target = "driver",source = "driverId")

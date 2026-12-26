@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.driver;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.dto.address.AddressResponse;
 import com.hitecart.deliverysystem.dto.role.RoleResponse;
 import com.hitecart.deliverysystem.model.DriverStats;
@@ -14,10 +15,8 @@ import java.util.List;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class DriverResponse {
+public class DriverResponse extends AbstractAuditResponse {
 
     @Schema(description = "Unique user identifier", example = "12345")
     private Integer id;
@@ -51,17 +50,6 @@ public class DriverResponse {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
     private LocalDateTime nextAvailableTime;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime createdAt;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime updatedAt;
-
-    private Integer createdBy;
-    private Integer lastModifiedBy;
 
     private double rate;
     private DriverStats stats;

@@ -14,11 +14,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring",
-        uses = {
-
-/*                DriverVehicleMapper.class,
-                RoleMapper.class,
-                DriverStatsMapper.class */},
+        uses = AuditNameMapper.class,
                 unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface DriverMapper {
 

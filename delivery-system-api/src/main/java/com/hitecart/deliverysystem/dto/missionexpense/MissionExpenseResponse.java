@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.missionexpense;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.model.enums.ExpensesType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
@@ -10,10 +11,8 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class MissionExpenseResponse {
+public class MissionExpenseResponse extends AbstractAuditResponse {
 
 
     @Schema(description = "Unique identifier for the expense")
@@ -47,22 +46,5 @@ public class MissionExpenseResponse {
 
     @Schema(description = "ID of the mission this expense belongs to")
     private  Integer missionId;
-
-    // Audit metadata in separate section
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00",
-            description = "Timestamp when the expense record was created")
-    private  LocalDateTime createdAt;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00",
-            description = "Timestamp when the expense record was last updated")
-    private  LocalDateTime updatedAt;
-
-    @Schema(description = "ID of the user who created the expense record")
-    private  Integer createdBy;
-
-    @Schema(description = "ID of the user who last modified the expense record")
-    private  Integer lastModifiedBy;
 
 }

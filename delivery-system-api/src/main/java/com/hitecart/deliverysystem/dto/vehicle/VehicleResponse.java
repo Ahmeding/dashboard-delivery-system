@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.vehicle;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.dto.repair.RepairResponse;
 import com.hitecart.deliverysystem.model.enums.EnergyType;
 import com.hitecart.deliverysystem.model.enums.VehicleType;
@@ -14,10 +15,8 @@ import java.util.List;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class VehicleResponse {
+public class VehicleResponse  extends AbstractAuditResponse {
 
     private Integer id;
     private String reference;
@@ -40,15 +39,6 @@ public class VehicleResponse {
     private Boolean isActive;
     private boolean isAssigned;
     private boolean isAvailable;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime createdAt;
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime updatedAt;
-    private Integer createdBy;
-    private Integer lastModifiedBy;
 
     private List<RepairResponse> repairs;
 }

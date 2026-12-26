@@ -6,7 +6,7 @@ import com.hitecart.deliverysystem.model.Driver;
 import com.hitecart.deliverysystem.model.EmploymentContract;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring",
+@Mapper(componentModel = "spring", uses= AuditNameMapper.class,
         unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface EmploymentContractMapper {
 

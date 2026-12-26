@@ -9,7 +9,7 @@ import com.hitecart.deliverysystem.model.MissionExpense;
 import com.hitecart.deliverysystem.model.MissionVehicle;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring", uses = {
+@Mapper(componentModel = "spring", uses = {AuditNameMapper.class,
         MissionMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface MissionExpenseMapper {

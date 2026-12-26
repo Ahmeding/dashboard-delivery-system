@@ -9,7 +9,7 @@ import com.hitecart.deliverysystem.model.StopPoint;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
-        RepairMapper.class
+        RepairMapper.class,AuditNameMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface SparePartMapper {
 

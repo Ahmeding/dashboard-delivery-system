@@ -9,7 +9,7 @@ import com.hitecart.deliverysystem.model.RecurrencePattern;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring",uses = {
-        //OrderLineMapper.class,
+        AuditNameMapper.class,
         ClientMapper.class,
 }, unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface OrderMapper {

@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
         uses = {
                 DeliveryServiceMapper.class,
                 DeliveryPointMapper.class,
-                //MissionMapper.class,
+                AuditNameMapper.class,
         }
         , unmappedTargetPolicy = ReportingPolicy.WARN
 )
@@ -48,11 +48,4 @@ public interface DeliveryDestinationMapper {
     void updateDeliveryDestinationFromRequest(DeliveryDestinationRequest request, @MappingTarget DeliveryDestination entity);
 
 
-    // Convert List<ID> → List<Mission>
-/*    default List<Mission> mapMissions(List<Integer> ids) {
-        if (ids == null) return null;
-        return ids.stream()
-                .map(id -> Mission.builder().id(id).build())
-                .collect(Collectors.toList());
-    }*/
 }
