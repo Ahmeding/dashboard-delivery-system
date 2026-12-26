@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.repair.RepairRequest;
 import com.hitecart.deliverysystem.dto.repair.RepairResponse;
+import com.hitecart.deliverysystem.security.authorization.Repair.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,6 +40,7 @@ public interface RepairApi {
                             description = "L'objet Repair n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateRepair
     ResponseEntity<RepairResponse> saveRepair(@RequestBody RepairRequest request);
 
     @PatchMapping(value = UPDATE_REPAIR_ENDPOINT,consumes = MediaType.APPLICATION_JSON_VALUE,produces = MediaType.APPLICATION_JSON_VALUE)
@@ -58,6 +60,7 @@ public interface RepairApi {
                             description = "L'objet Repair n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateRepair
     ResponseEntity<RepairResponse> updateRepairInfo(@PathVariable("repairId")Integer repairId ,@RequestBody  RepairRequest repairRequest);
 
 
@@ -82,6 +85,7 @@ public interface RepairApi {
                     )
             }
     )
+    @CanReadRepair
     ResponseEntity<RepairResponse> findRepairById(@PathVariable("id") Integer id);
 
 
@@ -107,6 +111,7 @@ public interface RepairApi {
                     )
             }
     )
+    @CanReadRepairs
     ResponseEntity<List<RepairResponse>> findRepairByDate(@PathVariable("repDate") Instant dateRep);
 
 
@@ -124,6 +129,7 @@ public interface RepairApi {
                     )
             }
     )
+    @CanReadRepairs
     ResponseEntity<List<RepairResponse>> findAllRepair();
 
 
@@ -148,6 +154,7 @@ public interface RepairApi {
                     )
             }
     )
+    @CanDeleteRepair
      ResponseEntity<?> deleteRepair(@PathVariable("id") Integer id);
 
 

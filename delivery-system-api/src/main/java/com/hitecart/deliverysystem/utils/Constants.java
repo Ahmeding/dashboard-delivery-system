@@ -115,6 +115,8 @@ public interface Constants {
     String FIND_EMPLOYMENT_CONTRACT_BY_DRIVER_ID_ENDPOINT = "/by-driver-id/{driverId}";
     String FIND_ALL_EMPLOYMENT_CONTRACT_ENDPOINT = "/all";
     String DELETE_EMPLOYMENT_CONTRACT_ENDPOINT = "/delete/{id}";
+    String TERMINATE_EMPLOYMENT_CONTRACT_ENDPOINT = "/{id}/terminate";
+
     /////////////////////////////////////////////////////////////////////////
     String QUOTE_ENDPOINT = "/quotes";
     String CREATE_QUOTE_ENDPOINT = "/create";
@@ -196,7 +198,7 @@ public interface Constants {
     String FIND_USER_BY_ID_ENDPOINT = "/by-id/{id}";
     String FIND_USER_BY_EMAIL_ENDPOINT = "/by-email/{email}";
     String FIND_ALL_USER_ENDPOINT = "/all";
-    String FIND_ALL_USER_PAGEABLE_ENDPOINT = "/";
+    String FIND_ALL_USER_PAGEABLE_ENDPOINT = "/all/users";
     String DELETE_USER_ENDPOINT = "/delete/{id}";
     String UPDATE_USER_ROLES_ENDPOINT = "/{id}/roles";
     String UPDATE_USER_PASS_ENDPOINT = "/{id}/pass";

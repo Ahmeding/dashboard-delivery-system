@@ -98,7 +98,7 @@ export class NewDeliveryPointModalComponent implements OnInit{
         email: ['',[Validators.required,Validators.email] ],
         firstname: ['', Validators.required],
         lastname: ['', Validators.required],
-        phoneNum: ['', Validators.required]
+        phoneNbr: ['', Validators.required]
       })
     })
   }
@@ -142,7 +142,7 @@ export class NewDeliveryPointModalComponent implements OnInit{
       email: [this.selectedDeliveryPoint.contact?.email||'', [Validators.email]], // Add Validators.email for validation
       firstname: [this.selectedDeliveryPoint.contact?.firstname||'', Validators.required],
       lastname: [this.selectedDeliveryPoint.contact?.lastname||'', Validators.required],
-      phoneNum: [this.selectedDeliveryPoint.contact?.phoneNum||'', Validators.required]
+      phoneNbr: [this.selectedDeliveryPoint.contact?.phoneNbr||'', Validators.required]
     }),
     addressDto: this.fb.group({
       adresse1: [this.selectedDeliveryPoint.addressDto?.adresse1||'', Validators.required],
@@ -163,7 +163,7 @@ export class NewDeliveryPointModalComponent implements OnInit{
    get email() { return this.deliveryPointForm.get('contact.email'); }
    get firstname() { return this.deliveryPointForm.get('contact.firstname'); }
    get lastname(){ return this.deliveryPointForm.get('contact.lastname'); }
-   get phoneNum() { return this.deliveryPointForm.get('contact.phoneNum'); }
+   get phoneNbr() { return this.deliveryPointForm.get('contact.phoneNbr'); }
 
 */
 
@@ -216,7 +216,7 @@ export class NewDeliveryPointModalComponent implements OnInit{
       this.currentPointForm.get('contact.email')?.setValue(name.email)
 
       const numPhone = this.fillInputService.generateFrenchPhoneNumber();
-      this.currentPointForm.get('contact.phoneNum')?.setValue(numPhone)
+      this.currentPointForm.get('contact.phoneNbr')?.setValue(numPhone)
 
       const numNameStreet = this.fillInputService.generateRandomFrenchAddress();
       this.currentPointForm.get('addressDto.adresse1')?.setValue(numNameStreet)

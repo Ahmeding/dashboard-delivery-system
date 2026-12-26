@@ -2,6 +2,7 @@ package com.hitecart.deliverysystem.controllers.api;
 
 import com.hitecart.deliverysystem.dto.stoppoint.StopPointRequest;
 import com.hitecart.deliverysystem.dto.stoppoint.StopPointResponse;
+import com.hitecart.deliverysystem.security.authorization.stopPoint.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -37,6 +38,7 @@ public interface StopPointApi {
                             description = "L'objet StopPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateStopPoint
     ResponseEntity<StopPointResponse> saveStopPoint(@RequestBody StopPointRequest stopPointRequest);
 
     @PatchMapping(value = UPDATE_STOP_POINT_ENDPOINT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -56,6 +58,7 @@ public interface StopPointApi {
                             description = "L'objet StopPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateStopPoint
     ResponseEntity<StopPointResponse> updateStopPointInfo(
             @PathVariable("stopPointId")Integer stopPointId ,
             @RequestBody StopPointRequest request);
@@ -83,6 +86,7 @@ public interface StopPointApi {
                     )
             }
     )
+    @CanReadStopPoint
     ResponseEntity<StopPointResponse> findStopPointById(@PathVariable("id") Integer id);
 
     @GetMapping(value = FIND_STOP_POINT_BY_MISSION_ID_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -106,6 +110,7 @@ public interface StopPointApi {
                     )
             }
     )
+    @CanReadStopPoints
     ResponseEntity<List<StopPointResponse>> findStopPointByMissionId(@PathVariable("missionId") Integer missionId);
 
     @GetMapping(value = FIND_ALL_STOP_POINT_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -121,6 +126,7 @@ public interface StopPointApi {
                     )
             }
     )
+    @CanReadStopPoints
     ResponseEntity<List<StopPointResponse>> findAllStopPoint();
     
     
@@ -145,6 +151,7 @@ public interface StopPointApi {
                     )
             }
     )
+    @CanDeleteStopPoint
      ResponseEntity<?> deleteStopPoint(@PathVariable("id") Integer id);
 
 }

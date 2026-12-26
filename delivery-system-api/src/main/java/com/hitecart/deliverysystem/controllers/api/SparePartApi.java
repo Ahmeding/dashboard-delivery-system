@@ -3,6 +3,8 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.sparepart.SparePartRequest;
 import com.hitecart.deliverysystem.dto.sparepart.SparePartResponse;
+import com.hitecart.deliverysystem.security.authorization.SparePart.*;
+import com.hitecart.deliverysystem.security.authorization.stopPoint.CanDeleteStopPoint;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -38,6 +40,7 @@ public interface SparePartApi {
                             description = "L'objet SparePart n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateSparePart
     ResponseEntity<SparePartResponse> saveSparePart(@RequestBody SparePartRequest sparePartRequest);
 
     @PatchMapping(value = UPDATE_SPARE_PART_ENDPOINT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -57,6 +60,7 @@ public interface SparePartApi {
                             description = "L'objet SparePart n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateSparePart
     ResponseEntity<SparePartResponse> updateSparePartInfo(@PathVariable("sparePartId")Integer sparePartId ,@RequestBody SparePartRequest request);
 
     @GetMapping(value = FIND_SPARE_PART_BY_ID_ENDPOINT, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -80,6 +84,7 @@ public interface SparePartApi {
                     )
             }
     )
+    @CanReadSparePart
     ResponseEntity<SparePartResponse> findSparePartById(@PathVariable("id") Integer id);
     
     
@@ -105,6 +110,7 @@ public interface SparePartApi {
                     )
             }
     )
+    @CanReadSparePart
     ResponseEntity<SparePartResponse> findSparePartByReference(@PathVariable("ref") String ref);
     
     
@@ -122,6 +128,7 @@ public interface SparePartApi {
                     )
             }
     )
+    @CanReadSpareParts
     ResponseEntity<List<SparePartResponse>> findAllSparePart();
     
     
@@ -146,6 +153,7 @@ public interface SparePartApi {
                     )
             }
     )
+    @CanDeleteSparePart
      ResponseEntity<?> deleteSparePart(@PathVariable("id") Integer id);
     
     
@@ -153,6 +161,7 @@ public interface SparePartApi {
     @GetMapping(value = FIND_ALL_SPARE_PART_PAGEABLE_ENDPOINT,
             produces =MediaType.APPLICATION_JSON_VALUE  )
     @Operation(operationId = "findAllSparePartsPageable")
+    @CanDeleteSparePart
     ResponseEntity<PageResponse<SparePartResponse>> findAllSparePartsPageable(
             @RequestParam(name = "page",defaultValue = "1", required = false) int page,
             @RequestParam(name = "size",defaultValue = "10", required = false) int size

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StopPointValidator {
+
     public static List<String> validate(StopPointRequest stopPointRequest){
         List<String> errors= new ArrayList<>();
 

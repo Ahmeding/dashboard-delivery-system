@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MissionValidator {
+
     public static List<String> validate(MissionRequest missionRequest) {
         List<String> errors = new ArrayList<>();
 

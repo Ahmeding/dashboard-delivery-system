@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LoginValidator {
+
     public static List<String> validate(SigninRequest signinRequest) {
         List<String> errors = new ArrayList<>();
         if (signinRequest == null) {

@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring",
         uses = {
-                DeliveryPointMapper.class
+                DeliveryPointMapper.class,AuditNameMapper.class
         })
 public interface DeliveryPointCategoryMapper {
 

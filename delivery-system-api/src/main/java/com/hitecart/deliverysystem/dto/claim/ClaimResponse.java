@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.claim;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.model.User;
 import com.hitecart.deliverysystem.model.enums.ClaimStatus;
 import com.hitecart.deliverysystem.model.enums.ClaimType;
@@ -13,10 +14,8 @@ import lombok.*;
 import java.time.LocalDateTime;
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class ClaimResponse {
+public class ClaimResponse extends AbstractAuditResponse {
     private Integer id;
     /**
      * The title or summary of the claim.

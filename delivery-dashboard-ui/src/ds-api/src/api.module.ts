@@ -28,6 +28,7 @@ import { DeliveryPointCategoriesService } from './services/delivery-point-catego
 import { DeliveryDestinationService } from './services/delivery-destination.service';
 import { EmploymentContractService } from './services/employment-contract.service';
 import { CompanyControllerService } from './services/company-controller.service';
+import { ClaimService } from './services/claim.service';
 import { AuthenticationEnregistrementService } from './services/authentication-enregistrement.service';
 import { MissionStartEndService } from './services/mission-start-end.service';
 
@@ -61,6 +62,7 @@ import { MissionStartEndService } from './services/mission-start-end.service';
     DeliveryDestinationService,
     EmploymentContractService,
     CompanyControllerService,
+    ClaimService,
     AuthenticationEnregistrementService,
     MissionStartEndService,
     ApiConfiguration

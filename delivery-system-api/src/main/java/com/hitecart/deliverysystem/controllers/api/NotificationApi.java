@@ -2,6 +2,8 @@ package com.hitecart.deliverysystem.controllers.api;
 
 import com.hitecart.deliverysystem.dto.notification.NotificationRequest;
 import com.hitecart.deliverysystem.dto.notification.NotificationResponse;
+import com.hitecart.deliverysystem.security.authorization.Notification.CanMarkOwnNotificationAsRead;
+import com.hitecart.deliverysystem.security.authorization.Notification.CanReadOwnNotification;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -40,6 +42,7 @@ public interface NotificationApi {
                             description = "L'objet role n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanMarkOwnNotificationAsRead
     ResponseEntity<NotificationResponse> markAsRead(@RequestBody NotificationRequest notificationRequest);
 
     @PreAuthorize("#userId == authentication.principal.id")
@@ -58,6 +61,7 @@ public interface NotificationApi {
                     )
             }
     )
+    @CanReadOwnNotification
     ResponseEntity<List<NotificationResponse>> findAllByUserID(@PathVariable("userId") Integer userId);
 
 }

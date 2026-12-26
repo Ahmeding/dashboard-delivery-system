@@ -6,7 +6,7 @@ import com.hitecart.deliverysystem.model.Claim;
 import com.hitecart.deliverysystem.model.User;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring",uses = {})
+@Mapper(componentModel = "spring",uses = {AuditNameMapper.class})
 public interface ClaimMapper {
 
 

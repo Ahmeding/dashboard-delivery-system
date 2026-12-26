@@ -7,11 +7,16 @@ export interface EmploymentContractResponse {
   contractType?: 'CDD' | 'CDI';
   createdAt?: string;
   createdBy?: number;
+  driverFirstname?: string;
   driverId?: number;
+  driverLastname?: string;
   endDate?: string;
   id?: number;
   lastModifiedBy?: number;
   reference?: string;
   startDate?: string;
+  terminationComment?: string;
+  terminationDate?: string;
+  terminationReason?: 'RESIGNATION' | 'DISMISSAL' | 'MUTUAL_AGREEMENT' | 'RETIREMENT' | 'PROBATION_TERMINATION' | 'DEATH' | 'OTHER';
   updatedAt?: string;
 }

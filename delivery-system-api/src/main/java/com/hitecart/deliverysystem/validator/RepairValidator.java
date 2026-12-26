@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RepairValidator {
+
     public static List<String> validate(RepairRequest repairRequest){
         List<String> errors= new ArrayList<>();
 

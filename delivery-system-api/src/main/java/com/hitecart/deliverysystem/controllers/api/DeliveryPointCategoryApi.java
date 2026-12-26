@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.deliverypointcategory.DeliveryPointCategoryRequest;
 import com.hitecart.deliverysystem.dto.deliverypointcategory.DeliveryPointCatResponse;
+import com.hitecart.deliverysystem.security.authorization.deliveryPointCategory.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -42,6 +43,7 @@ public interface DeliveryPointCategoryApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateDeliveryPointCategory
     ResponseEntity<DeliveryPointCatResponse> saveDeliveryPointCategory(@RequestBody DeliveryPointCategoryRequest deliveryPointCategoryRequest);
 
     @PatchMapping(
@@ -66,6 +68,7 @@ public interface DeliveryPointCategoryApi {
                             description = "L'objet DeliveryPoint n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateDeliveryPointCategory
     ResponseEntity<DeliveryPointCatResponse> updateDeliveryPointCategoryInfo(@PathVariable("deliveryPointCatId") Integer deliveryPointCatId,@RequestBody DeliveryPointCategoryRequest dto);
 
     @GetMapping(
@@ -94,6 +97,7 @@ public interface DeliveryPointCategoryApi {
                     )
             }
     )
+    @CanReadDeliveryPointCategory
     ResponseEntity<DeliveryPointCatResponse> findDeliveryPointCategoryById(@PathVariable("id") Integer id);
 
     @GetMapping(
@@ -121,6 +125,7 @@ public interface DeliveryPointCategoryApi {
                     )
             }
     )
+    @CanReadDeliveryPointCategory
     ResponseEntity<DeliveryPointCatResponse> findDeliveryPointCategoryByName(@PathVariable("name") String name);
 
     @GetMapping(
@@ -140,6 +145,7 @@ public interface DeliveryPointCategoryApi {
                     )
             }
     )
+    @CanReadDeliveryPointCategories
     ResponseEntity<List<DeliveryPointCatResponse>> findAllDeliveryPointCategory();
 
     @DeleteMapping(value = DELETE_DELIVERY_POINT_CATEGORY_ENDPOINT)
@@ -163,12 +169,14 @@ public interface DeliveryPointCategoryApi {
                     )
             }
     )
+    @CanDeleteDeliveryPointCategory
     ResponseEntity<?> deleteDeliveryPointCategory(@PathVariable("id") Integer id);
 
     @GetMapping(value = FIND_ALL_DELIVERY_POINT_CATEGORY_PAGEABLE_ENDPOINT,
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(operationId = "findAllDeliveryPointCategoriesPageable"
     )
+    @CanReadDeliveryPointCategories
     ResponseEntity<PageResponse<DeliveryPointCatResponse>> findAllDeliveryPointCategoriesPageable(
             @RequestParam(name = "page", defaultValue = "1", required = false) int page,
             @RequestParam(name = "size", defaultValue = "10", required = false) int size

@@ -8,7 +8,6 @@ import com.hitecart.deliverysystem.dto.user.UserResponse;
 
 public interface AuthentificationService {
 
-    UserResponse signup(SignupRequest signupRequest);
     JwtAuthenticationResponse signin(SigninRequest signinRequest);
     JwtAuthenticationResponse refreshToken(RefreshTokenRequest refreshTokenRequest);
 

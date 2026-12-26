@@ -2,6 +2,7 @@ package com.hitecart.deliverysystem.controllers.driver;
 
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.controllers.api.EmploymentContractApi;
+import com.hitecart.deliverysystem.dto.employmentcontract.ContractTerminationRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractRequest;
 import com.hitecart.deliverysystem.dto.employmentcontract.EmploymentContractResponse;
 import com.hitecart.deliverysystem.services.EmploymentContractService;
@@ -54,6 +55,26 @@ public class EmploymentContractController implements EmploymentContractApi {
                     .body(Map.of(
                             "status", "success",
                             "message", "EmploymentContract deleted successfully"
+                    ));
+        } catch (EmptyResultDataAccessException e) {
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body(Map.of(
+                            "status", "error",
+                            "message", "EmploymentContract not found with ID: " + id
+                    ));
+        }
+    }
+
+    @Override
+    public ResponseEntity<?> terminateEmploymentContract(Integer id, ContractTerminationRequest request) {
+        try {
+            employmentContractService.terminateContract(id,request);
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body(Map.of(
+                            "status", "success",
+                            "message", "EmploymentContract terminate successfully"
                     ));
         } catch (EmptyResultDataAccessException e) {
             return ResponseEntity

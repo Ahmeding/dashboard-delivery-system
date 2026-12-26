@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VehicleValidator {
+
     public static List<String> validate(VehicleRequest vehicleRequest){
         List<String> errors= new ArrayList<>();
 

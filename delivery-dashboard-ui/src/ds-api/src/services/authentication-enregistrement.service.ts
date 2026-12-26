@@ -16,43 +16,11 @@ import { refreshToken } from '../fn/authentication-enregistrement/refresh-token'
 import { RefreshToken$Params } from '../fn/authentication-enregistrement/refresh-token';
 import { signin } from '../fn/authentication-enregistrement/signin';
 import { Signin$Params } from '../fn/authentication-enregistrement/signin';
-import { signup } from '../fn/authentication-enregistrement/signup';
-import { Signup$Params } from '../fn/authentication-enregistrement/signup';
-import { UserResponse } from '../models/user-response';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationEnregistrementService extends BaseService {
   constructor(config: ApiConfiguration, http: HttpClient) {
     super(config, http);
-  }
-
-  /** Path part for operation `signup()` */
-  static readonly SignupPath = '/auth/signup';
-
-  /**
-   * Permet à un utilisateur à s'enregitrer
-   *
-   * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `signup()` instead.
-   *
-   * This method sends `application/json` and handles request body of type `application/json`.
-   */
-  signup$Response(params: Signup$Params, context?: HttpContext): Observable<StrictHttpResponse<UserResponse>> {
-    return signup(this.http, this.rootUrl, params, context);
-  }
-
-  /**
-   * Permet à un utilisateur à s'enregitrer
-   *
-   * This method provides access only to the response body.
-   * To access the full response (for headers, for example), `signup$Response()` instead.
-   *
-   * This method sends `application/json` and handles request body of type `application/json`.
-   */
-  signup(params: Signup$Params, context?: HttpContext): Observable<UserResponse> {
-    return this.signup$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserResponse>): UserResponse => r.body)
-    );
   }
 
   /** Path part for operation `signin()` */

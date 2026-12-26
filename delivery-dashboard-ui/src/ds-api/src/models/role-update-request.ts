@@ -4,5 +4,5 @@
 
 export interface RoleUpdateRequest {
   id: number;
-  name: 'ROLE_ADMIN' | 'ROLE_USER' | 'ROLE_DRIVER';
+  name: 'ROLE_USER' | 'ROLE_ADMIN' | 'ROLE_MANAGER' | 'ROLE_DRIVER' | 'ROLE_DISPATCHER' | 'ROLE_MECHANIC' | 'ROLE_FLEET_AGENT';
 }

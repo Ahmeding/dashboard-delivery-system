@@ -1,6 +1,7 @@
 package com.hitecart.deliverysystem.dto.deliveryservice;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.hitecart.deliverysystem.dto.AbstractAuditResponse;
 import com.hitecart.deliverysystem.dto.deliverydestination.DeliveryDestinationResponse;
 import com.hitecart.deliverysystem.model.enums.RouteDifficulty;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -14,10 +15,8 @@ import java.util.List;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
-public class DeliveryServiceResponse {
+public class DeliveryServiceResponse extends AbstractAuditResponse {
     @Schema(description = "Unique identifier of the delivery service", example = "789")
     private Integer id;
     @Schema(description = "Unique business reference code", example = "DSVC-2023-Q3")
@@ -47,15 +46,6 @@ public class DeliveryServiceResponse {
     @Schema(description = "Route difficulty level", allowableValues = {"SIMPLE", "MEDIUM", "HARD"})
     private RouteDifficulty difficulty; // SIMPLE; MEDIUM; HARD
 
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING,pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(description = "Creation timestamp",type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime createdAt;
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2025-05-27T06:00:00")
-    private LocalDateTime updatedAt;
-    private Integer createdBy;
-    private Integer lastModifiedBy;
 
 
     @Schema(description = "Associated delivery destinations")

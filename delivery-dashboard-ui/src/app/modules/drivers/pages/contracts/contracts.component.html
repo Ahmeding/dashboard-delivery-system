@@ -40,7 +40,7 @@
             <tbody>
             <tr *ngFor="let contract of allContractsResponse.content">
               <td>{{ contract.id}}</td>
-              <td>{{ "drover name" }}&nbsp;{{ capitalizeName("lastname") }}</td>
+              <td>{{ contract.driverLastname }}&nbsp;{{ capitalizeName(contract.driverLastname) }}</td>
               <td>{{ contract.contractType}}</td>
               <td>{{formatDate(contract.startDate) }}</td>
               <td>{{formatDate(contract.endDate)}}</td>

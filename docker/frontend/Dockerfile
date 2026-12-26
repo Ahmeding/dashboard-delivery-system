@@ -9,6 +9,7 @@ RUN npm install
 #RUN npm install -g clean-css-cli
 
 
+
 COPY . .
 # Minify SCSS output
 #RUN find src/app -name "*.component.scss" -exec cleancss -O2 -o {} {} \;

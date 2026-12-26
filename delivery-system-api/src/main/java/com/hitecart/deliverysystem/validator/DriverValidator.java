@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DriverValidator {
+
     public static List<String> validate(DriverRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {
@@ -25,7 +26,7 @@ public class DriverValidator {
             return errors;
         }
 
-        if (!StringUtils.hasLength(request.drivinglicenseNbr())) {
+        if (!StringUtils.hasLength(request.drivingLicenseNbr())) {
             errors.add("Please provide the driver's license number!");
         }
         if (!StringUtils.hasLength(request.lastname())) {
@@ -49,10 +50,10 @@ public class DriverValidator {
         if (!StringUtils.hasLength(request.rib())) {
             errors.add("Please provide the driver's bank account (RIB)!");
         }
-        if (request.drivinglicenseType() == null) {
+        if (request.drivingLicenseType() == null) {
             errors.add("Please provide the driver's license type!");
         }
-        if (!StringUtils.hasLength(request.drivinglicenseNbr())) {
+        if (!StringUtils.hasLength(request.drivingLicenseNbr())) {
             errors.add("Please provide the driver's license number!");
         }
         if (request.birthDate() == null) {

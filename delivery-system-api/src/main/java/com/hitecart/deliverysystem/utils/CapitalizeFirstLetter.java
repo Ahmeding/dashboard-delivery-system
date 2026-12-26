@@ -2,6 +2,7 @@ package com.hitecart.deliverysystem.utils;
 
 public class CapitalizeFirstLetter {
 
+
     public static String capitalizeFirstLetter(String input) {
         if (input == null || input.isEmpty()) {
             return input;

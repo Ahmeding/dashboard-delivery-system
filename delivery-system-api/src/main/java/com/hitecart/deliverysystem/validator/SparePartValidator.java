@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SparePartValidator {
+
     public static List<String> validate(SparePartRequest sparePartRequest){
         List<String> errors= new ArrayList<>();
 

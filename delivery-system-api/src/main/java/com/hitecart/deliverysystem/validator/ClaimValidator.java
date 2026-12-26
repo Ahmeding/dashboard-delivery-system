@@ -11,6 +11,7 @@ public class ClaimValidator {
         List<String> errors = new ArrayList<>();
         if (request == null) {
 
+
             errors.add("Please provide the claim's title!");
             errors.add("Please provide the claim's description!");
             errors.add("Please provide the claim's type!");

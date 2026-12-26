@@ -9,6 +9,7 @@ import java.time.Period;
 public class AgeValidator implements ConstraintValidator<Age, LocalDate> {
     private int minAge;
 
+
     @Override
     public void initialize(Age constraint) {
         this.minAge = constraint.min();

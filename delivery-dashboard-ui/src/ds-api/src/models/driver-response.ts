@@ -12,8 +12,8 @@ export interface DriverResponse {
   assignmentIds?: Array<number>;
   createdAt?: string;
   createdBy?: number;
-  drivinglicenseNbr?: string;
-  drivinglicenseType?: 'B' | 'E' | 'CD';
+  drivingLicenseNbr?: string;
+  drivingLicenseType?: 'B' | 'E' | 'CD';
 
   /**
    * Verified email address
@@ -48,6 +48,7 @@ export interface DriverResponse {
    * Contact phone number
    */
   phoneNbr?: string;
+  rate?: number;
   rib?: string;
   roles?: Array<RoleResponse>;
   secuNbr?: string;

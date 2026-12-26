@@ -11,7 +11,7 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", uses = {
         ClientMapper.class,
-        //QuoteLineMapper.class
+        AuditNameMapper.class
 }, unmappedTargetPolicy = ReportingPolicy.WARN)
 public interface QuoteMapper {
 

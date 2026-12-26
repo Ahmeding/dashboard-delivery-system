@@ -26,12 +26,14 @@ export class UsersComponent implements OnInit{
   }
 
   getAllUsers(){
-    this.userService.findAllUser({
+    this.userService.findAllUsersPageable({
       page:this.page,
       size:this.size
     }).subscribe({
       next:(userRep)=>{
+
       this.allUsersResponse=userRep;
+
     },error:(err)=>{
         console.log(err);
       }

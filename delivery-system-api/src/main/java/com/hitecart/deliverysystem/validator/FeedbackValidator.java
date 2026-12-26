@@ -9,6 +9,7 @@ import java.util.List;
 
 public class FeedbackValidator {
 
+
     public static List<String> validate(FeedbackRequest request) {
         List<String> errors = new ArrayList<>();
         if (request == null) {

@@ -10,7 +10,9 @@ delivery-system-api/target/
 !delivery-system-api/.mvn/wrapper/maven-wrapper.jar
 !delivery-system-api/**/src/main/**/target/
 !delivery-system-api/**/src/test/**/target/
-
+.env
+.env.*
+!.env.example
 ### STS ###
 delivery-system-api/.apt_generated
 delivery-system-api/.classpath

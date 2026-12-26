@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.controllers.api;
 import com.hitecart.deliverysystem.common.PageResponse;
 import com.hitecart.deliverysystem.dto.deliveryservice.DeliveryServiceRequest;
 import com.hitecart.deliverysystem.dto.deliveryservice.DeliveryServiceResponse;
+import com.hitecart.deliverysystem.security.authorization.deliveryService.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -42,6 +43,7 @@ public interface DeliveryServiceApi {
                             description = "L'objet Service Delivery  n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanCreateDeliveryService
     ResponseEntity<DeliveryServiceResponse> saveDeliveryService(@RequestBody DeliveryServiceRequest deliveryServiceRequest);
 
     @PatchMapping(
@@ -64,6 +66,7 @@ public interface DeliveryServiceApi {
                             description = "L'objet Service Delivery  n'est pas valide",
                             content = @Content(mediaType = "application/json"))
             })
+    @CanUpdateDeliveryService
     ResponseEntity<DeliveryServiceResponse> updateDeliveryServiceInfo(@PathVariable("deliveryServiceId") Integer deliveryServiceId,@RequestBody DeliveryServiceRequest dto);
 
     @GetMapping(
@@ -89,6 +92,7 @@ public interface DeliveryServiceApi {
                     )
             }
     )
+    @CanReadDeliveryService
     ResponseEntity<DeliveryServiceResponse> findDeliveryServiceById(@PathVariable("id") Integer id);
 
     @GetMapping(
@@ -107,6 +111,7 @@ public interface DeliveryServiceApi {
                     )
             }
     )
+    @CanReadDeliveryServices
     ResponseEntity<List<DeliveryServiceResponse>> findAllDeliveryService();
 
     @PutMapping(
@@ -133,6 +138,7 @@ public interface DeliveryServiceApi {
                     )
             }
     )
+    @CanUpdateDeliveryService
     ResponseEntity<DeliveryServiceResponse> updateDeliveryServiceEnabled(@PathVariable("id") Integer id, @PathVariable("enable") boolean enabled);
 
     @GetMapping(
@@ -158,6 +164,7 @@ public interface DeliveryServiceApi {
                     )
             }
     )
+    @CanReadDeliveryServices
     ResponseEntity<List<DeliveryServiceResponse>> findAllEnabledDeliveryService(@PathVariable("enable") boolean enabled);
 
     @GetMapping(value = FIND_ALL_DELIVERY_SERVICE_PAGEABLE_ENDPOINT,
@@ -187,6 +194,7 @@ public interface DeliveryServiceApi {
                     )
             }
     )
+    @CanDeleteDeliveryService
     ResponseEntity<?> deleteDeliveryService(@PathVariable("id") Integer id);
 
 }

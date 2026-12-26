@@ -18,14 +18,6 @@ import static com.hitecart.deliverysystem.utils.Constants.CHECK_OVERLAPPING_DRIV
 @Tag(name = "Missions Assignment")
 public interface MissionAssignmentApi {
 
-    @GetMapping(value = GENER_MISSION_ENDPOINT)
-    @Operation(operationId = "generateMissions")
-    ResponseEntity<List<Integer>>  generateMissions();
-
-    @Operation(operationId = "generateWeeklyAssignments")
-    @GetMapping(value = GENER_ASSIGN_ENDPOINT)
-    void generateWeeklyAssignments();
-
     @PostMapping(value =CHECK_OVERLAPPING_VEHICLES_ENDPOINT )
     @Operation(operationId = "checkOverlappingVehicles")
     ResponseEntity<Integer> checkOverlappingVehicles(@RequestBody MissionVehicleRequest missionVehicleRequest);
