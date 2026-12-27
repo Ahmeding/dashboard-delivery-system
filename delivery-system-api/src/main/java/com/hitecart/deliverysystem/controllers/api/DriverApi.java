@@ -51,7 +51,10 @@ public interface DriverApi {
                             description = "Driver object has been created/modified successfully",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = DriverResponse.class))
+                                    schema = @Schema(
+                                            implementation = Integer.class,
+                                            example = "15"
+                                    ))
                     ),
                     @ApiResponse(
                             responseCode = "400",
@@ -81,7 +84,10 @@ public interface DriverApi {
                             description = "Driver object has been updated successfully",
                             content = @Content(
                                     mediaType = "application/json",
-                                    schema = @Schema(implementation = DriverResponse.class))
+                                    schema = @Schema(
+                                            implementation = Integer.class,
+                                            example = "15"
+                                    ))
                     ),
                     @ApiResponse(
                             responseCode = "400",

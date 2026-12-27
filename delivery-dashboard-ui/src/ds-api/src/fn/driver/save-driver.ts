@@ -9,13 +9,12 @@ import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
 import { DriverRequest } from '../../models/driver-request';
-import { DriverResponse } from '../../models/driver-response';
 
 export interface SaveDriver$Params {
       body: DriverRequest
 }
 
-export function saveDriver(http: HttpClient, rootUrl: string, params: SaveDriver$Params, context?: HttpContext): Observable<StrictHttpResponse<DriverResponse>> {
+export function saveDriver(http: HttpClient, rootUrl: string, params: SaveDriver$Params, context?: HttpContext): Observable<StrictHttpResponse<number>> {
   const rb = new RequestBuilder(rootUrl, saveDriver.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/json');
@@ -26,7 +25,7 @@ export function saveDriver(http: HttpClient, rootUrl: string, params: SaveDriver
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<DriverResponse>;
+      return (r as HttpResponse<any>).clone({ body: parseFloat(String((r as HttpResponse<any>).body)) }) as StrictHttpResponse<number>;
     })
   );
 }
