@@ -25,6 +25,10 @@ export interface DriverResponse {
    */
   email?: string;
   employmentContractsIds?: Array<number>;
+
+  /**
+   * Whether the login account is enabled
+   */
   enabled?: boolean;
 
   /**
@@ -49,6 +53,11 @@ export interface DriverResponse {
    */
   lastname?: string;
   nextAvailableTime?: string;
+
+  /**
+   * Whether the driver is authorized for mission assignments
+   */
+  operationalActive?: boolean;
 
   /**
    * Contact phone number

@@ -17,19 +17,19 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.util.List;
 /**
- * Represents a request for creating or updating a driver profile.
- * <p>
- * Includes personal information, professional credentials, employment details,
- * and system access roles. All financial and identity numbers are validated
- * for format and security compliance.
- * </p>
+ * Represents the data required to create a driver profile.
+ *
+ * <p>Contains personal information, professional qualifications
+ * and employment-related details.</p>
+ *
+ * <p>Authentication credentials are managed separately
+ * through the account activation process.</p>
  *
  * @param id Unique identifier for existing drivers (null when creating new)
  * @param firstname Driver's legal first name
  * @param lastname Driver's legal last name
  * @param phoneNbr Primary contact number
  * @param email Professional email address
- * @param password System access credential (write-only)
  * @param birthDate Date of birth
  * @param address Primary residence
  * @param drivinglicenseNbr Official license identifier
@@ -98,20 +98,7 @@ public record DriverRequest(
         @Email(message = "Invalid email format")
         String email,
 
-        @Schema(
-                description = "System access credential (minimum 8 characters with mixed case, number, and special character)",
-                example = "S3cur3P@ss!",
-                requiredMode = Schema.RequiredMode.REQUIRED,
-                accessMode = Schema.AccessMode.WRITE_ONLY
-        )
-        @NotBlank(message = "Password is required")
-        @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-        @Size(min = 8, message = "Password must be at least 8 characters")
-        @Pattern(
-                regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
-                message = "Password must contain uppercase, lowercase, number, and special character"
-        )
-        String password,
+
 
         @Schema(
                 description = "Date of birth in ISO format",

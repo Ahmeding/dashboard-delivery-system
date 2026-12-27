@@ -32,7 +32,9 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import static com.hitecart.deliverysystem.utils.CapitalizeFirstLetter.capitalizeFirstLetter;
@@ -46,9 +48,7 @@ public class DriverServiceImpl implements DriverService {
 
     private final DriverRepository driverRepository;
     private final EmploymentContractRepository contratRepository;
-    private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
-    private final UserServiceImpl userServiceImpl;
     private final DriverMapper driverMapper;
     private final UserRepository userRepository;
 
@@ -88,38 +88,54 @@ public class DriverServiceImpl implements DriverService {
 
     }
 
-    @Transactional
-    @Override
-    public Integer save(DriverRequest request) {
-        checkDto(request, "Driver is not valid", "le Driver is not valid");
-        return savingDriver(request);
-
-    }
-
-
     /**
-     * @param request
-     * @return savingDriver
+     * Creates a new driver profile with a disabled user account.
+     *
+     * <p>The driver must complete the account activation process
+     * before accessing the application. Operational eligibility
+     * is managed independently.</p>
+     *
+     * @param request the driver creation request
+     * @return the generated driver identifier
+     * @throws IllegalStateException if the driver role is missing
      */
-    private Integer savingDriver(DriverRequest request) {
-        Driver driverToSave = driverMapper.toEntity(request);
+    @Override
+    @Transactional
+    public Integer save(DriverRequest request) {
+
+        checkDto(
+                request,
+                "Invalid driver creation request",
+                "Driver information is invalid"
+        );
+
+        if (request.id() != null) {
+            throw new InvalidOperationException(
+                    "A new driver must not have an existing ID",
+                    ErrorCodes.DRIVER_NOT_VALID_OPERATION
+            );
+        }
+
+        Driver driver = driverMapper.toEntity(request);
+
         checkDuplicatDriver(request, driverRepository);
-        checkDuplicatUser(driverToSave, userRepository);
+        checkDuplicatUser(driver, userRepository);
 
+        Role driverRole = roleRepository.findByName(RoleType.ROLE_DRIVER)
+                .orElseThrow(() -> new IllegalStateException(
+                        "The driver role has not been initialized"
+                ));
 
-        var driverRole = roleRepository.findByName(RoleType.ROLE_DRIVER)
-                .orElseThrow(() -> new IllegalStateException("ROLE Driver was not initialized"));
+        driver.setFirstname(capitalizeFirstLetter(request.firstname()));
+        driver.setLastname(capitalizeFirstLetter(request.lastname()));
+        driver.setEmail(request.email().trim().toLowerCase(Locale.ROOT));
 
+        driver.initializePendingAccount();
+        driver.setOperationalActive(false);
 
-        driverToSave.setFirstname(capitalizeFirstLetter(request.firstname()));
-        driverToSave.setLastname(capitalizeFirstLetter(request.lastname()));
-        driverToSave.setEmail(request.email().toLowerCase());
-        driverToSave.setPassword(passwordEncoder.encode(request.password()));
-        driverToSave.setRoles(List.of(driverRole));
+        driver.setRoles(new ArrayList<>(List.of(driverRole)));
 
-        driverToSave = driverRepository.save(driverToSave);
-        return driverToSave.getId();
-
+        return driverRepository.save(driver).getId();
     }
 
 
@@ -229,13 +245,13 @@ public class DriverServiceImpl implements DriverService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<DriverResponse> findAllIsActive(Boolean isActive) {
-        return driverRepository.findAllByEnabled(isActive).stream()
-                .map(driver -> {
-                    DriverResponse driverBasicDto = driverMapper.toResponse(driver);
-                    return driverBasicDto;
-                })
-                .collect(Collectors.toList());
+        return driverRepository
+                .findAllByOperationalActive(requireStatus(isActive))
+                .stream()
+                .map(driverMapper::toResponse)
+                .toList();
     }
 
     @Override
@@ -276,14 +292,21 @@ public class DriverServiceImpl implements DriverService {
     }
 
     @Override
-    public DriverResponse updateIsActive(Integer id, Boolean enabled) {
-        checkID(id, "l'ID du driver à supprimer est null", "Impossible de supprimer un driver avec un ID null");
-        Driver driverOp = driverRepository.findById(id).orElseThrow(
-                () -> new EntityNotFoundException("Opps! Aucun driver avec l'id :"
-                        + id + "n'a ete trouvé dans la base donnée",
+    @Transactional
+    public DriverResponse updateIsActive(Integer id, Boolean isActive) {
+        checkID(id,
+                "Missing driver ID",
+                "Driver ID is required"
+        );
+        boolean active=requireStatus(isActive);
+
+        Driver driver = driverRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Driver not found: " + id,
                         ErrorCodes.DRIVER_NOT_FOUND));
-        driverOp.setEnabled(enabled);
-        return driverMapper.toResponse(driverRepository.save(driverOp));
+        driver.setOperationalActive(active);
+
+        return driverMapper.toResponse(driver);
     }
 
     private void checkID(Integer id, String msgLog, String msgException) {
@@ -311,5 +334,20 @@ public class DriverServiceImpl implements DriverService {
         }
     }
 
+    /**
+     * Validates the requested operational status.
+     *
+     * @param active the requested status
+     * @return the validated status
+     */
+    private boolean requireStatus(Boolean active) {
+        if (active == null) {
+            throw new InvalidOperationException(
+                    "Operational status is required",
+                    ErrorCodes.DRIVER_NOT_VALID_OPERATION
+            );
+        }
 
+        return active;
+    }
 }

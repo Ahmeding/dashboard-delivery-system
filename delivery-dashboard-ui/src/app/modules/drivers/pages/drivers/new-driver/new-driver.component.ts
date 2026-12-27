@@ -11,7 +11,6 @@ import { DriverUpdateRequest }
 import { DriverResponse }
   from '../../../../../../ds-api/src/models/driver-response';
 import {RoleRequest} from "../../../../../../ds-api/src/models/role-request";
-
 interface RandomCity {
   city: string;
   postalCode: string;
@@ -68,13 +67,7 @@ export class NewDriverComponent  implements OnInit {
         firstname: new FormControl( '', [Validators.required]),
         lastname: new FormControl('', [Validators.required]),
         email: new FormControl('', [Validators.required, Validators.email]),
-
-        password: new FormControl('', [
-          Validators.required,
-          Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)
-        ]),
-
-        phoneNbr: new FormControl('', [
+          phoneNbr: new FormControl('', [
           Validators.required, Validators.pattern(/^\+?[0-9]{8,17}$/)
         ]),
         birthDate: new FormControl('', Validators.required),
@@ -114,8 +107,6 @@ export class NewDriverComponent  implements OnInit {
         this.driverForm.patchValue(driver);
         this.driverForm.enable();
 
-        // On ne change pas le mot de passe depuis la fiche.
-        this.driverForm.get('password')?.disable();
         // La réponse actuelle du serveur ne contient pas la date de naissance.
         this.driverForm.get('birthDate')?.disable();
         // Certains anciens chauffeurs n'ont pas encore de niveau.
@@ -157,7 +148,6 @@ export class NewDriverComponent  implements OnInit {
       firstname:form.firstname,
       lastname: form.lastname,
       email: form.email,
-      password: form.password,
       phoneNbr: form.phoneNbr,
       birthDate: form.birthDate,
       drivingLicenseNbr: String(form.drivingLicenseNbr),

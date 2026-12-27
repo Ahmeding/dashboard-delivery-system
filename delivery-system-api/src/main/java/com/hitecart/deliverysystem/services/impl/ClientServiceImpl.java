@@ -187,7 +187,7 @@ public class ClientServiceImpl implements ClientService {
         clientToSave.setLastname(CapitalizeFirstLetter.capitalizeFirstLetter(clientToSave.getLastname()));
        if(!EmailValidator.isValidEmail(clientToSave.getEmail().toLowerCase()))
         clientToSave.setEmail(clientToSave.getEmail().toLowerCase());
-        clientToSave.setPassword(passwordEncoder.encode(clientToSave.getPassword()));
+        //clientToSave.setPassword(passwordEncoder.encode(clientToSave.getPassword()));
 
         Client savedClient = clientRepository.save(clientToSave);
         return clientMapper.toClientResponse(savedClient);

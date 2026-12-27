@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService {
         userToSave.setLastname(capitalizeFirstLetter(userRequest.lastname()));
         userToSave.setEmail(userRequest.email().toLowerCase());
 
-        userToSave.setPassword(passwordEncoder.encode(userRequest.password()));
+        //userToSave.setPassword(passwordEncoder.encode(userRequest.password()));
         return userMapper.toResponse(userRepository.save(userToSave));
     }
 
@@ -213,7 +213,7 @@ public class UserServiceImpl implements UserService {
             throw new InvalidOperationException("Not valid password",
                     ErrorCodes.USER_NOT_VALID_OPERATION);
         }
-        user.setPassword(passwordEncoder.encode(userRequest.password()));
+       // user.setPassword(passwordEncoder.encode(userRequest.password()));
         User updateUser = userRepository.save(user);
         return userMapper.toResponse(updateUser);
     }

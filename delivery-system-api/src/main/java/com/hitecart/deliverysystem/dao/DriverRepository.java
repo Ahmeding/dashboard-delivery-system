@@ -1,33 +1,43 @@
 package com.hitecart.deliverysystem.dao;
 
 import com.hitecart.deliverysystem.model.Driver;
+import com.hitecart.deliverysystem.model.User;
 import com.hitecart.deliverysystem.model.enums.DriverExperience;
+import jakarta.persistence.LockModeType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.EntityGraph;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface DriverRepository extends JpaRepository<Driver,Integer> {
+public interface DriverRepository extends JpaRepository<Driver, Integer> {
 
-   Optional<Driver> findDriverByEmail(String email);
-   List<Driver> findAllByEnabled(Boolean isActive);
+    Optional<Driver> findDriverByEmail(String email);
 
-   @Query("""
-            SELECT driver
-            FROM Driver driver
-          """)
+    List<Driver> findAllByEnabled(Boolean isActive);
+
+    /**
+     * Retrieves drivers by their operational status.
+     *
+     * @param operationalActive the required operational status
+     * @return the drivers matching the specified status
+     */
+    List<Driver> findAllByOperationalActive(
+            boolean operationalActive
+    );
+
+    @Query("""
+              SELECT driver
+              FROM Driver driver
+            """)
     Page<Driver> findAllDrivers(Pageable pageable);
 
     @Modifying
@@ -36,12 +46,29 @@ public interface DriverRepository extends JpaRepository<Driver,Integer> {
             @Param("ids") List<Integer> ids,
             @Param("isAssigned") boolean isAssigned);
 
-    @Query("SELECT c FROM Driver c WHERE " +
-            "c.isAssigned = false AND " +
-            "c.experienceLevel IN :requiredLevels AND " +
-            "NOT EXISTS (SELECT cv FROM DriverVehicle cv WHERE cv.driver = c " +
-            "AND cv.missionVehicle.mission.startDate < :endTime " +
-            "AND cv.missionVehicle.mission.endDate > :startTime)")
+    /**
+     * Finds operational drivers matching the required experience
+     * levels without overlapping mission assignments.
+     *
+     * @param startTime      the requested mission start time
+     * @param endTime        the requested mission end time
+     * @param requiredLevels the accepted experience levels
+     * @return drivers matching the specified criteria
+     */
+    @Query("""
+            SELECT d
+            FROM Driver d
+            WHERE d.operationalActive = true
+            AND d.isAssigned = false
+            AND d.experienceLevel IN :requiredLevels
+            AND NOT EXISTS (
+                SELECT dv
+                FROM DriverVehicle dv
+                WHERE dv.driver = d
+                AND dv.missionVehicle.mission.startDate < :endTime
+                AND dv.missionVehicle.mission.endDate > :startTime
+            )
+            """)
     List<Driver> findAvailableDriversByExperience(
             @Param("startTime") LocalDateTime startTime,
             @Param("endTime") LocalDateTime endTime,
@@ -53,8 +80,14 @@ public interface DriverRepository extends JpaRepository<Driver,Integer> {
     List<Driver> findAll();
 
     Boolean existsByEmailIgnoreCase(String email);
+
     Boolean existsBySecuNbr(String secuNbr);
+
     Boolean existsByRib(String rib);
+
     Boolean existsByDrivingLicenseNbr(String drivingLicenseNbr);
+
     Boolean existsByPhoneNbr(String phoneNbr);
+
+
 }

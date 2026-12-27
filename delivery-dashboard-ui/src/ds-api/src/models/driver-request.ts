@@ -64,11 +64,6 @@ export interface DriverRequest {
   lastname: string;
 
   /**
-   * System access credential (minimum 8 characters with mixed case, number, and special character)
-   */
-  password: string;
-
-  /**
    * Primary contact number in international format
    */
   phoneNbr: string;

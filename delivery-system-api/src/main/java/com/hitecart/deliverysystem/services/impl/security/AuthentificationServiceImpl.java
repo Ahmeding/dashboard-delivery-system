@@ -1,26 +1,24 @@
-package com.hitecart.deliverysystem.services.security;
+package com.hitecart.deliverysystem.services.impl.security;
 
 import com.hitecart.deliverysystem.dao.UserRepository;
 import com.hitecart.deliverysystem.dto.JwtAuthenticationResponse;
 import com.hitecart.deliverysystem.dto.RefreshTokenRequest;
 import com.hitecart.deliverysystem.dto.SigninRequest;
 import com.hitecart.deliverysystem.dto.SignupRequest;
-import com.hitecart.deliverysystem.dto.user.UserResponse;
 import com.hitecart.deliverysystem.exception.ErrorCodes;
 import com.hitecart.deliverysystem.exception.InvalidEntityException;
 import com.hitecart.deliverysystem.exception.InvalidOperationException;
 import com.hitecart.deliverysystem.mapper.UserMapper;
 import com.hitecart.deliverysystem.model.User;
 import com.hitecart.deliverysystem.dao.RoleRepository;
-import com.hitecart.deliverysystem.dao.TokenRepository;
-import com.hitecart.deliverysystem.model.enums.RoleType;
+import com.hitecart.deliverysystem.services.security.AuthentificationService;
+import com.hitecart.deliverysystem.services.security.JwtService;
 import com.hitecart.deliverysystem.validator.SignupRequestValidator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -30,14 +28,12 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class AuthentificationServiceImpl implements AuthentificationService{
+public class AuthentificationServiceImpl implements AuthentificationService {
 
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final RoleRepository roleRepository;
     private final AuthenticationManager authenticationManager;
-    private final TokenRepository tokenRepository;
     private final UserMapper userMapper;
 
 
@@ -96,26 +92,7 @@ public class AuthentificationServiceImpl implements AuthentificationService{
         return null;
     }
 
-/*    @Transactional
-    public void activateAcount(String token) {
-        Token savedToken = tokenRepository.findByToken(token)
-                .orElseThrow(()-> new RuntimeException("Invalid token"));
-        if(LocalDateTime.now().isAfter(savedToken.getExpiresAt()));{
-            //sendValidationEmail(savedToken.getUser);
-            System.out.println("ok expired");
-            throw new RuntimeException("Activation Token has expired, A new token has been sent");
-        }
 
-        var user = utilisateurRepository.findById(savedToken.getUser().getId())
-                .orElseThrow( ()-> new UsernameNotFoundException("Invalid user") );
-
-        user.setEnabled(true);
-        utilisateurRepository.save(user);
-        savedToken.setValidatedAt(LocalDateTime.now());
-        tokenRepository.save(savedToken);
-
-
-    }*/
 
     private void checkDto(SignupRequest signupRequest, String logMsg,String exceptionMsg ) {
         List<String> errors = SignupRequestValidator.validate(signupRequest);

@@ -462,14 +462,15 @@ export class AddMissionComponent implements OnInit {
       }
     });
   }
-
-  private loadDrivers() {
-    this.driversService.findAllDriver().subscribe({
+  /** Loads drivers authorized for mission assignments. */
+  private loadDrivers():void {
+    this.driversService.findAllDriverIsActive({isactive:true})
+      .subscribe({
       next: (drivers) => {
         this.allDrivers = drivers;
       },
       error: (err) => {
-        this.handleErrors("Drivers", err);
+        this.handleErrors("No Drivers", err);
       }
     })
   }

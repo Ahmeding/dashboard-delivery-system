@@ -6346,7 +6346,13 @@
             "type": "boolean"
           },
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the login account is enabled"
+          },
+          "operationalActive": {
+            "type": "boolean",
+            "description": "Whether the driver is authorized for mission assignments",
+            "example": true
           },
           "drivingLicenseNbr": {
             "type": "string"
@@ -8292,7 +8298,6 @@
           "experienceLevel",
           "firstname",
           "lastname",
-          "password",
           "phoneNbr",
           "rib",
           "roles",
@@ -8331,15 +8336,6 @@
             "type": "string",
             "description": "Professional email address",
             "example": "driver@example.com"
-          },
-          "password": {
-            "maxLength": 2147483647,
-            "minLength": 8,
-            "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
-            "type": "string",
-            "description": "System access credential (minimum 8 characters with mixed case, number, and special character)",
-            "writeOnly": true,
-            "example": "S3cur3P@ss!"
           },
           "birthDate": {
             "type": "string",
