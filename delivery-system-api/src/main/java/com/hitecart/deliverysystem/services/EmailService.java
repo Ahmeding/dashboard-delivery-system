@@ -16,9 +16,5 @@ public interface EmailService {
      * @param subject the email subject
      * @param body the plain-text email content
      */
-    void sendText(
-            String recipient,
-            String subject,
-            String body
-    );
+    void sendText(String recipient, String subject, String body);
 }
