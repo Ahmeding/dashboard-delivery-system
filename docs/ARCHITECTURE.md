@@ -1,6 +1,17 @@
 # DeliverySystem — Architecture et conception
 
-[Retour au contexte](CONTEXT.md) · Version 3.4 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+
+## Décision du 30 décembre 2026 · Template Angular réutilisable
+
+Un socle commun réduit les reprises d’écrans. Une bibliothèque complète dès maintenant retarderait la première connexion. Limiter la première livraison aux éléments suivants.
+
+- **Espace connecté** — Un cadre commun accueille les écrans métier. La barre latérale passe des icônes avec libellés aux icônes seules avec noms accessibles. Sur mobile, un bouton hamburger ouvre un panneau refermable au clavier. Le bandeau supérieur regroupe photo de profil, menu utilisateur et accès aux notifications. Aucun nouveau service de notification dans ce lot.
+- **Espace public** — Une mise en page légère commune à la connexion, l’activation et la réinitialisation. Le lien reçu doit rester accessible en session déconnectée, sans afficher la navigation privée. Conserver les protections des routes internes.
+- **Identité visuelle** — Centraliser les couleurs, la typographie et les espacements. Les captures fournies par Ahmed sont des références ergonomiques uniquement. Ne copier ni leur composition, ni leur charte, ni leurs ressources. Justifier chaque choix par un usage de DeliverySystem.
+- **Évolution** — Vérifier la version Angular et les dépendances avant de choisir une bibliothèque UI. Préserver le client OpenAPI et les contrats backend. Migrer les écrans par parcours. Extraire tableaux, champs, dialogues et messages partagés au fur et à mesure des besoins réels.
+
+Voir les critères de sortie dans [SPRINT.md](SPRINT.md).
 
 ## Principes de développement
 
@@ -33,6 +44,17 @@ Réduis les clics et les doubles saisies. Par exemple, pour préparer le plannin
 
 - `enabled` et `accountLocked` contrôlent la connexion. `operationalActive` autorise les affectations sous réserve des autres règles de planning. Une activation ne doit pas changer le statut opérationnel.
 
+### PostgreSQL · Colonnes ajoutées manuellement
+
+Le 30 décembre 2026, Ahmed a confirmé avoir déjà exécuté les commandes SQL proposées pour ajouter les deux colonnes sur sa base PostgreSQL.
+
+| Colonne | Attribut Java | Rôle |
+|---|---|---|
+| `driver.operational_active` | `Driver.operationalActive` | Autorisation opérationnelle du chauffeur |
+| `users.activation_pending` | `User.activationPending` | Première activation du compte en attente |
+
+Les mappings JPA attendent deux booléens non nuls. Le SQL exact, les valeurs reprises pour les lignes existantes et les valeurs par défaut ne sont pas attestés ici. Ne pas rejouer les ajouts sur la base d’Ahmed. Pour une autre base, contrôler d’abord les colonnes, leurs contraintes et les données existantes. Préparer une migration versionnée si nécessaire, sans déduire le statut opérationnel du statut du compte.
+
 ## 4. Chauffeurs et personnel — conception proposée
 
 **Transition.** Le ZIP contient `Driver extends User`, un type de permis, les contrats, les affectations, `isAssigned`, `nextAvailableTime`, les feedbacks et les statistiques. Stabiliser d’abord l’API. Introduire les nouveaux liens par migrations additives, reprendre les données, comparer les résultats puis retirer les anciens champs après contrôle. Préserver les IDs utilisés par contrats et missions.
@@ -48,3 +70,42 @@ Réduis les clics et les doubles saisies. Par exemple, pour préparer le plannin
 Un chauffeur peut être responsable d’équipe et participer comme manutentionnaire. Son rôle sur une tournée ne lui attribue aucun droit d’administration. Conserver les niveaux existants jusqu’à validation de la correspondance avec débutant, moyen, confirmé, autonome et l’éventuel niveau expert.
 
 Les règles de planification figurent dans [BUSINESS_RULES.md](BUSINESS_RULES.md). Pour les contrôles du parcours de première connexion, voir [SPRINT.md](SPRINT.md).
+
+## Cible technique proposée dans la V4
+
+Comparer cette cible au code de la révision examinée. Les exigences de disponibilité, de performance et de conservation restent à valider. Vérifier les champs d’audit sur une opération réelle. Appliquer [RG-08](BUSINESS_RULES.md) avant de journaliser des valeurs anciennes ou nouvelles.
+
+### 11.2 Journal des actions
+
+Le journal doit permettre de reconstituer les opérations en cas de litige ou de contrôle.
+
+**Table `AuditLog` :** date et heure, utilisateur, rôle, action, type d’objet, identifiant, anciennes et nouvelles valeurs, origine (adresse IP ou appareil), identifiant de requête, motif.
+
+**Règles**
+- Écriture automatique, sans modification ni suppression depuis l’application.
+- Consultation réservée à l’administrateur.
+- Ne jamais y stocker mots de passe ou jetons.
+- Actions visées : connexions, créations, modifications, suppressions, validations, exports, changements de droits.
+- Durée : la CNIL recommande en général de 6 mois à 1 an pour les journaux techniques • l’historique métier peut être conservé plus longtemps selon les obligations.
+
+`createdBy` et `lastModifiedBy` existent déjà mais ne gardent pas l’historique • il faut aussi vérifier qu’ils sont remplis.
+
+## 12. Architecture évolutive et exigences techniques
+
+### 12.1 Évoluer sans toucher tout le code
+
+On ne peut pas promettre « aucune modification », mais on peut la **limiter à un module**.
+
+- **Application modulaire (un seul déploiement au départ)** — Exemple — missions, flotte, conformité, facturation, stock
+- **Référentiels en base plutôt que valeurs figées** — Exemple — types de mission, niveaux, documents, infractions
+- **Paramètres avec date d’effet** — Exemple — seuils 120 et 2 000 km, rappels 28 et 90 jours
+- **Règles isolées et testées** — Exemple — une règle d’affectation = un composant
+- **Événements internes** — Exemple — « mission modifiée » déclenche notification et journal
+- **Connecteurs séparés** — Exemple — DKV, péage, télématique, facturation
+- **Migrations versionnées (Flyway)** — Exemple — évolution maîtrisée de la base
+
+**Socle actuel :** Spring Boot 3.2 / Java 17, Angular 16, PostgreSQL. Les montées de version sont à planifier [P].
+
+### 12.2 Exigences non fonctionnelles [H]
+
+Mobile avec saisie hors connexion, écrans en moins de 2 secondes, disponibilité 99,5 %, sauvegarde quotidienne avec test de restauration, chiffrement, conformité RGPD (information des salariés, pas de géolocalisation hors travail).

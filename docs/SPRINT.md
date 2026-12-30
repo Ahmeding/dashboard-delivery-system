@@ -1,16 +1,36 @@
 # DeliverySystem — Sprint et backlog
 
-[Retour au contexte](CONTEXT.md) · Version 3.4 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
 
 ## Reprise en une minute
 
+**Première action** — Poursuivre la revue de la [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) vers `devlop` et la validation backend de DS-11 pour DS-6. Angular est reporté.
+
+- [x] Ajout manuel par SQL de `driver.operational_active` et `users.activation_pending` sur la base PostgreSQL d’Ahmed, confirmé le 30 décembre 2026. Ne pas relancer cet ajout.
+- [ ] Pour tout autre environnement concerné, vérifier le schéma avant déploiement. Voir [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Lot reporté · Refonte du template Angular
+
+Travail planifié dans ce document, sans nouvelle clé Jira. Voir la [décision d’architecture](ARCHITECTURE.md). Les captures sont une source d’inspiration uniquement. Créer une proposition originale pour DeliverySystem.
+
+- [ ] Terminer l’audit et proposer une structure réutilisable pour les écrans publics et privés.
+- [ ] Définir les variables communes de couleur, de typographie et d’espacement.
+- [ ] Mettre en place le cadre connecté avec barre latérale rétractable, menu mobile, profil et notifications.
+- [ ] Préparer le cadre public pour la connexion, l’activation et la réinitialisation.
+- [ ] Tester sur ordinateur, tablette et mobile. Vérifier au clavier la navigation et la fermeture du menu, l’absence de débordement horizontal et la lisibilité du contenu.
+- [ ] Vérifier qu’une page publique reste accessible sans session, qu’une route privée reste protégée et qu’un écran métier existant s’affiche dans le cadre connecté. Consigner la révision et les résultats.
+
+**Fin du lot** — Reporter la migration générale et le catalogue complet de composants. Continuer ensuite avec DS-7, DS-8 et DS-9.
+
+### Retour au parcours chauffeur
+
 **Ticket actif — [DS-6 · Première connexion du chauffeur](https://ahmed-bejaoui.atlassian.net/browse/DS-6).** L’envoi asynchrone après validation de la transaction est testé. Le 28 décembre à 18 h 43, Ahmed a obtenu 16 tests réussis, dont 7 pour `AccountAccessServiceIT`.
 
-**Dernière archive examinée** — `dashboard-delivery-system-fix-DS-2-driver-update (2).zip` · `1822380805f8c0e44592695767e920ac7928d3de`. Les tests locaux plus récents ne figurent pas tous dans cette archive.
+**Dernière archive examinée** — `dashboard-delivery-system-fix-DS-2-driver-update (3).zip` · `23f02570d9c46063fbcc3f186b408deb02271903` (PR #5).
 
-**Prochaine action** — Vérifier sur la révision locale le parcours « Première connexion » depuis Angular jusqu’à la connexion effective du chauffeur. Relever le premier blocage, en vérifiant notamment les routes REST et le traitement du lien reçu.
+**Après le socle** — Vérifier sur la révision locale le parcours « Première connexion » depuis Angular jusqu’à la connexion effective du chauffeur. Relever le premier blocage, en vérifiant notamment les routes REST et le traitement du lien reçu.
 
-### Vérification du 30 décembre
+### Recette DS-6 à effectuer après le socle
 
 [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est la sous-tâche Spring Boot de DS-6. Lors de la consultation de Jira, DS-11 était à faire et DS-6 en cours. Les [résultats des tests](HISTORY.md) concernent la révision testée le 28 décembre.
 
@@ -54,7 +74,7 @@ Ces identifiants sont des suggestions de labels pour éviter les doublons. Aucun
 | Frais de trajet | La saisie existe côté mission. Le formulaire dédié `NewExpenseComponent.onSubmit()` est vide. | Vérifier qu’un frais saisi rejoint la bonne mission une seule fois. |
 | Réclamations et feedback | Services Java présents, aucun écran dédié repéré. | Rattacher les retours à la mission concernée. |
 
-**Tests dans l’archive** — Plusieurs classes Java contiennent des tests commentés. Les trois annotations `@Test` actives repérées concernent le statut du chauffeur à l’affectation. Le bilan local plus récent est consigné sous DS-6.
+**Tests dans l’archive (2) du 28 décembre** — Plusieurs classes Java contiennent des tests commentés. Les trois annotations `@Test` actives repérées concernent le statut du chauffeur à l’affectation. Le bilan local plus récent est consigné sous DS-6.
 
 ### Ordre de travail proposé pour le MVP
 
@@ -154,3 +174,37 @@ Preuves, contrôles exécutés, contrôles restant à faire, retour arrière :
 - Une panne sans date de fin après publication conserve l’historique, signale le conflit et prévient l’exploitant une seule fois.
 - Une intervention sans immobilisation ne bloque aucune mission. Le remplacement repasse tous les contrôles de disponibilité et de capacité.
 - Dépendances à clarifier : états atelier, source des créneaux, autorité de remise en service et destinataires. Hors périmètre : comptabilisation des frais.
+
+## Réserve de critères de recette V4
+
+Ces critères proviennent du cadrage initial. Ils ne modifient ni le sprint actif ni les priorités Jira. L’annexe historique figure dans [HISTORY.md](HISTORY.md). Les sections 8 et 11.1 sont dans [BUSINESS_RULES.md](BUSINESS_RULES.md).
+
+## 4. Priorité 1 : améliorer l’existant
+
+Aucune grosse nouveauté avant que ce socle soit fiable.
+
+- **Socle technique** — Améliorations — Secrets retirés, verrouillage optimiste, profil de production, tests, migrations de base · Terminé quand — Annexe corrigée et tests au vert
+- **Comptes et rôles** — Améliorations — Limitation des tentatives, révocation des sessions, droits par action · Terminé quand — Un rôle ne voit que ce qui le concerne
+- **Clients et livraisons** — Améliorations — Adresses validées, créneaux, contacts, consignes d’accès, doublons évités · Terminé quand — Une tournée se crée sans ressaisie
+- **Devis et commandes** — Améliorations — Statuts, versions, commande créée automatiquement (section 8) · Terminé quand — Aucun double enregistrement
+- **Missions** — Améliorations — Type de mission, statuts détaillés, détection des conflits · Terminé quand — Aucune double affectation
+- **Chauffeurs et véhicules** — Améliorations — Niveaux, documents avec dates d’expiration · Terminé quand — Alerte avant expiration
+- **Réclamations** — Améliorations — Matériel manquant, panne, photo, suivi jusqu’à clôture · Terminé quand — Chaque incident a un responsable
+- **Feedback** — Améliorations — Note, critères, commentaire, mission liée · Terminé quand — Historique par personne
+- **Notifications** — Améliorations — Nouveaux événements (section 11) · Terminé quand — Chaque changement utile est signalé
+- **Stockage** — Améliorations — Services, API, écrans · Terminé quand — Réservation fiable du stock
+
+## 13. Règles, recette, feuille de route
+
+### 13.1 Règles principales
+
+
+Le [registre métier](BUSINESS_RULES.md) centralise RG-01 à RG-08 et les cas limites. Les règles proposées restent séparées jusqu’à validation.
+
+### 13.2 Recette
+
+- **Saisir une amende avec plaque, date, heure** — Résultat attendu — Le bon conducteur est proposé, ou « aucun » est signalé
+- **Affecter un chauffeur sans carte valide sur un véhicule soumis au tachygraphe** — Résultat attendu — Refus avec message
+- **Modifier un planning** — Résultat attendu — Équipe notifiée et action journalisée
+- **Réserver deux fois le même stock en même temps** — Résultat attendu — Le disponible n’est jamais dépassé
+- **Accepter un devis deux fois** — Résultat attendu — Une seule commande

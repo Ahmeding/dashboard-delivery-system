@@ -1,6 +1,6 @@
 # DeliverySystem — Historique et preuves
 
-[Retour au contexte](CONTEXT.md) · Version 3.4 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
 
 Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-dessous correspondent aux dates des relevés.
 
@@ -14,6 +14,12 @@ Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-de
 - **30/12/2026** — Répartition de la version 3.4 en cinq fichiers. Le fichier initial est conservé. La capture Git et la classe de test fournies ne confirment pas à elles seules une nouvelle exécution des tests.
 
 La revue du ZIP est statique. Les résultats Maven proviennent des journaux fournis par Ahmed. Les statuts Jira ci-dessous reprennent le relevé du 27 décembre et restent à actualiser.
+
+- **30/12/2026 · Documentation 3.5** — Intégration du cahier initial et du registre métier aux cinq documents. Les cas limites RG-01 à RG-08 et les questions sont dans [BUSINESS_RULES.md](BUSINESS_RULES.md). Aucune validation fonctionnelle supplémentaire ne découle de cette fusion.
+
+- **30/12/2026 · Décision 3.6** — Ahmed valide le travail en direct avec débat argumenté et arbitrage du Tech Lead. La refonte Angular commence par un audit et un socle minimal original. Les captures servent à comprendre les usages, sans reproduction. Reprendre ensuite DS-6, puis DS-7 à DS-9. Le libellé et les critères de DS-6 ont été clarifiés plus tôt dans Jira pour l’activation à la demande. La recette reste ouverte. Mise à jour de CONTEXT, ARCHITECTURE, SPRINT et HISTORY uniquement lors de cette réorganisation. Aucun développement, nouveau test ou changement de statut. Branche et révision locales à relever lors de l’audit.
+
+- **30/12/2026 · PR #5 · Correction de la revue** — Ahmed confirme que son équipe a déjà ajouté manuellement par SQL, sur recommandation de l’assistant, `driver.operational_active` et `users.activation_pending` dans sa base PostgreSQL. Cette date est celle de la confirmation. L’ajout n’est plus un point bloquant sur cette base. Aucun SQL rejoué ni contrôle direct du schéma lors de cette mise à jour. Voir [ARCHITECTURE.md](ARCHITECTURE.md) pour les autres environnements.
 
 ## 2. État de Jira au 27 décembre 2026
 
@@ -59,3 +65,47 @@ Suivre les [décisions métier ouvertes](BUSINESS_RULES.md) dans le registre, pu
 - Tickets réellement créés ou mis à jour avec leurs liens —
 - Questions encore ouvertes —
 - Prochaine action unique —
+
+## Archives internes de la V4 du 26 décembre, consolidée le 27 décembre 2026
+
+Ces états, dates et priorités sont historiques. Vérifier les constats sur la branche actuelle avant de créer des tickets. L’absence de tests mentionnée dans l’audit initial est déjà contredite par les résultats du 28 décembre pour le parcours d’accès au compte. La section 4 est conservée dans [SPRINT.md](SPRINT.md). Exclure cette annexe des documents clients.
+
+## 3. Vue d’ensemble du projet
+
+- **Comptes, authentification, rôles** — État — Existant · Travail — Sécuriser
+- **Clients, destinations, points de livraison** — État — Existant · Travail — Améliorer
+- **Devis, commandes** — État — Existant · Travail — Améliorer
+- **Missions et planification** — État — Existant · Travail — Types, récurrence, équipes
+- **Chauffeurs** — État — Existant · Travail — Niveaux, aptitudes, documents
+- **Véhicules** — État — Existant · Travail — Catégories, échéances
+- **Réclamations** — État — Existant · Travail — Étendre
+- **Feedback** — État — Existant · Travail — Étendre aux rippeurs
+- **Notifications temps réel** — État — Existant · Travail — Ajouter des événements
+- **Stockage** — État — Commencé (données seulement) · Travail — Terminer
+- **Retours** — État — À améliorer · Travail — Formaliser
+- **Facturation, preuve de livraison** — État — À créer · Travail — ________
+- **Amendes, tachygraphe, journal des actions** — État — À créer · Travail — ________
+- **Rippeurs, rapport hebdomadaire** — État — À créer · Travail — ________
+- **Dépenses DKV et péage, télématique, opérations** — État — À créer · Travail — ________
+
+« Existant » repose sur vos déclarations : une recette doit le confirmer. Seul le stockage a été vérifié dans l’audit du code.
+
+### 13.3 Feuille de route [P]
+
+- **1. Stabiliser** — Contenu — Sécurité, tests, journal des actions
+- **2. Améliorer l’existant** — Contenu — Section 4, dont stockage et notifications
+- **3. Conformité et terrain** — Contenu — Documents, tachygraphe, amendes, rippeurs, preuve de livraison
+- **4. Facturation** — Contenu — À livrer avant le 1er septembre 2027 (à avancer si nécessaire)
+- **5. Dépenses et retours** — Contenu — DKV, péage, rapport hebdomadaire
+- **6. Avancé** — Contenu — Opérations, télématique, tableaux de bord
+
+Les amendes et les documents expirés créent un risque immédiat : en attendant la phase 3, les suivre dans un tableau simple [P].
+
+## 15. Annexe interne — constats historiques à vérifier
+
+Audit de la branche `feature-stock`.
+
+- **Critique :** clés Flickr dans Git (à révoquer et purger de l’historique) • pas de `@Version` • pas de profil de production.
+- **Important :** fichier `application-devyml.yml` contradictoire • migration Flyway vide • jetons non révocables • CORS mal configuré par défaut.
+- **Qualité :** pas de tests d’intégration, pas de couverture mesurée, CI limitée à une branche, pas de supervision, pas de limitation des tentatives, références basées sur l’horloge, code mort.
+- **Si revente :** séparation des données par société, versionnement de l’API, choix de la licence.
