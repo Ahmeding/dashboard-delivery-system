@@ -3,6 +3,7 @@ package com.hitecart.deliverysystem.event.listener;
 import com.hitecart.deliverysystem.config.EmailProperties;
 import com.hitecart.deliverysystem.event.AccountAccessRequestedEvent;
 import com.hitecart.deliverysystem.services.EmailService;
+import com.hitecart.deliverysystem.services.impl.security.EmailTemplateServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.mail.MailException;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 import org.springframework.web.util.UriComponentsBuilder;
+import com.hitecart.deliverysystem.services.security.EmailTemplateService;
 
 /**
  * Handles account access events after successful
@@ -23,14 +25,14 @@ public class AccountAccessEventListener {
 
     private final EmailService emailService;
     private final EmailProperties emailProperties;
-
+    private final EmailTemplateService templates;
     /**
      * Sends the appropriate account access email
      * after the transaction has been committed.
      *
      * @param event the account access request
      */
-    @Async("taskExecutor")
+    @Async("emailExecutor")
     @TransactionalEventListener(
             phase = TransactionPhase.AFTER_COMMIT
     )
@@ -94,11 +96,21 @@ public class AccountAccessEventListener {
 
                 DeliverySystem Team
                 """.formatted(link);
+        String html = templates.render(
+                subject,
+                "Create your password to activate your DeliverySystem account.",
+                "Activate account",
+                link,
+                "This link can only be used once. "
+                        + "If you did not expect this invitation, "
+                        + "contact your administrator."
+        );
 
-        emailService.sendText(
+        emailService.sendHtml(
                 event.email(),
                 subject,
-                body
+                body,
+                html
         );
     }
 
@@ -133,11 +145,20 @@ public class AccountAccessEventListener {
 
                 DeliverySystem Team
                 """.formatted(link);
+        String html = templates.render(
+                subject,
+                "Choose a new password for your DeliverySystem account.",
+                "Reset password",
+                link,
+                "This link can only be used once. "
+                        + "If you did not request a reset, ignore this email."
+        );
 
-        emailService.sendText(
+        emailService.sendHtml(
                 event.email(),
                 subject,
-                body
+                body,
+                html
         );
     }
 

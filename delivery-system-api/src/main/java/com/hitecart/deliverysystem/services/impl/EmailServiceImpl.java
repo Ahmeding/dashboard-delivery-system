@@ -5,6 +5,7 @@ import com.hitecart.deliverysystem.services.EmailService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.mail.MailPreparationException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -12,10 +13,14 @@ import org.springframework.stereotype.Service;
 
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 /**
- * Provides SMTP-based email delivery using Spring Mail.
+ * Provides SMTP-based email delivery for plain-text
+ * and HTML messages.
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmailServiceImpl implements EmailService {
@@ -25,10 +30,6 @@ public class EmailServiceImpl implements EmailService {
 
     /**
      * Sends a UTF-8 encoded plain-text email.
-     *
-     * @param recipient the recipient's email address
-     * @param subject the email subject
-     * @param body the email content
      */
     @Override
     public void sendText(
@@ -36,7 +37,22 @@ public class EmailServiceImpl implements EmailService {
             String subject,
             String body
     ) {
-        send(recipient, subject, body, false);
+        send(recipient, subject, body, null);
+    }
+
+    /**
+     * Sends an HTML email with a plain-text alternative.
+     */
+    @Override
+    public void sendHtml(
+            String recipient,
+            String subject,
+            String textBody,
+            String htmlBody
+    ) {
+        Objects.requireNonNull(htmlBody, "HTML body is required");
+
+        send(recipient, subject, textBody, htmlBody);
     }
 
     /**
@@ -44,22 +60,24 @@ public class EmailServiceImpl implements EmailService {
      *
      * @param recipient the recipient's email address
      * @param subject the email subject
-     * @param body the email content
-     * @param html whether the content contains HTML
+     * @param textBody the plain-text content
+     * @param htmlBody the optional HTML content
      */
     private void send(
             String recipient,
             String subject,
-            String body,
-            boolean html
+            String textBody,
+            String htmlBody
     ) {
+
+        boolean multipart = htmlBody != null;
 
         try {
             MimeMessage message = mailSender.createMimeMessage();
 
             MimeMessageHelper helper = new MimeMessageHelper(
                     message,
-                    false,
+                    multipart,
                     StandardCharsets.UTF_8.name()
             );
 
@@ -70,9 +88,22 @@ public class EmailServiceImpl implements EmailService {
 
             helper.setTo(recipient);
             helper.setSubject(subject);
-            helper.setText(body, html);
+
+            if (multipart) {
+                helper.setText(textBody, htmlBody);
+            } else {
+                helper.setText(textBody);
+            }
+
+            long startTime = System.nanoTime();
 
             mailSender.send(message);
+
+            long durationMs = TimeUnit.NANOSECONDS.toMillis(
+                    System.nanoTime() - startTime
+            );
+
+            log.info("SMTP email sent in {} ms", durationMs);
 
         } catch (MessagingException | UnsupportedEncodingException ex) {
 
