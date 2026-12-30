@@ -4,10 +4,21 @@
 
 export interface FeedbackResponse {
   comment?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   id?: number;
+  lastModifiedBy?: number;
+  lastModifiedByName?: string;
   note?: number;
   ownFeedback?: boolean;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

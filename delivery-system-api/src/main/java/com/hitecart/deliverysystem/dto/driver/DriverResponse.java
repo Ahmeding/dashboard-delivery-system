@@ -38,7 +38,14 @@ public class DriverResponse extends AbstractAuditResponse {
 
     private AddressResponse address;
     private boolean accountLocked;
+    @Schema(description = "Whether the login account is enabled")
     private boolean enabled;
+
+    @Schema(
+            description = "Whether the driver is authorized for mission assignments",
+            example = "true"
+    )
+    private boolean operationalActive;
     //Driver
     private String drivingLicenseNbr;
     private DrivingLicenseType drivingLicenseType;

@@ -4,13 +4,23 @@
 
 export interface DeliveryPointCatResponse {
   additionalFees?: number;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   deliveryPointIds?: Array<number>;
   description?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   name?: string;
   reference?: string;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

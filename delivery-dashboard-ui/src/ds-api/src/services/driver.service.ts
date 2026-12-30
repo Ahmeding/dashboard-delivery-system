@@ -74,7 +74,7 @@ export class DriverService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  saveDriver$Response(params: SaveDriver$Params, context?: HttpContext): Observable<StrictHttpResponse<DriverResponse>> {
+  saveDriver$Response(params: SaveDriver$Params, context?: HttpContext): Observable<StrictHttpResponse<number>> {
     return saveDriver(this.http, this.rootUrl, params, context);
   }
 
@@ -86,9 +86,9 @@ export class DriverService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  saveDriver(params: SaveDriver$Params, context?: HttpContext): Observable<DriverResponse> {
+  saveDriver(params: SaveDriver$Params, context?: HttpContext): Observable<number> {
     return this.saveDriver$Response(params, context).pipe(
-      map((r: StrictHttpResponse<DriverResponse>): DriverResponse => r.body)
+      map((r: StrictHttpResponse<number>): number => r.body)
     );
   }
 
@@ -103,7 +103,7 @@ export class DriverService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  updateDriverInfo$Response(params: UpdateDriverInfo$Params, context?: HttpContext): Observable<StrictHttpResponse<DriverResponse>> {
+  updateDriverInfo$Response(params: UpdateDriverInfo$Params, context?: HttpContext): Observable<StrictHttpResponse<number>> {
     return updateDriverInfo(this.http, this.rootUrl, params, context);
   }
 
@@ -115,9 +115,9 @@ export class DriverService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  updateDriverInfo(params: UpdateDriverInfo$Params, context?: HttpContext): Observable<DriverResponse> {
+  updateDriverInfo(params: UpdateDriverInfo$Params, context?: HttpContext): Observable<number> {
     return this.updateDriverInfo$Response(params, context).pipe(
-      map((r: StrictHttpResponse<DriverResponse>): DriverResponse => r.body)
+      map((r: StrictHttpResponse<number>): number => r.body)
     );
   }
 

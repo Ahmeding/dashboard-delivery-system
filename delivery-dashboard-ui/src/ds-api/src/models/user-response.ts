@@ -8,15 +8,25 @@ export interface UserResponse {
   accountLocked?: boolean;
   address?: AddressResponse;
   birthDate?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   email?: string;
   enabled?: boolean;
   firstname?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   lastname?: string;
   phoneNbr?: string;
   roles?: Array<RoleResponse>;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

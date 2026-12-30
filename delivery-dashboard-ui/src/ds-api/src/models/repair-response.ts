@@ -6,16 +6,26 @@ import { SparePartResponse } from '../models/spare-part-response';
 export interface RepairResponse {
   comment?: string;
   cost?: number;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   endDate?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   nextRepairDate?: string;
   reference?: string;
   spareParts?: Array<SparePartResponse>;
   startDate?: string;
   type?: 'MECHANICS' | 'ELECTRICAL' | 'CAROSSERIE' | 'OIL_CHANGE' | 'COMPLETE_OIL_CHANGE';
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
   vehicleId?: number;
 }

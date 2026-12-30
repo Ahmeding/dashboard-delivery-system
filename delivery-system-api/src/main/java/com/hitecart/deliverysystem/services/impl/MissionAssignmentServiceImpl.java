@@ -1,12 +1,10 @@
 package com.hitecart.deliverysystem.services.impl;
 
 import com.hitecart.deliverysystem.dao.*;
-import com.hitecart.deliverysystem.dto.driver.DriverResponse;
 import com.hitecart.deliverysystem.dto.drivervehicle.DriverVehicleRequest;
 import com.hitecart.deliverysystem.dto.mission.MissionAssignmentRequest;
 import com.hitecart.deliverysystem.dto.mission.MissionResponse;
 import com.hitecart.deliverysystem.dto.missionvehicle.MissionVehicleRequest;
-import com.hitecart.deliverysystem.dto.vehicle.VehicleResponse;
 import com.hitecart.deliverysystem.exception.EntityNotFoundException;
 import com.hitecart.deliverysystem.exception.ErrorCodes;
 import com.hitecart.deliverysystem.exception.InvalidOperationException;
@@ -239,7 +237,7 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
             DriverVehicle existingDriverVehicle = existingDriversMap.get(driverId);
 
             if (existingDriverVehicle != null) {
-                checkDriverAccountStatus(existingDriverVehicle.getDriver());
+                checkDriverOperationalStatus(existingDriverVehicle.getDriver());
                 // Keep existing driver assignment
                 updatedDrivers.add(existingDriverVehicle);
             } else {
@@ -248,7 +246,7 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
                 Driver newDriver = driverRepository.findById(driverId).orElseThrow(
                         () -> new EntityNotFoundException("Driver with ID :: "+ driverId + " not found")
                 );
-                checkDriverAccountStatus(newDriver);
+                checkDriverOperationalStatus(newDriver);
                 newDriverVehicle.setDriver(newDriver);
                 missionVehicle.addDriverVehicle(newDriverVehicle);
                 updatedDrivers.add(newDriverVehicle);
@@ -282,7 +280,7 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
                             ErrorCodes.DRIVER_NOT_FOUND
                     ));
             // add in 26/11/2026
-            checkDriverAccountStatus(driver);
+            checkDriverOperationalStatus(driver);
             //
             DriverVehicle driverVehicle = new DriverVehicle();
             driverVehicle.setDriver(driver);
@@ -611,11 +609,11 @@ public class MissionAssignmentServiceImpl implements MissionAssignmentService {
      *  Check the driver's account (to assign this driver, the account must be enabled and not locked)
      * @param driver
      */
-     void checkDriverAccountStatus(Driver driver) {
-        if (driver.isAccountLocked() || !driver.isEnabled()) {
+     void checkDriverOperationalStatus(Driver driver) {
+        if (!driver.isOperationalActive()) {
             throw new InvalidOperationException(
-                    "Cannot assign the driver " + driver.fullName() +
-                            ". Please verify that the account is not locked or disabled.",
+                    "Driver " + driver.getId() +": " +driver.fullName()
+                            + " is not authorized for mission assignments.",
                     ErrorCodes.MISSION_NOT_VALID_OPERATION
             );
         }

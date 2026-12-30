@@ -52,18 +52,6 @@ public record DriverUpdateRequest(
         @Email(message = "Invalid email format")
         String email,
 
-/*        @Schema(
-                description = "System access credential (minimum 8 characters with mixed case and number)",
-                example = "N3wS3cur3P@ss!",
-                accessMode = Schema.AccessMode.WRITE_ONLY
-        )
-        @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-        @Size(min = 8, message = "Password must be at least 8 characters")
-        @Pattern(
-                regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$",
-                message = "Password must contain uppercase, lowercase, and number"
-        )
-        String password,*/
 
         @Schema(
                 description = "Date of birth in ISO format",

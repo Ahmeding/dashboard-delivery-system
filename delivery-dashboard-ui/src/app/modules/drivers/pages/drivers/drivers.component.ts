@@ -15,14 +15,15 @@ import {DriverRequest} from "../../../../../ds-api/src/models/driver-request";
 import {PageResponseDriverResponse} from "../../../../../ds-api/src/models/page-response-driver-response";
 import {DriverResponse} from "../../../../../ds-api/src/models/driver-response";
 import {DriverService} from "../../../../../ds-api/src/services/driver.service";
-
+import { finalize } from 'rxjs/operators';
 @Component({
   selector: 'app-drivers',
   templateUrl: './drivers.component.html',
   styleUrls: ['./drivers.component.scss']
 })
 export class DriversComponent implements OnInit{
-
+  /** Tracks drivers whose operational status is being updated. */
+  readonly pendingStatusChanges = new Set<number>();
   addressReq!:AddressRequest;
   selectedAddress:AddressResponse | undefined={};
   isAddNewFormSubmitted:boolean=false;
@@ -64,38 +65,70 @@ export class DriversComponent implements OnInit{
     )
   }
 
-  updateDriverStatus(id: number, isActive: boolean) {console.log("====================== "+ isActive);
-    this.driverService.updateDriverIsActive({
-      id:id,isactive:isActive
-    }).subscribe({
-      next:(res)=>{
 
-        this.getAllDrivers();
-        this.alertService.alertSuccess("Driver successfully deactivated");
-      },
-      error:(err)=>{
-        this.alertService.alertWarning("Driver deactivation failed");
-      }
-    })
-  }
+  /**
+   * Updates the driver's operational status after confirmation.
+   * Login access remains unchanged.
+   *
+   * @param driver The driver whose operational status must be updated.
+   */
+  changeOperationalStatus(driver: DriverResponse): void {
 
-  handleDriverActivation(driver_id: number | undefined, isActive: boolean | undefined) {
-    console.log("===========before=========== "+ isActive);
-    const action = isActive? "disable" : "enable"; const updateIsActive : boolean = !(isActive);
-    if (driver_id === undefined) {
-      this.alertService.alertError('Driver ID is missing. Unable to delete driver.');
+    const { id, operationalActive } = driver;
+
+    if (
+      id == null ||
+      operationalActive == null ||
+      this.pendingStatusChanges.has(id)
+    ) {
       return;
     }
-    this.confirmBoxService.customFour(`Are you sure you want to ${action} this vehicle?`, 'This action is irreversible!', 'Confirme', 'Cancel').subscribe(
-      resp => {
-        console.log("============updateIsActive========== "+ updateIsActive);
 
-        this.updateDriverStatus(driver_id,updateIsActive);
-      },
-      (err) => {
-        this.alertService.alertError(err.error !== null ? err.error.message : `Unable to ${action} mission`);
+    const active = !operationalActive;
+
+    const action = active
+      ? 'Allow assignments'
+      : 'Block assignments';
+
+    this.confirmBoxService.customFour(
+      `${action} for ${driver.firstname} ${driver.lastname}?`,
+      'Login access and existing assignments will remain unchanged.',
+      'Confirm',
+      'Cancel'
+    ).subscribe(resp => {
+
+      if (!resp.success || this.pendingStatusChanges.has(id)) {
+        return;
       }
-    )
+
+      this.pendingStatusChanges.add(id);
+
+      this.driverService.updateDriverIsActive({
+        id,
+        isactive: active
+      })
+        .pipe(
+          finalize(() => this.pendingStatusChanges.delete(id))
+        )
+        .subscribe({
+          next: updated => {
+
+            driver.operationalActive = updated.operationalActive;
+
+            this.alertService.alertSuccess(
+              active
+                ? 'Assignments allowed.'
+                : 'Assignments blocked.'
+            );
+          },
+
+          error: () => {
+            this.alertService.alertWarning(
+              'Could not update assignment eligibility.'
+            );
+          }
+        });
+    });
   }
 
 

@@ -12,16 +12,26 @@ export interface DeliveryPointResponse {
   category?: DeliveryPointCatResponse;
   clientId?: number;
   contact?: DeliveryPointContactResponse;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   deliveryDestinationId?: number;
   enabled?: boolean;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   name?: string;
   recurrencePattern?: RecurrencePatternResponse;
   reference?: string;
   schedule?: LocalTime;
   type?: 'SHOP' | 'DEPOT';
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

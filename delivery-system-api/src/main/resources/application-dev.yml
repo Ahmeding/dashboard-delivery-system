@@ -1,4 +1,16 @@
 spring:
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
   config:
     import: "file:./delivery-system-api/.env[.properties]"
   datasource:
@@ -43,6 +55,14 @@ flickr:
 jwt:
   secret: ${JWT_SECRET}
 application:
+  email:
+    from: ${MAIL_FROM:no-reply@deliverysystem.test}
+    sender-name: DeliverySystem
+    frontend-url: ${FRONTEND_URL:http://localhost:4200}
+    test-enabled: ${EMAIL_TEST_ENABLED:false}
+  token:
+    activation-duration: 24h
+    password-reset-duration: 30m
   cors:
     origins: "http://localhost:4200, http://192.168.158.128:8088"
 

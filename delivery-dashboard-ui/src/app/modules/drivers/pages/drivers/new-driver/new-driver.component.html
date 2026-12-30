@@ -1,98 +1,128 @@
 <div id="content">
-  <!-- Begin Page Content -->
   <div class="container-fluid">
-    <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
       <h1 class="h3 mb-0 text-gray-800">Drivers</h1>
     </div>
+
     <div class="container mt-5">
       <div class="card shadow-hover p-4">
-        <h3 class="text-center mb-4">Create New Driver</h3>
+        <h3 class="text-center mb-4">{{ pageTitle }}</h3>
+
         <div class="vehicle-form">
-          <form [formGroup]="driverForm" (ngSubmit)="onSubmit()">
+          <form [formGroup]="driverForm" (ngSubmit)="onSubmit()" novalidate>
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <input (keyup)="setEmailOnKeyUp($event)" formControlName="firstname" id="firstname" type="text" class="form-control" placeholder=""
-                  [class.is-invalid]="driverForm.get('firstname')?.invalid && driverForm.get('firstname')?.touched">
+                  <input type="text" class="form-control" autocomplete="given-name" placeholder=" "
+                         id="firstname" formControlName="firstname"
+                         aria-describedby="firstnameError"
+                         [class.is-invalid]="driverForm.get('firstname')?.invalid && driverForm.get('firstname')?.touched">
                   <label for="firstname">First Name</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('firstname')?.invalid && driverForm.get('firstname')?.touched">
-                    Please enter a valid first name.
+                  <small id="firstnameError" class="invalid-feedback" *ngIf="driverForm.get('firstname')?.invalid && driverForm.get('firstname')?.touched">
+                    Please fill in the first name field.
                   </small>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <input (keyup)="setEmailOnKeyUp($event)" formControlName="lastname" id="lastname" type="text" class="form-control" placeholder=""
-                  [class.is-invalid]="driverForm.get('lastname')?.invalid && driverForm.get('lastname')?.touched">
+                  <input type="text" class="form-control" autocomplete="family-name" placeholder=" "
+                         id="lastname" formControlName="lastname"
+                         aria-describedby="lastnameError"
+                         [class.is-invalid]="driverForm.get('lastname')?.invalid && driverForm.get('lastname')?.touched">
                   <label for="lastname">Last Name</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('lastname')?.invalid && driverForm.get('lastname')?.touched">
-                    Please enter a valid last name.
+                  <small id="lastnameError" class="invalid-feedback" *ngIf="driverForm.get('lastname')?.invalid && driverForm.get('lastname')?.touched">
+                    Please fill in the last name field.
                   </small>
                 </div>
               </div>
             </div>
 
             <div class="row">
-              <div class="col-md-4">
+              <div class="col-md-4" *ngIf="!isEditMode">
                 <div class="form-group">
-                  <input formControlName="birthDate" id="birthDate" type="date" class="form-control"
-                         [class.is-invalid]="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched"
-                  >
+                  <input type="date" class="form-control" autocomplete="bday" placeholder=" "
+                         id="birthDate" formControlName="birthDate"
+                         aria-describedby="birthDateError"
+                         [class.is-invalid]="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched">
                   <label for="birthDate">Date of Birth</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched">
-                    Please select a valid date of birth.
+                  <small id="birthDateError" class="invalid-feedback" *ngIf="driverForm.get('birthDate')?.invalid && driverForm.get('birthDate')?.touched">
+                    Select a date of birth.
                   </small>
                 </div>
               </div>
-              <div class="col-md-4">
+              <div [class]="isEditMode ? 'col-md-6' : 'col-md-4'">
                 <div class="form-group">
-                  <input formControlName="email" id="email" type="email" class="form-control" placeholder=""
+                  <input type="email" class="form-control" autocomplete="email" placeholder=" "
+                         id="email" formControlName="email"
+                         aria-describedby="emailError"
                          [class.is-invalid]="driverForm.get('email')?.invalid && driverForm.get('email')?.touched">
                   <label for="email">Email</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('email')?.invalid && driverForm.get('email')?.touched">
-                    Please enter a valid email address.
+                  <small id="emailError" class="invalid-feedback" *ngIf="driverForm.get('email')?.invalid && driverForm.get('email')?.touched">
+                    Enter a valid email address.
                   </small>
                 </div>
               </div>
-              <div class="col-md-4">
+              <div [class]="isEditMode ? 'col-md-6' : 'col-md-4'">
                 <div class="form-group">
-                  <input (click)="onGeneratePhoneNumClick()" formControlName="phoneNbr" id="phoneNbr" type="text" class="form-control" placeholder=""
+                  <input type="tel" class="form-control" autocomplete="tel" placeholder=" "
+                         id="phoneNbr" formControlName="phoneNbr"
+                         aria-describedby="phoneNbrError"
                          [class.is-invalid]="driverForm.get('phoneNbr')?.invalid && driverForm.get('phoneNbr')?.touched">
                   <label for="phoneNbr">Phone Number</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('phoneNbr')?.invalid && driverForm.get('phoneNbr')?.touched">
-                    Please enter a valid phone number.
+                  <small id="phoneNbrError" class="invalid-feedback" *ngIf="driverForm.get('phoneNbr')?.invalid && driverForm.get('phoneNbr')?.touched">
+                    Enter 8 to 17 digits, optionally starting with +.
                   </small>
                 </div>
               </div>
             </div>
 
             <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <select class="form-control"
+                          id="experienceLevel" formControlName="experienceLevel"
+                          aria-describedby="experienceLevelError"
+                          [class.is-invalid]="driverForm.get('experienceLevel')?.invalid && driverForm.get('experienceLevel')?.touched">
+                    <option value="" disabled></option>
+                    <option value="JUNIOR">Junior</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="EXPERT">Expert</option>
+                  </select>
+                  <label for="experienceLevel">Experience Level</label>
+                  <small id="experienceLevelError" class="invalid-feedback" *ngIf="driverForm.get('experienceLevel')?.invalid && driverForm.get('experienceLevel')?.touched">
+                    Select an experience level.
+                  </small>
+                </div>
+              </div>
             </div>
 
             <div class="row">
-
               <div class="col-md-6">
                 <div class="form-group">
-                  <input formControlName="drivingLicenseNbr" id="drivingLicenseNbr" type="number" class="form-control" placeholder=""
+                  <input type="text" class="form-control" autocomplete="off" placeholder=" "
+                         id="drivingLicenseNbr" formControlName="drivingLicenseNbr"
+                         aria-describedby="drivingLicenseNbrError"
                          [class.is-invalid]="driverForm.get('drivingLicenseNbr')?.invalid && driverForm.get('drivingLicenseNbr')?.touched">
                   <label for="drivingLicenseNbr">Driving License Number</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('drivingLicenseNbr')?.invalid && driverForm.get('drivingLicenseNbr')?.touched">
-                    Please enter a valid driving license number.
+                  <small id="drivingLicenseNbrError" class="invalid-feedback" *ngIf="driverForm.get('drivingLicenseNbr')?.invalid && driverForm.get('drivingLicenseNbr')?.touched">
+                    Please fill in the driving license number field.
                   </small>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                 <select formControlName="drivingLicenseType" id="drivingLicenseType" class="form-control"
-                         [class.is-invalid]="driverForm.get('drivingLicenseType')?.invalid && driverForm.get('drivingLicenseType')?.touched">
+                  <select class="form-control"
+                          id="drivingLicenseType" formControlName="drivingLicenseType"
+                          aria-describedby="drivingLicenseTypeError"
+                          [class.is-invalid]="driverForm.get('drivingLicenseType')?.invalid && driverForm.get('drivingLicenseType')?.touched">
+                    <option value="" disabled></option>
                     <option value="B">B</option>
                     <option value="E">E</option>
                     <option value="CD">CD</option>
                   </select>
-                  <label for="drivingLicenseType">Select Driving License Type</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('drivingLicenseType')?.invalid && driverForm.get('drivingLicenseType')?.touched">
-                    Please select a valid driving license type.
+                  <label for="drivingLicenseType">Driving License Type</label>
+                  <small id="drivingLicenseTypeError" class="invalid-feedback" *ngIf="driverForm.get('drivingLicenseType')?.invalid && driverForm.get('drivingLicenseType')?.touched">
+                    Select a driving license type.
                   </small>
                 </div>
               </div>
@@ -101,93 +131,124 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="form-group">
-                  <input  formControlName="rib" id="rib" type="text" class="form-control" placeholder=""
+                  <input type="text" class="form-control" autocomplete="off" placeholder=" "
+                         id="rib" formControlName="rib"
+                         aria-describedby="ribError"
                          [class.is-invalid]="driverForm.get('rib')?.invalid && driverForm.get('rib')?.touched">
                   <label for="rib">RIB</label>
-                  <small class="invalid-feedback" *ngIf="driverForm.get('rib')?.invalid && driverForm.get('rib')?.touched">
-                    Please enter a valid RIB.
+                  <small id="ribError" class="invalid-feedback" *ngIf="driverForm.get('rib')?.invalid && driverForm.get('rib')?.touched">
+                    Please fill in the rib field.
                   </small>
-
                 </div>
               </div>
-
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <input formControlName="secuNbr" id="secuNbr" type="number" class="form-control" placeholder=""
-                           [class.is-invalid]="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
-                    <label for="secuNbr">Social Security Number</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
-                      Please enter a valid social security number.
-                    </small>
-                  </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" class="form-control" autocomplete="off" placeholder=" " inputmode="numeric"
+                         id="secuNbr" formControlName="secuNbr"
+                         aria-describedby="secuNbrError"
+                         [class.is-invalid]="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
+                  <label for="secuNbr">Social Security Number</label>
+                  <small id="secuNbrError" class="invalid-feedback" *ngIf="driverForm.get('secuNbr')?.invalid && driverForm.get('secuNbr')?.touched">
+                    Enter 13 or 15 digits.
+                  </small>
                 </div>
+              </div>
             </div>
+
+
             <div formGroupName="address">
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <input formControlName="street" id="street" type="text" class="form-control" placeholder=""
+                    <input type="text" class="form-control" autocomplete="address-line1" placeholder=" "
+                           id="street" formControlName="street"
+                           aria-describedby="streetError"
                            [class.is-invalid]="driverForm.get('address.street')?.invalid && driverForm.get('address.street')?.touched">
-                   <label for="street">Address Line 1</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.street')?.invalid && driverForm.get('address.street')?.touched">
-                      Please enter a valid adsress.
+                    <label for="street">Address Line 1</label>
+                    <small id="streetError" class="invalid-feedback" *ngIf="driverForm.get('address.street')?.invalid && driverForm.get('address.street')?.touched">
+                      Please fill in the address line 1 field.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <input formControlName="additionalInfo" id="additionalInfo" type="text" class="form-control" placeholder="">
-                    <label for="additionalInfo">Address Line 2</label>
+                    <input type="text" class="form-control" autocomplete="address-line2" placeholder=" "
+                           id="additionalInfo" formControlName="additionalInfo">
+                    <label for="additionalInfo">Address Line 2 (optional)</label>
                   </div>
                 </div>
               </div>
+
               <div class="row">
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="postalCode" id="postalCode" type="number" class="form-control" placeholder=""
+                    <input type="text" class="form-control" autocomplete="postal-code" placeholder=" " inputmode="numeric"
+                           id="postalCode" formControlName="postalCode"
+                           aria-describedby="postalCodeError"
                            [class.is-invalid]="driverForm.get('address.postalCode')?.invalid && driverForm.get('address.postalCode')?.touched">
                     <label for="postalCode">Postal Code</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.postalCode')?.invalid && driverForm.get('address.postalCode')?.touched">
-                      Please enter a valid RIB.
+                    <small id="postalCodeError" class="invalid-feedback" *ngIf="driverForm.get('address.postalCode')?.invalid && driverForm.get('address.postalCode')?.touched">
+                      Enter a 5-digit postal code.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="city" id="city" type="text" class="form-control" placeholder=""
+                    <input type="text" class="form-control" autocomplete="address-level2" placeholder=" "
+                           id="city" formControlName="city"
+                           aria-describedby="cityError"
                            [class.is-invalid]="driverForm.get('address.city')?.invalid && driverForm.get('address.city')?.touched">
                     <label for="city">City</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.city')?.invalid && driverForm.get('address.city')?.touched">
-                      Please enter a valid RIB.
+                    <small id="cityError" class="invalid-feedback" *ngIf="driverForm.get('address.city')?.invalid && driverForm.get('address.city')?.touched">
+                      Please fill in the city field.
                     </small>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
-                    <input formControlName="country" id="country" type="text" class="form-control" placeholder=""
+                    <input type="text" class="form-control" autocomplete="country" placeholder=" "
+                           id="country" formControlName="country"
+                           aria-describedby="countryError"
                            [class.is-invalid]="driverForm.get('address.country')?.invalid && driverForm.get('address.country')?.touched">
                     <label for="country">Country</label>
-                    <small class="invalid-feedback" *ngIf="driverForm.get('address.country')?.invalid && driverForm.get('address.country')?.touched">
-                      Please enter a valid RIB.
+                    <small id="countryError" class="invalid-feedback" *ngIf="driverForm.get('address.country')?.invalid && driverForm.get('address.country')?.touched">
+                      Please fill in the country field.
                     </small>
                   </div>
                 </div>
               </div>
+
             </div>
+            <div
+              *ngIf="!isEditMode"
+              class="alert alert-info d-flex align-items-center mt-3"
+              role="status">
 
-            <div class="col-md-4">
+              <i
+                class="bi bi-info-circle mr-2"
+                aria-hidden="true">
+              </i>
 
+              <div>
+                <strong>Account activation</strong>
 
+                <div class="small">
+                  The driver can activate their account from
+                  the login page during their first connection.
+                </div>
+              </div>
 
+            </div>
             <div class="form-actions mt-4">
               <button type="button" class="btn btn-light" (click)="navigateToDriverList()">
                 Cancel
               </button>
-
-              <button type="submit" class="btn btn-primary" [disabled]="driverForm.invalid">
-                Save Driver
+              <button type="submit" class="btn btn-primary"
+                      [disabled]="isLoading || driverForm.disabled || driverForm.invalid ||
+                            (isEditMode && (!currentDriver || !driverForm.dirty))">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                {{ isLoading ? 'Please wait...' : submitButtonLabel }}
               </button>
-            </div>
             </div>
           </form>
         </div>

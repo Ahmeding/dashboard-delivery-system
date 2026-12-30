@@ -64,7 +64,7 @@ export class MissionCardComponent implements OnInit{
     );
   }
   private loadAvailableDrivers(){
-this.driverService.findAllDriver().subscribe({
+this.driverService.findAllDriverIsActive({isactive:true}).subscribe({
   next:(allD)=>{
     this.availableDrivers=allD;
   },

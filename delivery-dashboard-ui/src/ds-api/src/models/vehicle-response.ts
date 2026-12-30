@@ -7,20 +7,30 @@ export interface VehicleResponse {
   assigned?: boolean;
   available?: boolean;
   brand?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   ctExpDate?: string;
   dfcDate?: string;
   energyType?: 'DIESEL' | 'GASOLINE' | 'ELECTRIC' | 'HYBRID';
   id?: number;
   isActive?: boolean;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   logo?: string;
   mileage?: number;
   model?: string;
   reference?: string;
   registrationNbr?: string;
   repairs?: Array<RepairResponse>;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
   vehicleType?: 'VAN' | 'TRUCK';
   vinNbr?: string;

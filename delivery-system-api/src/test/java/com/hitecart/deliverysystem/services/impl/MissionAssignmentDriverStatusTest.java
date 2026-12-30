@@ -2,18 +2,26 @@ package com.hitecart.deliverysystem.services.impl;
 
 import com.hitecart.deliverysystem.exception.InvalidOperationException;
 import com.hitecart.deliverysystem.model.Driver;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-// Ajoute le même import de InvalidOperationException que dans MissionAssignmentServiceImpl.
-
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * Unit tests for driver operational status validation
+ * during mission assignment.
+ *
+ * <p>Mission assignment eligibility must be independent
+ * of the driver's authentication status.</p>
+ */
 @ExtendWith(MockitoExtension.class)
 class MissionAssignmentDriverStatusTest {
 
@@ -24,34 +32,41 @@ class MissionAssignmentDriverStatusTest {
     private MissionAssignmentServiceImpl service;
 
     @Test
-    void refuseUnChauffeurBloqueMemeSiSonCompteEstActive() {
-        when(driver.isAccountLocked()).thenReturn(true);
-        // Avec ||, Java ne lit pas isEnabled() si le compte est déjà bloqué.
-        // lenient permet aussi de tester la régression si && est réintroduit.
-        org.mockito.Mockito.lenient().when(driver.isEnabled()).thenReturn(true);
+    @DisplayName("Should reject a non-operational driver")
+    void shouldRejectNonOperationalDriver() {
+        // Given
+        when(driver.isOperationalActive()).thenReturn(false);
 
+        // When & Then
         assertThrows(
                 InvalidOperationException.class,
-                () -> service.checkDriverAccountStatus(driver)
+                () -> service.checkDriverOperationalStatus(driver)
         );
     }
 
     @Test
-    void refuseUnChauffeurDesactiveMemeSiSonCompteEstDebloque() {
-        when(driver.isAccountLocked()).thenReturn(false);
-        when(driver.isEnabled()).thenReturn(false);
+    @DisplayName("Should accept an operational driver")
+    void shouldAcceptOperationalDriver() {
+        // Given
+        when(driver.isOperationalActive()).thenReturn(true);
 
-        assertThrows(
-                InvalidOperationException.class,
-                () -> service.checkDriverAccountStatus(driver)
+        // When & Then
+        assertDoesNotThrow(
+                () -> service.checkDriverOperationalStatus(driver)
         );
     }
 
     @Test
-    void accepteUnChauffeurActiveEtDebloque() {
-        when(driver.isAccountLocked()).thenReturn(false);
-        when(driver.isEnabled()).thenReturn(true);
+    @DisplayName("Should ignore authentication status during operational validation")
+    void shouldIgnoreAuthenticationStatus() {
+        // Given
+        when(driver.isOperationalActive()).thenReturn(true);
 
-        assertDoesNotThrow(() -> service.checkDriverAccountStatus(driver));
+        // When
+        service.checkDriverOperationalStatus(driver);
+
+        // Then
+        verify(driver, never()).isEnabled();
+        verify(driver, never()).isAccountLocked();
     }
 }

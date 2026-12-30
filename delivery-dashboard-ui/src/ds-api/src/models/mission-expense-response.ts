@@ -15,14 +15,11 @@ export interface MissionExpenseResponse {
   cost?: number;
 
   /**
-   * Timestamp when the expense record was created
+   * Creation timestamp
    */
   createdAt?: string;
-
-  /**
-   * ID of the user who created the expense record
-   */
   createdBy?: number;
+  createdByName?: string;
 
   /**
    * Date and time when the expense occurred
@@ -33,11 +30,8 @@ export interface MissionExpenseResponse {
    * Unique identifier for the expense
    */
   id?: number;
-
-  /**
-   * ID of the user who last modified the expense record
-   */
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
 
   /**
    * ID of the mission this expense belongs to
@@ -70,7 +64,7 @@ export interface MissionExpenseResponse {
   type?: 'FUEL' | 'ADBLUE' | 'WATER' | 'WINDSHIELD_WASHER' | 'ELECTRICITY' | 'OTHER_SERVICES';
 
   /**
-   * Timestamp when the expense record was last updated
+   * Updating timestamp
    */
   updatedAt?: string;
 }

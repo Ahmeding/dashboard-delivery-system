@@ -9,8 +9,13 @@ import { StopPointResponse } from '../models/stop-point-response';
 export interface MissionResponse {
   assignmentStatus?: 'PENDING_VOLUME' | 'READY_FOR_ASSIGNMENT' | 'ASSIGNED' | 'COMPLETED';
   comment?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   deliveryDestination?: DeliveryDestinationResponse;
   endDate?: string;
   endMileage?: number;
@@ -18,6 +23,7 @@ export interface MissionResponse {
   id?: number;
   isAccomplished?: boolean;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   missionExpenses?: Array<MissionExpenseResponse>;
   missionStatus?: 'PLANNED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELED';
   missionVehicles?: Array<MissionVehicleResponse>;
@@ -27,6 +33,10 @@ export interface MissionResponse {
   startMileage?: number;
   stopPoints?: Array<StopPointResponse>;
   title?: string;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
   volume?: number;
   weight?: number;

@@ -44,6 +44,12 @@ public class Driver extends User {
     private List<DriverVehicle> assignments = new ArrayList<>();
     @Column(name="is_assigned")
     private boolean isAssigned;
+    /**
+     * Indicates whether the driver is authorized
+     * to participate in operational activities.
+     */
+    @Column(name = "operational_active", nullable = false)
+    private boolean operationalActive;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "experience_level")

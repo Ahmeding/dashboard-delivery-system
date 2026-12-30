@@ -16,7 +16,6 @@ public class DriverValidator {
             errors.add("Please provide the driver's first name!");
             errors.add("Please provide the driver's phone number!");
             errors.add("Please provide the driver's email address!");
-            errors.add("Please provide the driver's password!");
             errors.add("Please provide the driver's social security number!");
             errors.add("Please provide the driver's bank account (RIB)!");
             errors.add("Please provide the driver's license type!");
@@ -26,9 +25,6 @@ public class DriverValidator {
             return errors;
         }
 
-        if (!StringUtils.hasLength(request.drivingLicenseNbr())) {
-            errors.add("Please provide the driver's license number!");
-        }
         if (!StringUtils.hasLength(request.lastname())) {
             errors.add("Please provide the driver's last name!");
         }
@@ -40,9 +36,6 @@ public class DriverValidator {
         }
         if(!StringUtils.hasLength(request.email()) || !EmailValidator.isValidEmail(request.email())){
             errors.add("Please provide a valid email address!");
-        }
-        if (!StringUtils.hasLength(request.password())) {
-            errors.add("Please provide the driver's password!");
         }
         if (!StringUtils.hasLength(request.secuNbr())) {
             errors.add("Please provide the driver's social security number!");

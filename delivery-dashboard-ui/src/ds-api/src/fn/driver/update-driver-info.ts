@@ -8,7 +8,6 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
-import { DriverResponse } from '../../models/driver-response';
 import { DriverUpdateRequest } from '../../models/driver-update-request';
 
 export interface UpdateDriverInfo$Params {
@@ -16,7 +15,7 @@ export interface UpdateDriverInfo$Params {
       body: DriverUpdateRequest
 }
 
-export function updateDriverInfo(http: HttpClient, rootUrl: string, params: UpdateDriverInfo$Params, context?: HttpContext): Observable<StrictHttpResponse<DriverResponse>> {
+export function updateDriverInfo(http: HttpClient, rootUrl: string, params: UpdateDriverInfo$Params, context?: HttpContext): Observable<StrictHttpResponse<number>> {
   const rb = new RequestBuilder(rootUrl, updateDriverInfo.PATH, 'patch');
   if (params) {
     rb.path('driverId', params.driverId, {});
@@ -28,7 +27,7 @@ export function updateDriverInfo(http: HttpClient, rootUrl: string, params: Upda
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<DriverResponse>;
+      return (r as HttpResponse<any>).clone({ body: parseFloat(String((r as HttpResponse<any>).body)) }) as StrictHttpResponse<number>;
     })
   );
 }

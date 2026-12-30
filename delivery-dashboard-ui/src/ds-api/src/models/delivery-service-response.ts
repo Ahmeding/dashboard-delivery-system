@@ -19,6 +19,7 @@ export interface DeliveryServiceResponse {
    */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
 
   /**
    * Associated delivery destinations
@@ -60,6 +61,7 @@ export interface DeliveryServiceResponse {
    */
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
 
   /**
    * Pick-up location address
@@ -75,5 +77,9 @@ export interface DeliveryServiceResponse {
    * Service title
    */
   title?: string;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

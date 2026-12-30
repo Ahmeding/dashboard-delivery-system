@@ -6,15 +6,25 @@ import { OrderLineResponse } from '../models/order-line-response';
 export interface OrderResponse {
   clientId?: number;
   code?: string;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   orderDate?: string;
   orderLines?: Array<OrderLineResponse>;
   orderStatus?: 'IN_PROGRESS' | 'COMPLETED' | 'PENDING_PAYMENT' | 'CANCELLED';
   reference?: string;
   totalAmountHT?: number;
   totalAmountTTC?: number;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

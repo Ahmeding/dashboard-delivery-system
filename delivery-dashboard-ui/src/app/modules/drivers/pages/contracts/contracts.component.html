@@ -44,7 +44,7 @@
               <td>{{ contract.contractType}}</td>
               <td>{{formatDate(contract.startDate) }}</td>
               <td>{{formatDate(contract.endDate)}}</td>
-              <td>{{ capitalizeName("created by") }}</td>
+              <td>{{ capitalizeName(contract.createdByName) }}</td>
               <td>{{ formatDateTime(contract.createdAt) }}</td>
               <td>
                 <i class="bi bi-pen text-warning mr-2" data-toggle="modal"

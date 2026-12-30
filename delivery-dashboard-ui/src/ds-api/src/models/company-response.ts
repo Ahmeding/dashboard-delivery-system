@@ -5,13 +5,23 @@
 import { AddressResponse } from '../models/address-response';
 export interface CompanyResponse {
   address?: AddressResponse;
+
+  /**
+   * Creation timestamp
+   */
   createdAt?: string;
   createdBy?: number;
+  createdByName?: string;
   email?: string;
   id?: number;
   lastModifiedBy?: number;
+  lastModifiedByName?: string;
   name?: string;
   phoneNbr?: string;
   taxNbr?: string;
+
+  /**
+   * Updating timestamp
+   */
   updatedAt?: string;
 }

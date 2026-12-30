@@ -4,8 +4,22 @@
 
 import { DeliveryServiceResponse } from '../models/delivery-service-response';
 export interface DeliveryDestinationResponse {
+
+  /**
+   * Creation timestamp
+   */
+  createdAt?: string;
+  createdBy?: number;
+  createdByName?: string;
   deliveryPointIds?: Array<number>;
   deliveryService?: DeliveryServiceResponse;
   id?: number;
+  lastModifiedBy?: number;
+  lastModifiedByName?: string;
   reference?: string;
+
+  /**
+   * Updating timestamp
+   */
+  updatedAt?: string;
 }
