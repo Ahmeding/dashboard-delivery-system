@@ -1,49 +1,36 @@
 # DeliverySystem — Sprint et backlog
 
-[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.8 · 1er janvier 2027
 
 ## Reprise en une minute
 
-**Première action** — Poursuivre la revue de la [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) vers `devlop` et la validation backend de DS-11 pour DS-6. Angular est reporté.
+**Priorité unique · [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11)** — Vérifier la connexion réelle d’un chauffeur via l’API avant et après activation. Continuer sur `feature/DS-11-driver-activation` après `git status -sb`. Vérifier le dernier commit avant de reprendre. La [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) est déjà fusionnée dans `devlop` (`604f5d2`).
 
-- [x] Ajout manuel par SQL de `driver.operational_active` et `users.activation_pending` sur la base PostgreSQL d’Ahmed, confirmé le 30 décembre 2026. Ne pas relancer cet ajout.
-- [ ] Pour tout autre environnement concerné, vérifier le schéma avant déploiement. Voir [ARCHITECTURE.md](ARCHITECTURE.md).
+**Jira au 1er janvier 2027.** [DS-6](https://ahmed-bejaoui.atlassian.net/browse/DS-6) est en cours. DS-11 apparaît encore à faire malgré le commit `580c523`. Proposition de suivi pour Ahmed — passer DS-11 en cours. DS-10 reste à faire côté Angular.
 
-### Lot reporté · Refonte du template Angular
+### Acquis à conserver
 
-Travail planifié dans ce document, sans nouvelle clé Jira. Voir la [décision d’architecture](ARCHITECTURE.md). Les captures sont une source d’inspiration uniquement. Créer une proposition originale pour DeliverySystem.
+- [x] Colonnes `driver.operational_active` et `users.activation_pending` ajoutées manuellement sur la base d’Ahmed. Pour une autre base, voir [ARCHITECTURE.md](ARCHITECTURE.md).
+- [x] Test de création sans demande d’envoi automatique, activation à la demande et maintien du statut opérationnel inactif. Les 17 tests ciblés ont réussi le 31 décembre. Voir [HISTORY.md](HISTORY.md).
+- [x] Audit initial de l’interface réalisé sur le ZIP (3), révision `23f0257`. Les essais graphiques en copie temporaire restent hors du dépôt. Le ZIP précède le test DS-11.
 
-- [ ] Terminer l’audit et proposer une structure réutilisable pour les écrans publics et privés.
-- [ ] Définir les variables communes de couleur, de typographie et d’espacement.
-- [ ] Mettre en place le cadre connecté avec barre latérale rétractable, menu mobile, profil et notifications.
-- [ ] Préparer le cadre public pour la connexion, l’activation et la réinitialisation.
-- [ ] Tester sur ordinateur, tablette et mobile. Vérifier au clavier la navigation et la fermeture du menu, l’absence de débordement horizontal et la lisibilité du contenu.
-- [ ] Vérifier qu’une page publique reste accessible sans session, qu’une route privée reste protégée et qu’un écran métier existant s’affiche dans le cadre connecté. Consigner la révision et les résultats.
+### Recette backend immédiate
 
-**Fin du lot** — Reporter la migration générale et le catalogue complet de composants. Continuer ensuite avec DS-7, DS-8 et DS-9.
+1. Créer un chauffeur fictif en environnement de test. Vérifier le refus de connexion avant activation et l’absence de JWT délivré.
+2. Demander le lien avec `POST /api/v1/auth/request-activation`, puis activer le compte avec `POST /api/v1/auth/activate-account`. Vérifier qu’un lien utilisé ne fonctionne plus.
+3. Vérifier que `POST /api/v1/auth/signin` réussit avec le mot de passe choisi. Vérifier le rôle `ROLE_DRIVER` et l’accès authentifié au planning personnel. Consigner la révision et les résultats sans données sensibles.
 
-### Retour au parcours chauffeur
+**Critère de réussite** — Le chauffeur peut consulter ses propres missions après activation. En cas d’échec, traiter le premier blocage observé. Si la recette réussit, réévaluer les priorités métier avant de poursuivre.
 
-**Ticket actif — [DS-6 · Première connexion du chauffeur](https://ahmed-bejaoui.atlassian.net/browse/DS-6).** L’envoi asynchrone après validation de la transaction est testé. Le 28 décembre à 18 h 43, Ahmed a obtenu 16 tests réussis, dont 7 pour `AccountAccessServiceIT`.
+**Contrôle manuel MVP** — Vérifier aussi qu’un chauffeur autorisé opérationnellement avant activation conserve cette autorisation après activation. Reporter la conversion en `@ParameterizedTest` après le MVP.
 
-**Dernière archive examinée** — `dashboard-delivery-system-fix-DS-2-driver-update (3).zip` · `23f02570d9c46063fbcc3f186b408deb02271903` (PR #5).
+### Angular reporté · DS-10 et socle commun
 
-**Après le socle** — Vérifier sur la révision locale le parcours « Première connexion » depuis Angular jusqu’à la connexion effective du chauffeur. Relever le premier blocage, en vérifiant notamment les routes REST et le traitement du lien reçu.
+Conserver [la décision d’architecture](ARCHITECTURE.md). Vérifier les routes publiques d’activation, le fragment du lien reçu dans Mailpit et les autorisations du planning pour `ROLE_DRIVER`. Valider le parcours du navigateur jusqu’au planning avant de clôturer DS-6. Les finitions de l’email peuvent attendre.
 
-### Recette DS-6 à effectuer après le socle
-
-[DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est la sous-tâche Spring Boot de DS-6. Lors de la consultation de Jira, DS-11 était à faire et DS-6 en cours. Les [résultats des tests](HISTORY.md) concernent la révision testée le 28 décembre.
-
-- [ ] Créer une fiche sans envoi automatique et vérifier le refus de connexion avant activation.
-- [ ] Demander le lien depuis Angular et comparer les routes de l’API avec le lien reçu dans Mailpit.
-- [ ] Définir le mot de passe, se connecter puis vérifier le refus du même lien.
-- [ ] Consigner la révision et les résultats des contrôles, y compris les liens expirés ou remplacés.
-
-### DS-6 — Activation à la demande
-
-Voir le [parcours attendu](BUSINESS_RULES.md) et les [indicateurs du compte](ARCHITECTURE.md).
-
-- **Périmètre MVP** — Vérifier l’API, les écrans Angular et le parcours complet avant clôture. Les finitions HTML de 12C peuvent attendre si le lien en texte brut fonctionne.
+- [ ] Définir les couleurs, la typographie et les espacements communs.
+- [ ] Préparer les écrans publics et le cadre connecté avec barre latérale rétractable, menu mobile, profil et notifications.
+- [ ] Vérifier la navigation au clavier et l’affichage sur ordinateur, tablette et mobile. Contrôler les routes protégées et l’absence de débordement horizontal.
 
 ### Suite du lot P0
 
@@ -76,7 +63,7 @@ Ces identifiants sont des suggestions de labels pour éviter les doublons. Aucun
 
 **Tests dans l’archive (2) du 28 décembre** — Plusieurs classes Java contiennent des tests commentés. Les trois annotations `@Test` actives repérées concernent le statut du chauffeur à l’affectation. Le bilan local plus récent est consigné sous DS-6.
 
-### Ordre de travail proposé pour le MVP
+### Proposition initiale du 28 décembre · À réévaluer après chaque push
 
 1. **Stabiliser la fiche** avec DS-6 à DS-9. Garder les correctifs de contrat, les droits et les données confidentielles vérifiables séparément.
 2. **Relier les ventes à l’exploitation.** Convertir un devis accepté en commande unique, puis planifier une mission depuis une ligne de commande.

@@ -1,6 +1,6 @@
 # DeliverySystem — Architecture et conception
 
-[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.8 · 1er janvier 2027
 
 ## Décision du 30 décembre 2026 · Template Angular réutilisable
 
@@ -43,6 +43,14 @@ Réduis les clics et les doubles saisies. Par exemple, pour préparer le plannin
 ## Accès au compte et affectations
 
 - `enabled` et `accountLocked` contrôlent la connexion. `operationalActive` autorise les affectations sous réserve des autres règles de planning. Une activation ne doit pas changer le statut opérationnel.
+
+### DS-11 · Limites de la validation au 1er janvier 2027
+
+`DriverActivationIT` crée le chauffeur via `DriverService.save()`, observe l’événement Spring demandé par le chauffeur, active le compte puis relit son état en base de test. Il couvre le maintien de `operationalActive = false` et du rôle `ROLE_DRIVER`. Il ne passe ni par la réception SMTP ni par une authentification HTTP réelle.
+
+La recette suivante doit exercer `POST /api/v1/auth/signin` avant et après activation. Contrôler le rôle dans le JWT et vérifier son utilisation sur une ressource autorisée au chauffeur. Ne conserver ni identifiants, ni lien d’activation, ni jeton dans le dépôt ou Jira.
+
+L’indicateur d’attente provient de `activationPending`. Vérifier sa présence dans la réponse destinée à l’exploitation avant de modifier le DTO. Ne pas déduire l’attente du seul champ `enabled`, car un compte suspendu peut aussi être désactivé. L’avertissement Angular reste à réaliser.
 
 ### PostgreSQL · Colonnes ajoutées manuellement
 

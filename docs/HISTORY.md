@@ -1,8 +1,16 @@
 # DeliverySystem — Historique et preuves
 
-[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.8 · 1er janvier 2027
 
 Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-dessous correspondent aux dates des relevés.
+
+## Dernier point vérifié · 1er janvier 2027
+
+- **Intégration.** La [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) a intégré `953f7db` dans `devlop` au commit `604f5d2`. Le test automatique d’envoi au démarrage est désactivé par défaut via `EMAIL_TEST_ENABLED`. Ahmed a confirmé la synchronisation de la branche d’intégration sur GitHub et Bitbucket.
+- **31 décembre à 18 h 31.** Ahmed a exécuté 17 tests ciblés en 39,683 s avec zéro échec, erreur ou test ignoré. Les résultats se répartissent entre DriverActivationIT (1), AccountAccessServiceIT (7), AccountAccessControllerTest (6) et MissionAssignmentDriverStatusTest (3). La suite SMTP ne faisait pas partie de cette exécution.
+- **DS-11.** Le commit [580c523](https://github.com/Ahmeding/dashboard-delivery-system/commit/580c523f29da32b17341a42eaa2d01da0fc5fe1d) ajoute le test chauffeur sur `feature/DS-11-driver-activation`. Le journal fourni par Ahmed situe la branche locale et les deux références distantes sur ce commit. GitHub vérifié le 1er janvier, `devlop` reste sur `604f5d2`.
+- **Décision MVP.** Réévaluer la priorité après chaque push. Automatiser le cas opérationnel actif après le MVP. D’ici là, le vérifier manuellement. La prochaine preuve attendue porte sur la connexion HTTP avec JWT.
+- **Jira au 1er janvier.** DS-2 à DS-5 terminés, DS-6 en cours, DS-7 à DS-11 à faire. Le statut DS-11 reste à rapprocher du travail réel. Les relevés précédents sont historiques.
 
 ## 7. Journal et décisions ouvertes
 
