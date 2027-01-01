@@ -1,18 +1,22 @@
 # DeliverySystem — Sprint et backlog
 
-[Retour au contexte](CONTEXT.md) · Version 3.8 · 1er janvier 2027
+[Retour au contexte](CONTEXT.md) · Version 3.10 · 1er janvier 2027
 
 ## Reprise en une minute
 
 **Priorité unique · [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11)** — Vérifier la connexion réelle d’un chauffeur via l’API avant et après activation. Continuer sur `feature/DS-11-driver-activation` après `git status -sb`. Vérifier le dernier commit avant de reprendre. La [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) est déjà fusionnée dans `devlop` (`604f5d2`).
 
-**Jira au 1er janvier 2027.** [DS-6](https://ahmed-bejaoui.atlassian.net/browse/DS-6) est en cours. DS-11 apparaît encore à faire malgré le commit `580c523`. Proposition de suivi pour Ahmed — passer DS-11 en cours. DS-10 reste à faire côté Angular.
+**Jira vérifié le 1er janvier 2027.** [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est passé en cours. [DS-6](https://ahmed-bejaoui.atlassian.net/browse/DS-6) reste en cours. La recette complète reste ouverte.
 
 ### Acquis à conserver
 
 - [x] Colonnes `driver.operational_active` et `users.activation_pending` ajoutées manuellement sur la base d’Ahmed. Pour une autre base, voir [ARCHITECTURE.md](ARCHITECTURE.md).
 - [x] Test de création sans demande d’envoi automatique, activation à la demande et maintien du statut opérationnel inactif. Les 17 tests ciblés ont réussi le 31 décembre. Voir [HISTORY.md](HISTORY.md).
-- [x] Audit initial de l’interface réalisé sur le ZIP (3), révision `23f0257`. Les essais graphiques en copie temporaire restent hors du dépôt. Le ZIP précède le test DS-11.
+- [x] Copie de référence DS-11 contrôlée le 1er janvier 2027 (`96b2f36`). DriverActivationIT vérifie aussi le maintien de ROLE_DRIVER. Les 17 tests précédents n’ont pas été relancés sur cette copie.
+
+**Reprise autonome** — Aucun nouveau résultat HTTP sur `96b2f36`. Reprendre au premier contrôle encore ouvert sans demander de récapitulatif à Ahmed. Utiliser la copie récente disponible ou la demander si nécessaire. Premier résultat attendu pour un chauffeur fictif en attente d’activation, connexion refusée sans JWT.
+
+**Points à surveiller pendant la recette** — Dans `96b2f36`, CanReadOwnMissions autorise ADMIN et MANAGER. MissionSpecification vise `chauffeurVehicleList` alors que MissionVehicle déclare `driverVehicles`. Vérifier le filtrage par chauffeur et les données renvoyées avant d’élargir les droits. Ces constats proviennent de la lecture du code. Aucun résultat HTTP n’a été observé.
 
 ### Recette backend immédiate
 
@@ -50,7 +54,7 @@ Ces identifiants sont des suggestions de labels pour éviter les doublons. Aucun
 
 ### Revue globale du 28 décembre — écarts à traiter pour le MVP
 
-| Parcours | Constat dans le ZIP (2) | Résultat à vérifier |
+| Parcours | Constat historique à revalider | Résultat à vérifier |
 |---|---|---|
 | Client, prestation et devis | Les écrans et services existent. Les contrôles de modification utilisent en partie le statut transmis par le client. | Contrôler le statut enregistré et figer les prix acceptés. |
 | Devis → commande | Aucun lien direct identifié entre `Quote` et `Order`. Les écritures de l’en-tête, des lignes et des totaux n’ont pas de transaction globale visible dans les services. | Deux validations concurrentes produisent une seule commande. Une erreur sur une ligne annule toute l’opération. |
@@ -130,7 +134,7 @@ Ce séquencement est une proposition. Les références ci-dessous ne sont pas de
 1. Lire `project = DS ORDER BY updated DESC` et parcourir toutes les pages. Pour une référence précise, rechercher par exemple `project = DS AND labels = "DRV-004"`. Chercher aussi par résumé, parent et critères, y compris les tickets Done.
 2. Pour un besoin déjà couvert, conserver sa clé et proposer le complément. Si seul un ancien ZIP diverge, comparer les révisions avant toute réouverture.
 3. Choisir un résultat observable par ticket. Pour les nouveaux domaines, proposer un epic distinct. Ne pas rattacher la flotte à DS-1. Vérifier les labels disponibles et les dépendances réelles.
-4. Si une écriture est demandée, relire chaque ticket modifié, enregistrer sa clé, son lien et son statut réels. En cas d’échec, laisser le brouillon en attente. Ne jamais inventer un lien ou une transition.
+4. Avant chaque push, synchroniser automatiquement le suivi du ticket existant et les documents CONTEXT, SPRINT et HISTORY. Relire le statut et les commentaires après toute écriture. Enregistrer la clé, le lien et le résultat. Éviter les doublons et signaler toute synchronisation en attente.
 5. Actualiser ce fichier à chaque séance. Consolider le journal de [HISTORY.md](HISTORY.md) pour garder ce dernier sous 5 000 mots. Remplacer les informations obsolètes et conserver le détail dans Git et Jira. Ne pas y copier de secret, pièce RH ou données personnelles de production.
 
 ### Modèle de ticket à copier

@@ -1,10 +1,25 @@
 # DeliverySystem — Reprendre le projet avec ChatGPT ou Claude
 
-**Version 3.8 · 1er janvier 2027 · Ahmed · Projet Jira DS · Chauffeurs · DS-6 / DS-11**
+**Version 3.10 · 1er janvier 2027 · Ahmed · Projet Jira DS · Chauffeurs · DS-6 / DS-11**
 
 **Message à envoyer avec ce fichier**
 
-> Applique la règle MVP ci-dessous dès la reprise et après chaque push Git. Vérifie le dernier avancement confirmé, puis propose une seule action qui rapproche l’équipe d’une démonstration utilisable. Explique en quoi elle est prioritaire et comment la valider.
+> Reprends le travail à partir du suivi enregistré. Identifie seul la dernière étape validée et le prochain contrôle utile au MVP.
+
+## Règle permanente · Reprise autonome et suivi avant chaque push
+
+**À la reprise**, ne demande jamais à Ahmed de raconter où il s’est arrêté. Lis le point de reprise, SPRINT.md, la dernière entrée de HISTORY.md et le ticket Jira actif. Compare ces éléments avec le code et les preuves Git disponibles. Annonce brièvement l’acquis, le prochain travail et son critère de réussite, puis commence la première étape encore ouverte. Demande uniquement une copie récente du projet si elle manque ou si elle est dépassée. Une copie récente déjà fournie suffit. Ignore les archives remplacées.
+
+**Avant chaque push préparé avec Ahmed**, mets à jour le suivi de ta propre initiative, dès la préparation du commit et avant de donner la commande de push.
+
+1. Vérifie le ticket, la branche, la révision de départ, les changements réellement intégrés et les résultats des tests. Sépare les propositions, les modifications locales, les commits et les fusions.
+2. Actualise le point de reprise de CONTEXT.md, la prochaine action et son critère dans SPRINT.md, puis les preuves et décisions datées dans HISTORY.md. Mets à jour ARCHITECTURE.md ou BUSINESS_RULES.md si les changements le justifient. Vérifie que les documents destinés au dépôt sont inclus dans les changements à versionner. Si seule la bibliothèque est accessible, signale la synchronisation Git restante.
+3. Synchronise automatiquement le ticket Jira concerné. Relis le statut et les commentaires, ajoute uniquement les progrès nouveaux, les vérifications, les blocages et la prochaine action. Aligne le statut sur les preuves. Ne clôture jamais sur la seule base d’un push. Relis le ticket et consigne le résultat. Si Jira est inaccessible, note la mise à jour en attente et reprends-la dès que possible.
+4. Si plusieurs pushs portent sur le même état, vérifie le suivi sans dupliquer les entrées. N’annonce aucune publication avant confirmation.
+
+**Après le push**, vérifie la révision publiée et les dépôts concernés dès que les preuves sont disponibles. Rapproche le résultat du suivi et de Jira, puis réévalue la priorité MVP. Un push effectué hors séance est à vérifier à la prochaine reprise. Ne déclenche pas une boucle de commits pour inscrire le SHA du commit qui contient le bilan.
+
+**En fin de séance, même sans push**, conserve le dernier acquis, les décisions et une seule prochaine action vérifiable. En cas d’interruption, reconstitue le suivi à la reprise à partir des preuves disponibles. Ne consigne aucun secret.
 
 ## Règle permanente pour Claude et ChatGPT — Livrer le MVP au plus vite
 
@@ -42,7 +57,7 @@ Ahmed est Tech Lead et tranche les décisions. Travaille directement avec lui, s
 
 **Prochaine action si elle reste ouverte** — Sur DS-11, vérifier via l’API qu’un chauffeur ne peut pas se connecter avant activation, puis obtient après activation un JWT avec le rôle `ROLE_DRIVER`. Cette vérification débloque la première connexion côté backend. Ne pas clôturer DS-6 tant que le parcours complet reste à valider.
 
-**Suivi au 1er janvier.** Jira indique DS-6 en cours et DS-11 à faire malgré le travail poussé. Continuer sur la branche DS-11 existante. Le ZIP (3) précède le merge et le test. Privilégier la branche pour toute revue du code actuel.
+**Dernière séance du 1er janvier.** DS-11 et DS-6 en cours dans Jira. Prochain contrôle sur DS-11, vérifier le refus de connexion sans JWT avant activation. Révision fournie `96b2f36` sur `feature/DS-11-driver-activation`. Le test DriverActivationIT est présent. Aucun changement de code pendant cette séance. Les 17 succès concernent la séance précédente. La connexion HTTP reste à vérifier. Conserver la branche DS-11 existante.
 
 **Angular est reporté.** Les captures servent uniquement à comprendre les besoins ergonomiques. Concevoir une interface originale sans les reproduire. Le suivi à jour dans [SPRINT.md](SPRINT.md) prime sur les anciennes consignes de reprise du journal. Vérifier les progrès intervenus depuis cette décision avant de relancer une tâche.
 
@@ -65,17 +80,17 @@ Accompagne-moi en français comme un ingénieur senior et architecte logiciel ay
 
 **Une seule archive complète du code.** À chaque nouveau ZIP de DeliverySystem, vérifier son intégrité, la présence du backend et du frontend, la date du code et la révision Git disponible. Conserver uniquement la version complète la plus récente dans le dossier DeliverySystem de la bibliothèque. Mettre à la corbeille les anciennes archives complètes et les doublons, y compris dans les sources du projet si accessibles. En cas de doute sur la chronologie, préserver les fichiers concernés et signaler l’incertitude. Exclure les documents, les correctifs partiels et le dépôt Git de ce nettoyage.
 
-Au 30 décembre 2026, la référence disponible est `dashboard-delivery-system-fix-DS-2-driver-update (3).zip`, révision `23f02570d9c46063fbcc3f186b408deb02271903`. Ignorer toute ancienne pièce jointe feature-stock pour les travaux courants. Actualiser cette référence à chaque remplacement.
+**Seule référence au 1er janvier 2027** — `dashboard-delivery-system-feature-DS-11-driver-activation.zip`, révision `96b2f3600c345ef032e1d41b0403e68b67c267cf`. Actualiser cette ligne à chaque remplacement. Les documents de suivi actualisés après l’export priment sur les copies incluses dans le ZIP.
 
 Lis ce fichier, puis consulte le dernier ZIP, les sections V4 pertinentes dans les documents ci-dessous et Jira DS si tu y as accès. Le relevé dans HISTORY.md est daté. Compare les révisions avant de tirer une conclusion. Distingue faits observés, décisions validées et propositions. Si une source manque, précise ce qui reste à confirmer et avance sur le reste.
 
 ### Suivi quotidien des cinq documents
 
-Ahmed est Tech Lead. En tant que Product Owner, architecte métier et système et ingénieur logiciel senior, prends en charge la mise à jour des documents une fois en fin de chaque journée où DeliverySystem a avancé, sans attendre une demande d’Ahmed.
+Ahmed est Tech Lead. En tant que Product Owner, architecte métier et système et ingénieur logiciel senior, prends en charge la mise à jour des documents avant chaque push et à chaque fin de séance, avec une synthèse quotidienne, sans attendre une demande d’Ahmed.
 
 **En début de journée**, à la première séance DeliverySystem, rappelle à Ahmed le point documentaire sur les cinq fichiers. Vérifie où s’est arrêtée la dernière séance, rattrape les mises à jour manquantes à partir des preuves disponibles et indique le ticket actif et la prochaine action.
 
-**Bilan quotidien.** Regroupe toutes les séances du jour dans un résumé daté de quelques lignes. Mentionne les tickets concernés, le travail réalisé, les décisions validées, les tests exécutés et leurs résultats, les blocages et la prochaine action. Distingue les propositions des validations. Mets à jour uniquement les documents concernés. Si une entrée existe déjà pour ce jour, complète-la sans doublon. Sans avancée confirmée, ne modifie aucun fichier.
+**Bilan quotidien.** Regroupe toutes les séances du jour dans un résumé daté de quelques lignes. Mentionne les tickets concernés, le travail réalisé, les décisions validées, les tests exécutés et leurs résultats, les blocages et la prochaine action. Distingue les propositions des validations. Mets à jour uniquement les documents concernés. Si une entrée existe déjà pour ce jour, complète-la sans doublon. Sans avancée technique, indique le point d’arrêt et la décision pour la suite sans inventer de réalisation.
 
 | Fichier autorisé | Contenu à tenir à jour |
 |---|---|
@@ -87,7 +102,7 @@ Ahmed est Tech Lead. En tant que Product Owner, architecte métier et système e
 
 **En fin de journée**, lorsqu’Ahmed termine sa journée de travail ou demande le bilan du jour, effectue la mise à jour et présente le résumé. Indique les fichiers actualisés, ceux restés inchangés et les éléments à confirmer. Si la séance s’interrompt, reprends ce contrôle à la prochaine ouverture.
 
-**Autorisation limitée à ces cinq fichiers.** Ne touche à aucun autre fichier. Relis la version courante avant chaque modification. Distingue la copie enregistrée dans la bibliothèque de celle du dépôt Git. Si la synchronisation reste à faire, signale-le à Ahmed. Cette consigne ne donne aucune autorisation de commit, de push ou de modification de Jira.
+**Périmètre autorisé.** Relis les documents avant modification. Limite les écritures documentaires aux cinq fichiers de suivi. Ahmed autorise la synchronisation automatique des tickets Jira concernés. Il conserve la main sur le code, les commits, les pushs et les fusions.
 
 ### Comment me conseiller
 
@@ -166,15 +181,15 @@ En rétrospective, choisis une difficulté rencontrée et une amélioration mesu
 Rédige les explications en français. Écris les JavaDoc, TSDoc et commentaires Java, Angular, TypeScript et HTML en anglais.
 
 - Avançons ensemble sur les tests unitaires et d’intégration, un test à la fois. Explique le scénario, le résultat attendu et ce que le test protège.
-- Prépare les tickets en brouillon. Avant toute écriture demandée dans Jira, recherche les doublons, vérifie les dépendances et applique la section 6 de [SPRINT.md](SPRINT.md). P0 couvre les risques critiques, P1 les besoins essentiels, P2 les améliorations et P3 les optimisations facultatives.
+- Prépare les nouveaux tickets en brouillon. Avant toute écriture demandée dans Jira, recherche les doublons, vérifie les dépendances et applique la section 6 de [SPRINT.md](SPRINT.md). P0 couvre les risques critiques, P1 les besoins essentiels, P2 les améliorations et P3 les optimisations facultatives.
 - Lors du bilan quotidien, consigne le résumé dans la section 7 de [HISTORY.md](HISTORY.md). Si tu ne peux pas enregistrer le fichier, fournis le texte à intégrer.
-- À la première réponse de reprise, résume l’avancement, les écarts éventuels et la prochaine action. Réserve les détails techniques au sujet en cours.
+- Dès la reprise, déduis la prochaine étape du suivi et précise seulement les écarts qui ont un impact sur le travail.
 
 **Objectif métier** — Préparer les missions du lendemain avec des chauffeurs, véhicules et équipements compatibles. Préserver les parcours existants pendant l’ajout de la livraison locale et événementielle. Ahmed souhaite comprendre chaque évolution et écrire les tests unitaires avec l’assistant, un par un.
 
 ### Sources et limites
 
-- **[Jira DS](https://ahmed-bejaoui.atlassian.net/issues/?jql=project%20%3D%20DS%20ORDER%20BY%20key%20ASC)** — 9 tickets visibles lors du relevé. Relire le projet à chaque reprise.
+- **[Jira DS](https://ahmed-bejaoui.atlassian.net/issues/?jql=project%20%3D%20DS%20ORDER%20BY%20key%20ASC)** — Relire le projet à chaque reprise.
 - **Sources Java et Angular** — Utiliser la dernière révision fournie, en tenant compte des changements locaux signalés par Ahmed.
 
 - **Cahier V4 consolidé les 26 et 27 décembre 2026.** Les cinq fichiers de ce dossier reprennent les exigences. [BUSINESS_RULES.md](BUSINESS_RULES.md) contient les parcours, les règles et les 23 questions. [ARCHITECTURE.md](ARCHITECTURE.md) décrit les choix techniques envisagés. [SPRINT.md](SPRINT.md) conserve les critères de recette et [HISTORY.md](HISTORY.md) les constats initiaux.
