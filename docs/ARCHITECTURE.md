@@ -1,6 +1,6 @@
 # DeliverySystem — Architecture et conception
 
-[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.12 · 1er janvier 2027
 
 ## Décision du 30 décembre 2026 · Template Angular réutilisable
 
@@ -43,6 +43,16 @@ Réduis les clics et les doubles saisies. Par exemple, pour préparer le plannin
 ## Accès au compte et affectations
 
 - `enabled` et `accountLocked` contrôlent la connexion. `operationalActive` autorise les affectations sous réserve des autres règles de planning. Une activation ne doit pas changer le statut opérationnel.
+
+### DS-11 · Limites de la validation au 1er janvier 2027
+
+`DriverActivationIT` crée le chauffeur via `DriverService.save()`, observe l’événement Spring demandé par le chauffeur, active le compte puis relit son état en base de test. Il couvre le maintien de `operationalActive = false` et du rôle `ROLE_DRIVER`. Il ne passe ni par la réception SMTP ni par une authentification HTTP réelle.
+
+Recette locale du 1er janvier, révision à relever. Refus avant activation (401), email reçu dans Mailpit, activation (204), compte activé confirmé en base, lien réutilisé refusé (400 BAD_TOKEN). Connexion réussie (200), deux jetons reçus et ROLE_DRIVER présent. Les trois contrôles Postman ont réussi. Le refus avant activation renvoie BAD_CREDENTIALS. L’accès au planning personnel reste à vérifier séparément. Ne conserver aucun secret dans le dépôt ou Jira.
+
+**Postman.** La vérification actuelle de ROLE_DRIVER est propre au scénario chauffeur. Une connexion ADMIN peut réussir et échouer à cette assertion. L’adaptation multi-rôles est reportée.
+
+L’indicateur d’attente provient de `activationPending`. Vérifier sa présence dans la réponse destinée à l’exploitation avant de modifier le DTO. Ne pas déduire l’attente du seul champ `enabled`, car un compte suspendu peut aussi être désactivé. L’avertissement Angular reste à réaliser.
 
 ### PostgreSQL · Colonnes ajoutées manuellement
 

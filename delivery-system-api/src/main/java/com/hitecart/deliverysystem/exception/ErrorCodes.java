@@ -27,8 +27,8 @@ public enum ErrorCodes {
     ORDER_NOT_VALID(8001),
     ORDER_NOT_VALID_OPERATION(8002),
     CLIENT_NOT_FOUND(9000),
-    CLIENT_NOT_VALID(9009),
-    CLIENT_NOT_VALID_OPERATION(9009),
+    CLIENT_NOT_VALID(9001),
+    CLIENT_NOT_VALID_OPERATION(9002),
     COMPANY_NOT_FOUND(10000),
     COMPANY_NOT_VALID(10001),
     COMPANY_NOT_VALID_OPERATION(10011),
@@ -43,11 +43,37 @@ public enum ErrorCodes {
     REPAIR_NOT_FOUND(14000),
     REPAIR_NOT_VALID(14001),
     REPAIR_NOT_VALID_OPERATION(14002),
+
     ORDER_LINE_NOT_FOUND(15000),
     ORDER_LINE_NOT_VALID(15001),
-    ORDER_LINE_NOT_VALID_OPERATION(15002),
-    BAD_CREDENTIALS(15002),
-    DB_CONNECTION_ISSUES(15003),
+    ORDER_LINE_NOT_VALID_OPERATION(15003),
+
+
+    /**
+     * Generic error codes used when no specific domain
+     * error code is provided by an exception.
+     */
+
+    /** Indicates that the requested resource could not be found. */
+    ENTITY_NOT_FOUND(99001),
+
+    /** Indicates that an entity failed business validation. */
+    INVALID_ENTITY(99002),
+
+    /** Indicates that the requested operation is not allowed. */
+    INVALID_OPERATION(99003),
+
+    /** Indicates that a mandatory field is missing. */
+    REQUIRED_FIELD(99004),
+
+    /** Indicates an internal database operation failure. */
+    DATABASE_ERROR(99005),
+
+    BAD_CREDENTIALS(99006),
+    ACCOUNT_DISABLED(99007),
+    ACCOUNT_LOCKED(99008),
+
+    DB_CONNECTION_ISSUES(10003),
 
     DUPLICATE_DRIVING_LICENSE_EXCEPTION(18001),
 
