@@ -1,6 +1,6 @@
 # DeliverySystem — Reprendre le projet avec ChatGPT ou Claude
 
-**Version 3.10 · 1er janvier 2027 · Ahmed · Projet Jira DS · Chauffeurs · DS-6 / DS-11**
+**Version 3.12 · 1er janvier 2027 · Ahmed · Projet Jira DS · Chauffeurs · DS-6 / DS-11**
 
 **Message à envoyer avec ce fichier**
 
@@ -23,7 +23,12 @@
 
 ## Règle permanente pour Claude et ChatGPT — Livrer le MVP au plus vite
 
-**Après chaque push Git, réévalue les priorités du produit avant de proposer du travail supplémentaire sur le ticket courant.** Cette règle guide le choix de la prochaine tâche, même si une ancienne checklist contient encore des améliorations facultatives.
+**Après chaque tâche terminée, à chaque proposition de planification et après chaque push**, réévalue tout le MVP avant de proposer un complément au ticket courant. Présente systématiquement à Ahmed les quatre éléments suivants en quelques lignes.
+
+- **Acquis et temps** — Ce qu’un utilisateur peut faire maintenant, ce qui reste à prouver et le temps déjà consacré si connu. Ne pas inventer de durée.
+- **Reste du MVP** — Rendre visibles les parcours ouverts et leurs dépendances. Couvrir prestations, devis, commandes, facturation, contrats, personnel, véhicules, réparations, stock, dépenses, missions, planning, réclamations et les autres modules du backlog. Distinguer une fonction déjà codée à vérifier d’un développement manquant.
+- **Une priorité** — Comparer la poursuite du ticket au passage à un autre module. Proposer une seule tâche, son bénéfice métier, une estimation ou une durée maximale, un critère de réussite et un point d’arrêt. Si le temps prévu est dépassé, réévaluer avant de prolonger.
+- **Travail reporté** — Consigner les finitions non bloquantes dans SPRINT.md avec leur motif et le moment utile pour les reprendre. Ne pas les rouvrir par défaut. Préserver les contrôles critiques et les critères de clôture Jira.
 
 1. **Faire le point.** Vérifie la branche, le dernier commit et les résultats connus. Distingue ce qui est poussé, fusionné et validé par un utilisateur. Ne refais pas un contrôle déjà concluant sur la même révision sans raison précise.
 2. **Choisir la priorité métier.** Identifie ce qui empêche l’exploitant de préparer une tournée, d’affecter un chauffeur et un véhicule disponibles, ou le chauffeur de consulter et d’exécuter sa mission. Traite d’abord les blocages et les risques critiques pour les accès, les données ou la fiabilité. À impact comparable, termine en priorité la fonctionnalité déjà avancée qui demande le moins de travail.
@@ -55,9 +60,9 @@ Ahmed est Tech Lead et tranche les décisions. Travaille directement avec lui, s
 
 **Acquis** — PR #5 fusionnée dans `devlop` (`604f5d2`). Sur `feature/DS-11-driver-activation`, Ahmed a confirmé 17 tests réussis et le push du commit `580c523` sur GitHub et Bitbucket. Le test vérifie que l’activation conserve le statut opérationnel inactif.
 
-**Prochaine action si elle reste ouverte** — Sur DS-11, vérifier via l’API qu’un chauffeur ne peut pas se connecter avant activation, puis obtient après activation un JWT avec le rôle `ROLE_DRIVER`. Cette vérification débloque la première connexion côté backend. Ne pas clôturer DS-6 tant que le parcours complet reste à valider.
+**Prochaine action proposée · [DS-27](https://ahmed-bejaoui.atlassian.net/browse/DS-27)** — Retrouver une prestation active avec tarif et destinations pour préparer le devis. Prévoir 15 minutes pour cette première vérification en lecture seule. Si les données manquent, identifier le premier blocage et réévaluer.
 
-**Dernière séance du 1er janvier.** DS-11 et DS-6 en cours dans Jira. Prochain contrôle sur DS-11, vérifier le refus de connexion sans JWT avant activation. Révision fournie `96b2f36` sur `feature/DS-11-driver-activation`. Le test DriverActivationIT est présent. Aucun changement de code pendant cette séance. Les 17 succès concernent la séance précédente. La connexion HTTP reste à vérifier. Conserver la branche DS-11 existante.
+**Dernière séance.** Recette locale du 1er janvier, révision à relever. Refus avant activation (401), email reçu dans Mailpit, activation (204), compte activé confirmé en base, lien réutilisé refusé (400 BAD_TOKEN). Connexion réussie (200), deux jetons reçus et ROLE_DRIVER présent. Les trois contrôles Postman ont réussi. DS-11 et DS-6 restent en cours. La dernière archive fournie `96b2f36` précède les corrections locales. Le script Postman multi-rôles est reporté.
 
 **Angular est reporté.** Les captures servent uniquement à comprendre les besoins ergonomiques. Concevoir une interface originale sans les reproduire. Le suivi à jour dans [SPRINT.md](SPRINT.md) prime sur les anciennes consignes de reprise du journal. Vérifier les progrès intervenus depuis cette décision avant de relancer une tâche.
 
@@ -178,7 +183,15 @@ En rétrospective, choisis une difficulté rencontrée et une amélioration mesu
 
 **Ahmed écrit et intègre lui-même le code pour apprendre.** Par défaut, donne le code directement dans le chat, fichier par fichier. Indique où le placer, quoi retirer ou remplacer, pourquoi cette approche convient et comment vérifier le résultat. Explique les bonnes pratiques sur les exemples du projet. Attends son retour avant de passer à l’étape suivante. Ne modifie pas les sources et ne produis pas de patch ou de ZIP sauf demande explicite. La mise à jour de ce document reste autorisée.
 
-Rédige les explications en français. Écris les JavaDoc, TSDoc et commentaires Java, Angular, TypeScript et HTML en anglais.
+**Règle permanente · Javadoc obligatoire en anglais**
+
+Chaque classe et chaque méthode Java doit avoir sa propre Javadoc en anglais (`/** ... */`), placée avant les annotations éventuelles. Cette règle couvre toutes les visibilités, y compris les méthodes privées, les méthodes redéfinies, les classes de test, les méthodes de test et leurs méthodes de préparation.
+
+- Pour une classe, précise sa responsabilité. Pour une méthode, décris le comportement attendu et les conditions importantes. Utilise `@param`, `@return` et `@throws` lorsqu’ils s’appliquent.
+- Pour un test, précise le scénario et le résultat attendu.
+- Inclus la Javadoc dès la première proposition de code. Lors d’une refactorisation, actualise-la avec le comportement. Avant chaque commit, vérifie sa présence et son exactitude pour les classes et méthodes ajoutées ou modifiées.
+
+Rédige les explications destinées à Ahmed en français. Écris les TSDoc et les commentaires Java, Angular, TypeScript et HTML en anglais.
 
 - Avançons ensemble sur les tests unitaires et d’intégration, un test à la fois. Explique le scénario, le résultat attendu et ce que le test protège.
 - Prépare les nouveaux tickets en brouillon. Avant toute écriture demandée dans Jira, recherche les doublons, vérifie les dépendances et applique la section 6 de [SPRINT.md](SPRINT.md). P0 couvre les risques critiques, P1 les besoins essentiels, P2 les améliorations et P3 les optimisations facultatives.

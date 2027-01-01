@@ -16,9 +16,7 @@ import com.hitecart.deliverysystem.services.security.JwtService;
 import com.hitecart.deliverysystem.validator.SignupRequestValidator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.*;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -37,43 +35,57 @@ public class AuthentificationServiceImpl implements AuthentificationService {
     private final UserMapper userMapper;
 
 
-
+    /**
+     * Authenticates a user and generates access and refresh tokens.
+     *
+     * @param signinRequest the credentials supplied by the user
+     * @return the generated authentication tokens
+     * @throws BadCredentialsException if the credentials are invalid
+     * @throws DisabledException if the account is disabled
+     * @throws LockedException if the account is locked
+     */
     @Override
-    public JwtAuthenticationResponse signin(SigninRequest signinRequest) {
+    public JwtAuthenticationResponse signin(
+            SigninRequest signinRequest) {
 
-        var existingUser = userRepository.findByEmail(signinRequest.getEmail())
-                .orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
+        var existingUser = userRepository
+                .findByEmail(signinRequest.getEmail())
+                .orElseThrow(() ->
+                        new BadCredentialsException(
+                                "Invalid email or password"
+                        )
+                );
 
-        if(!existingUser.isEnabled()){
-            throw new InvalidOperationException("An error occurred: your account is currently disabled. " +
-                    "Please contact support for assistance.");
-        }
+        validateAccountStatus(existingUser);
 
-
-        if(existingUser.isAccountLocked()){
-            throw new InvalidOperationException("An error occurred: your account is currently Locked. " +
-                    "Please contact support for assistance.");
-        }
         var auth = authenticationManager.authenticate(
-          new UsernamePasswordAuthenticationToken(
-                  signinRequest.getEmail(),
-                  signinRequest.getPassword())
+                new UsernamePasswordAuthenticationToken(
+                        signinRequest.getEmail(),
+                        signinRequest.getPassword()
+                )
         );
-        var claims = new HashMap<String, Object>();
-        var user=(User) auth.getPrincipal();
-        claims.put("fullName", user.fullName());
-        JwtAuthenticationResponse jwtAuthenticationResponse = new JwtAuthenticationResponse();
 
-        var jwt = jwtService.generateToken(claims,user);
-        var refreshToken = jwtService.generateRefreshToken(new HashMap<>(), user);
-        //jwtAuthenticationResponse.setUser(userMapper.toResponse(user));
+        var claims = new HashMap<String, Object>();
+
+        var user = (User) auth.getPrincipal();
+
+        claims.put("fullName", user.fullName());
+
+        JwtAuthenticationResponse jwtAuthenticationResponse =
+                new JwtAuthenticationResponse();
+
+        var jwt = jwtService.generateToken(claims, user);
+
+        var refreshToken = jwtService.generateRefreshToken(
+                new HashMap<>(),
+                user
+        );
+
         jwtAuthenticationResponse.setAccess_token(jwt);
         jwtAuthenticationResponse.setRefresh_token(refreshToken);
 
-
         return jwtAuthenticationResponse;
     }
-
     @Override
     public JwtAuthenticationResponse refreshToken(RefreshTokenRequest refreshTokenRequest) {
 
@@ -100,6 +112,36 @@ public class AuthentificationServiceImpl implements AuthentificationService {
             log.error(logMsg, signupRequest);
             throw new InvalidEntityException(exceptionMsg, ErrorCodes.USER_NOT_VALID, errors);
 
+        }
+    }
+
+
+    /**
+     * Validates whether a user account is allowed to authenticate.
+     *
+     * <p>Authentication is rejected when the account is disabled
+     * or locked.</p>
+     *
+     * <p>The specific rejection reason is represented internally
+     * by a Spring Security exception. The REST exception handler
+     * converts it into a generic authentication failure response.</p>
+     *
+     * @param user the user account to validate
+     * @throws DisabledException if the account is disabled
+     * @throws LockedException if the account is locked
+     */
+    private void validateAccountStatus(User user) {
+
+        if (!user.isEnabled()) {
+            throw new DisabledException(
+                    "Account is disabled"
+            );
+        }
+
+        if (user.isAccountLocked()) {
+            throw new LockedException(
+                    "Account is locked"
+            );
         }
     }
 }

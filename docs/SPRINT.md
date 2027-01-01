@@ -1,10 +1,31 @@
 # DeliverySystem — Sprint et backlog
 
-[Retour au contexte](CONTEXT.md) · Version 3.10 · 1er janvier 2027
+[Retour au contexte](CONTEXT.md) · Version 3.12 · 1er janvier 2027
 
 ## Reprise en une minute
 
-**Priorité unique · [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11)** — Vérifier la connexion réelle d’un chauffeur via l’API avant et après activation. Continuer sur `feature/DS-11-driver-activation` après `git status -sb`. Vérifier le dernier commit avant de reprendre. La [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) est déjà fusionnée dans `devlop` (`604f5d2`).
+**Bilan du 1er janvier** — Séance commencée à 5 h selon Ahmed. Plus de cinq heures écoulées au dernier contrôle, sans mesure du temps de développement effectif. La première connexion chauffeur fonctionne.
+
+**Prochaine action proposée · [DS-27](https://ahmed-bejaoui.atlassian.net/browse/DS-27)** — Retrouver une prestation active avec tarif et destinations pour préparer le devis. Prévoir 15 minutes pour cette première vérification en lecture seule. Si les données manquent, identifier le premier blocage et réévaluer. Avec un compte ADMIN ou MANAGER de développement, appeler `GET {{app_url_ds}}/delivery-services/all`. Vérifier ensuite le rattachement au bon client et le refus d’une destination étrangère avant de valider DS-27. Préserver le travail DS-11 et vérifier la branche avant toute modification de code.
+
+### Vue du MVP à présenter après chaque tâche
+
+| Parcours restant | Tickets Jira | Résultat métier à démontrer |
+|---|---|---|
+| Client, prestations, devis et commandes | DS-27 à DS-29 | Reprendre la prestation dans un devis et créer une seule commande après acceptation |
+| Missions, planning et livraison | DS-30 à DS-34, DS-36, DS-37 | Affecter les ressources sans conflit, exécuter la tournée et recueillir la preuve |
+| Véhicules, réparations et stock | DS-12 à DS-26 | Écarter un véhicule immobilisé et tracer les pièces consommées |
+| Contrats et personnel | DS-39 à DS-42 | Vérifier les qualifications, les absences et les contrats avant affectation |
+| Facturation et dépenses | DS-35, DS-38, DS-47 | Facturer une fois et suivre les frais de trajet |
+| Réclamations et incidents | DS-48 | Suivre un incident jusqu’à sa résolution |
+
+Revoir ces besoins avec le reste du backlog, dont la démonstration complète DS-59. Les statuts Jira ne mesurent pas la quantité de code existant.
+
+### Travaux reportés
+
+- [ ] **DS-11 · Postman multi-rôles** — Décision d’Ahmed du 1er janvier. Conserver le script actuel avec `ROLE_DRIVER`. Revoir un autre jour le paramétrage du rôle attendu par profil lors de la recette ADMIN ou MANAGER. Le test chauffeur fonctionne déjà.
+
+### DS-11 · Acquis et critères encore ouverts
 
 **Jira vérifié le 1er janvier 2027.** [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est passé en cours. [DS-6](https://ahmed-bejaoui.atlassian.net/browse/DS-6) reste en cours. La recette complète reste ouverte.
 
@@ -14,17 +35,11 @@
 - [x] Test de création sans demande d’envoi automatique, activation à la demande et maintien du statut opérationnel inactif. Les 17 tests ciblés ont réussi le 31 décembre. Voir [HISTORY.md](HISTORY.md).
 - [x] Copie de référence DS-11 contrôlée le 1er janvier 2027 (`96b2f36`). DriverActivationIT vérifie aussi le maintien de ROLE_DRIVER. Les 17 tests précédents n’ont pas été relancés sur cette copie.
 
-**Reprise autonome** — Aucun nouveau résultat HTTP sur `96b2f36`. Reprendre au premier contrôle encore ouvert sans demander de récapitulatif à Ahmed. Utiliser la copie récente disponible ou la demander si nécessaire. Premier résultat attendu pour un chauffeur fictif en attente d’activation, connexion refusée sans JWT.
+Recette locale du 1er janvier, révision à relever. Refus avant activation (401), email reçu dans Mailpit, activation (204), compte activé confirmé en base, lien réutilisé refusé (400 BAD_TOKEN). Connexion réussie (200), deux jetons reçus et ROLE_DRIVER présent. Les trois contrôles Postman ont réussi.
 
 **Points à surveiller pendant la recette** — Dans `96b2f36`, CanReadOwnMissions autorise ADMIN et MANAGER. MissionSpecification vise `chauffeurVehicleList` alors que MissionVehicle déclare `driverVehicles`. Vérifier le filtrage par chauffeur et les données renvoyées avant d’élargir les droits. Ces constats proviennent de la lecture du code. Aucun résultat HTTP n’a été observé.
 
-### Recette backend immédiate
-
-1. Créer un chauffeur fictif en environnement de test. Vérifier le refus de connexion avant activation et l’absence de JWT délivré.
-2. Demander le lien avec `POST /api/v1/auth/request-activation`, puis activer le compte avec `POST /api/v1/auth/activate-account`. Vérifier qu’un lien utilisé ne fonctionne plus.
-3. Vérifier que `POST /api/v1/auth/signin` réussit avec le mot de passe choisi. Vérifier le rôle `ROLE_DRIVER` et l’accès authentifié au planning personnel. Consigner la révision et les résultats sans données sensibles.
-
-**Critère de réussite** — Le chauffeur peut consulter ses propres missions après activation. En cas d’échec, traiter le premier blocage observé. Si la recette réussit, réévaluer les priorités métier avant de poursuivre.
+**Avant clôture de DS-11** — Rattacher la recette à la révision locale, vérifier les liens expirés et remplacés sans changement de mot de passe et la conservation du statut opérationnel. La revue des exceptions et des doublons de codes reste à faire sur les sources locales récentes.
 
 **Contrôle manuel MVP** — Vérifier aussi qu’un chauffeur autorisé opérationnellement avant activation conserve cette autorisation après activation. Reporter la conversion en `@ParameterizedTest` après le MVP.
 

@@ -1,6 +1,6 @@
 # DeliverySystem — Historique et preuves
 
-[Retour au contexte](CONTEXT.md) · Version 3.10 · 1er janvier 2027
+[Retour au contexte](CONTEXT.md) · Version 3.12 · 1er janvier 2027
 
 Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-dessous correspondent aux dates des relevés.
 
@@ -11,7 +11,7 @@ Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-de
 - **Intégration.** La [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) a intégré `953f7db` dans `devlop` au commit `604f5d2`. Le test automatique d’envoi au démarrage est désactivé par défaut via `EMAIL_TEST_ENABLED`. Ahmed a confirmé la synchronisation de la branche d’intégration sur GitHub et Bitbucket.
 - **31 décembre à 18 h 31.** Ahmed a exécuté 17 tests ciblés en 39,683 s avec zéro échec, erreur ou test ignoré. Les résultats se répartissent entre DriverActivationIT (1), AccountAccessServiceIT (7), AccountAccessControllerTest (6) et MissionAssignmentDriverStatusTest (3). La suite SMTP ne faisait pas partie de cette exécution.
 - **DS-11.** Le commit [580c523](https://github.com/Ahmeding/dashboard-delivery-system/commit/580c523f29da32b17341a42eaa2d01da0fc5fe1d) ajoute le test chauffeur sur `feature/DS-11-driver-activation`. Le journal fourni par Ahmed situe la branche locale et les deux références distantes sur ce commit. GitHub vérifié le 1er janvier, `devlop` reste sur `604f5d2`.
-- **Décision MVP.** Réévaluer la priorité après chaque push. Automatiser le cas opérationnel actif après le MVP. D’ici là, le vérifier manuellement. La prochaine preuve attendue porte sur la connexion HTTP avec JWT.
+- **Décision MVP.** Réévaluer la priorité après chaque tâche et chaque push. Automatiser le cas opérationnel actif après le MVP.
 - **Jira vérifié le 1er janvier.** [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est passé de To Do à In Progress. [Commentaire de suivi](https://ahmed-bejaoui.atlassian.net/browse/DS-11?focusedCommentId=10002) et statut relus. DS-6 reste en cours.
 
 ## 7. Journal et décisions ouvertes
@@ -21,7 +21,9 @@ Pour les actions à entreprendre, voir [SPRINT.md](SPRINT.md). Les statuts ci-de
 - **Dernière implémentation confirmée** — DriverActivationIT couvre la création du chauffeur, la demande d’activation et l’activation avec maintien du rôle ROLE_DRIVER et du statut opérationnel inactif.
 - **Séance documentaire** — Référence choisie par Ahmed. CONTEXT.md, SPRINT.md et HISTORY.md actualisés. Aucune modification du code, aucun test Maven ou HTTP exécuté, aucun push. Suivi Jira synchronisé pour DS-11.
 - **Décision d’Ahmed · 3.10** — L’IA retrouve seule le point d’arrêt dans le suivi, Jira et les sources. Elle demande une copie récente si nécessaire. Avant chaque push accompagné, elle actualise les documents et Jira sans rappel. Elle conserve le bilan de fin de séance même sans push.
-- **Prochaine action** — Vérifier le parcours HTTP DS-11. Réussite si la connexion est refusée avant activation, le lien est à usage unique et le JWT ROLE_DRIVER permet ensuite de consulter uniquement les missions du chauffeur.
+- Recette locale du 1er janvier, révision à relever. Refus avant activation (401), email reçu dans Mailpit, activation (204), compte activé confirmé en base, lien réutilisé refusé (400 BAD_TOKEN). Connexion réussie (200), deux jetons reçus et ROLE_DRIVER présent. Les trois contrôles Postman ont réussi. Deux tests Maven ciblés réussis. [Suivi Jira DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11?focusedCommentId=10006). Aucun push confirmé pour ces changements.
+- **Décision 3.12** — Après une séance commencée à 5 h, Ahmed demande de rendre visibles le temps consacré, tous les chantiers restants et le coût de chaque prochaine tâche. Réévaluer dès la fin de chaque tâche. Reporter le paramétrage multi-rôles de Postman et garder le script actuel.
+- **Prochaine action proposée · [DS-27](https://ahmed-bejaoui.atlassian.net/browse/DS-27)** — Retrouver une prestation active avec tarif et destinations pour préparer le devis. Prévoir 15 minutes pour cette première vérification en lecture seule. Si les données manquent, identifier le premier blocage et réévaluer.
 
 - **27/12/2026** — DS-5 terminé et testé selon Ahmed. DS-6 en cours. Étape 12A terminée selon Ahmed. Étape 12B à intégrer. Mode pédagogique confirmé.
 - **28/12/2026** — Ahmed confirme la priorité au MVP de bout en bout. Revue statique des sources disponibles à cette date et mise à jour de la reprise DS-6 après le succès des 16 tests locaux. Seul ce document a été modifié. Aucun changement Jira.

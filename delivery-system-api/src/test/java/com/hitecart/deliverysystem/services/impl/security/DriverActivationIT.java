@@ -2,11 +2,14 @@ package com.hitecart.deliverysystem.services.impl.security;
 
 import com.hitecart.deliverysystem.config.TokenConfig;
 import com.hitecart.deliverysystem.dao.RoleRepository;
+import com.hitecart.deliverysystem.dao.UserRepository;
+import com.hitecart.deliverysystem.dto.SigninRequest;
 import com.hitecart.deliverysystem.dto.address.AddressRequest;
 import com.hitecart.deliverysystem.dto.driver.DriverRequest;
 import com.hitecart.deliverysystem.event.AccountAccessRequestedEvent;
 import com.hitecart.deliverysystem.mapper.AuditNameMapper;
 import com.hitecart.deliverysystem.mapper.DriverMapperImpl;
+import com.hitecart.deliverysystem.mapper.UserMapper;
 import com.hitecart.deliverysystem.model.Driver;
 import com.hitecart.deliverysystem.model.Role;
 import com.hitecart.deliverysystem.model.enums.DriverExperience;
@@ -17,7 +20,9 @@ import com.hitecart.deliverysystem.services.DriverService;
 import com.hitecart.deliverysystem.services.impl.AuditServiceImpl;
 import com.hitecart.deliverysystem.services.impl.DriverServiceImpl;
 import com.hitecart.deliverysystem.services.security.AccountAccessService;
-
+import com.hitecart.deliverysystem.services.security.JwtService;
+import com.hitecart.deliverysystem.services.security.JwtServiceImpl;
+import com.hitecart.deliverysystem.services.security.UserDetailsServiceImpl;
 import jakarta.persistence.EntityManager;
 
 import org.junit.jupiter.api.Test;
@@ -25,6 +30,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.event.ApplicationEvents;
@@ -34,6 +41,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
 
 /**
  * Integration tests for the driver account activation workflow.
@@ -51,7 +59,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DataJpaTest(properties = {
         "application.token.activation-duration=24h",
         "application.token.password-reset-duration=30m",
-        "spring.jpa.hibernate.ddl-auto=create-drop"
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "jwt.secret=b25seS1mb3ItbG9jYWwtdGVzdHMtbm90LWZvci1wcm9k"
 })
 @ActiveProfiles("test")
 @RecordApplicationEvents
@@ -63,6 +72,7 @@ import static org.assertj.core.api.Assertions.assertThat;
         DriverMapperImpl.class,
         AuditNameMapper.class,
         AuditServiceImpl.class,
+        JwtServiceImpl.class,
         AccountAccessServiceIT.TestConfig.class
 })
 class DriverActivationIT {
@@ -85,6 +95,11 @@ class DriverActivationIT {
     @Autowired
     private ApplicationEvents events;
 
+
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private JwtServiceImpl jwtService;
     /**
      * Verifies that activating a driver account enables authentication
      * while preserving the driver's inactive operational status.
@@ -207,6 +222,54 @@ class DriverActivationIT {
         assertThat(activated.getRoles())
                 .extracting(Role::getName)
                 .containsExactly(RoleType.ROLE_DRIVER);
+
+        // ==========================================================
+// WHEN — The activated driver signs in
+// ==========================================================
+
+        var authenticationService = createAuthenticationService();
+
+        var signinRequest = SigninRequest.builder()
+                .email(email)
+                .password(password)
+                .build();
+
+        var response = authenticationService.signin(signinRequest);
+
+// ==========================================================
+// THEN — Authentication tokens are generated
+// ==========================================================
+
+        assertThat(response).isNotNull();
+
+        assertThat(response.getAccess_token())
+                .isNotBlank();
+
+        assertThat(response.getRefresh_token())
+                .isNotBlank();
+
+// Verify the access token against the activated driver.
+        String accessToken = response.getAccess_token();
+
+        assertThat(jwtService.isTokenValid(accessToken, activated))
+                .isTrue();
+
+// Verify the authenticated identity.
+        assertThat(jwtService.extractUsername(accessToken))
+                .isEqualTo(email);
+
+// Verify the role contained in the signed JWT.
+        List<?> tokenRoles = jwtService.extractClaim(
+                accessToken,
+                claims -> claims.get("roles", List.class)
+        );
+
+        assertThat(tokenRoles)
+                .isEqualTo(List.of(RoleType.ROLE_DRIVER.name()));
+
+// Authentication must preserve the operational status.
+        assertThat(reload(id).isOperationalActive())
+                .isFalse();
     }
 
     /**
@@ -224,5 +287,34 @@ class DriverActivationIT {
         em.clear();
 
         return em.find(Driver.class, id);
+    }
+
+    /**
+     * Creates an authentication service using the test database,
+     * the real password encoder and the JWT implementation.
+     */
+    private AuthentificationServiceImpl createAuthenticationService() {
+
+        // Load users from the test database.
+        var userDetailsService =
+                new UserDetailsServiceImpl(userRepository);
+
+        // Configure authentication with the real password encoder.
+        var provider = new DaoAuthenticationProvider();
+
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(encoder);
+
+        // Delegate authentication to the configured provider.
+        var authenticationManager =
+                new ProviderManager(provider);
+
+        return new AuthentificationServiceImpl(
+                userRepository,
+                jwtService,
+                roles,
+                authenticationManager,
+                mock(UserMapper.class)
+        );
     }
 }
