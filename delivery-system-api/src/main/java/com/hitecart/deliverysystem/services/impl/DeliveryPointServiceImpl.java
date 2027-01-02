@@ -24,6 +24,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.DayOfWeek;
 import java.util.List;
@@ -97,21 +98,61 @@ public class DeliveryPointServiceImpl implements DeliveryPointService {
     }
 
 
+    /**
+     * Updates an existing delivery point while preserving
+     * its original client association.
+     *
+     * @param deliveryPointId the delivery point identifier
+     * @param request the delivery point update request
+     * @return the updated delivery point
+     * @throws EntityNotFoundException if the delivery point
+     *                                 does not exist
+     * @throws InvalidOperationException if the identifier is invalid,
+     *                                   the client changes or a
+     *                                   duplicate point is detected
+     */
     @Override
-    public DeliveryPointResponse updateDeliveryPointInfo(Integer deliveryPointId,DeliveryPointRequest request) {
-        if(deliveryPointId == null || deliveryPointId == 0){
-            throw new InvalidOperationException("Delivery Point ID is null",ErrorCodes.DELIVERY_POINT_NOT_VALID_OPERATION);
-        }
-        var existingDeliveryPoint = deliveryPointRepository.findById(deliveryPointId).orElseThrow(
-                ()-> new EntityNotFoundException("Delivery Point with ::ID : "+deliveryPointId + " not found")
-        );
-        deliveryPointMapper.updateDeliveryPointFromRequest(request,existingDeliveryPoint);
+    @Transactional
+    public DeliveryPointResponse updateDeliveryPointInfo
 
-        existingDeliveryPoint.setName(CapitalizeFirstLetter.capitalizeFirstLetter(existingDeliveryPoint.getName().trim()));
+            (Integer deliveryPointId,DeliveryPointRequest request)
+    {
+        if(deliveryPointId == null || deliveryPointId <= 0){
+            throw new InvalidOperationException(
+                    "Invalid delivery point ID.",
+                    ErrorCodes.DELIVERY_POINT_NOT_VALID_OPERATION);
+        }
+        DeliveryPoint  existingDeliveryPoint =
+                deliveryPointRepository.findById(
+                        deliveryPointId).orElseThrow(
+                ()-> new EntityNotFoundException(
+                        "Delivery point not found with ID: "
+                                + deliveryPointId,
+                        ErrorCodes.DELIVERY_POINT_NOT_FOUND
+                )
+        );
+
+
+        validateClientOwnership(
+                existingDeliveryPoint,
+                request.clientId()
+        );
+
+        deliveryPointMapper.updateDeliveryPointFromRequest(
+                request,existingDeliveryPoint
+        );
+
+        existingDeliveryPoint.setName(
+                CapitalizeFirstLetter.capitalizeFirstLetter(
+                        existingDeliveryPoint.getName().trim()
+                )
+        );
 
         checkExists(existingDeliveryPoint);
 
-        DeliveryPoint updatedDeliveryPoint = deliveryPointRepository.save(existingDeliveryPoint);
+
+        DeliveryPoint updatedDeliveryPoint =
+                deliveryPointRepository.save(existingDeliveryPoint);
         return deliveryPointMapper.toResponse(updatedDeliveryPoint);
     }
 
@@ -229,6 +270,34 @@ public class DeliveryPointServiceImpl implements DeliveryPointService {
         if(!errors.isEmpty()){
             log.error(msgLog,request);
             throw new InvalidEntityException(msgException, ErrorCodes.DELIVERY_POINT_NOT_FOUND,errors);
+        }
+    }
+
+    /**
+     * Ensures that an existing delivery point remains associated
+     * with its original client during a regular update.
+     *
+     * @param deliveryPoint the existing delivery point
+     * @param requestedClientId the client identifier provided
+     *                          in the update request
+     * @throws InvalidOperationException if the requested client
+     *                                   differs from the owner
+     */
+    private void validateClientOwnership(
+            DeliveryPoint deliveryPoint,
+            Integer requestedClientId
+    ) {
+        if (requestedClientId == null) {
+            return;
+        }
+
+        Integer currentClientId = deliveryPoint.getClient().getId();
+
+        if (!requestedClientId.equals(currentClientId)) {
+            throw new InvalidOperationException(
+                    "Changing the owner of a delivery point is not allowed.",
+                    ErrorCodes.DELIVERY_POINT_NOT_VALID_OPERATION
+            );
         }
     }
 }

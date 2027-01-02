@@ -133,5 +133,5 @@ public record DeliveryPointRequest(
                 example = "true",
                 defaultValue = "true"
         )
-        boolean enabled
+        Boolean enabled
 ) {}

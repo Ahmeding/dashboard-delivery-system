@@ -1,49 +1,109 @@
 # DeliverySystem — Sprint et backlog
 
-[Retour au contexte](CONTEXT.md) · Version 3.7 · 30 décembre 2026
+[Retour au contexte](CONTEXT.md) · Version 3.24 · 1er janvier 2027
+
+**Suivi après push · 1er janvier 2027** — `feature/DS-11-driver-activation` sur [132a154](https://github.com/Ahmeding/dashboard-delivery-system/commit/132a154acfbe1e3deb255c7fed0a8517edb13495). GitHub vérifié et référence Bitbucket alignée selon le journal fourni. Quatre commits et onze fichiers par rapport à `devlop`. [PR nº 6](https://github.com/Ahmeding/dashboard-delivery-system/pull/6) ouverte par Ahmed vers `devlop` et vérifiée, sans fusion. [DS-11 en revue](https://ahmed-bejaoui.atlassian.net/browse/DS-11?focusedCommentId=10011).
+
+**Décision du 1er janvier · [Suivi Jira](https://ahmed-bejaoui.atlassian.net/browse/DS-11?focusedCommentId=10010)** — Reporter à la prochaine séance la correction du doublon numérique 18001 dans ErrorCodes.java. Elle sort du périmètre de la PR DS-11. À la fin de la prochaine tâche Jira (DS-27 prévue), rapprocher ces documents des versions du dépôt et inclure les cinq documents actualisés de `docs/` dans le même commit que la tâche. Contrôler le diff indexé avant le push. Aucun commit documentaire séparé sur DS-11.
 
 ## Reprise en une minute
 
-**Première action** — Poursuivre la revue de la [PR #5](https://github.com/Ahmeding/dashboard-delivery-system/pull/5) vers `devlop` et la validation backend de DS-11 pour DS-6. Angular est reporté.
+**Bilan du 1er janvier** — Séance commencée à 5 h selon Ahmed. Plus de cinq heures écoulées au dernier contrôle, sans mesure du temps de développement effectif. La première connexion chauffeur fonctionne.
 
-- [x] Ajout manuel par SQL de `driver.operational_active` et `users.activation_pending` sur la base PostgreSQL d’Ahmed, confirmé le 30 décembre 2026. Ne pas relancer cet ajout.
-- [ ] Pour tout autre environnement concerné, vérifier le schéma avant déploiement. Voir [ARCHITECTURE.md](ARCHITECTURE.md).
+**[DS-27 en cours](https://ahmed-bejaoui.atlassian.net/browse/DS-27?focusedCommentId=10014) · 1er janvier 2027** — Branche `feature/DS-27-delivery-services` issue de `devlop` à `604f5d2`. Le diagnostic de lecture est terminé. La prestation 3 dessert la destination 34 avec deux points du client 29. La prestation 2 dessert la destination 39 avec un point du client 30. La copie de travail examinée à la demande d’Ahmed est l’archive du matin `96b2f36`. Vérifier les fichiers concernés sur la branche avant intégration.
 
-### Lot reporté · Refonte du template Angular
+**Précision terrain · 1er janvier** — Plusieurs marques peuvent partager un camion et un lieu de remise. Le client A exige un chauffeur et un rippeur par camion pour la prestation parisienne. Le nombre de véhicules dépend des quantités. Une marque peut desservir plusieurs points. Aucun changement de code ni de base. Voir BUSINESS_RULES.md §7.2 et §8, ARCHITECTURE.md et les tickets DS-27, DS-28 et DS-40.
 
-Travail planifié dans ce document, sans nouvelle clé Jira. Voir la [décision d’architecture](ARCHITECTURE.md). Les captures sont une source d’inspiration uniquement. Créer une proposition originale pour DeliverySystem.
+**DS-27 · Contrôle du propriétaire.** Compilation et test local confirmés par Ahmed sur la branche de travail. DeliveryPointServiceImplTest simule une tentative de transfert du point 1 du client 29 au client 30. Refus avant mapping et sauvegarde. [Résultat Jira](https://ahmed-bejaoui.atlassian.net/browse/DS-27?focusedCommentId=10023) · 1 réussi, aucun échec, aucune erreur, aucun test ignoré. Révision Git des modifications à confirmer.
 
-- [ ] Terminer l’audit et proposer une structure réutilisable pour les écrans publics et privés.
-- [ ] Définir les variables communes de couleur, de typographie et d’espacement.
-- [ ] Mettre en place le cadre connecté avec barre latérale rétractable, menu mobile, profil et notifications.
-- [ ] Préparer le cadre public pour la connexion, l’activation et la réinitialisation.
-- [ ] Tester sur ordinateur, tablette et mobile. Vérifier au clavier la navigation et la fermeture du menu, l’absence de débordement horizontal et la lisibilité du contenu.
-- [ ] Vérifier qu’une page publique reste accessible sans session, qu’une route privée reste protégée et qu’un écran métier existant s’affiche dans le cadre connecté. Consigner la révision et les résultats.
+**DS-27 · Modèle des marques** — Ahmed confirme l’étape Brand, ReceptionMode, DeliveryPoint et BrandRepository. Pas de relevé SQL joint. [Suivi Jira](https://ahmed-bejaoui.atlassian.net/browse/DS-27?focusedCommentId=10025). Dernier relevé Maven de 2 tests réussis sans noms. Les trois scénarios de propriété et de PATCH restent à rapprocher de Surefire.
 
-**Fin du lot** — Reporter la migration générale et le catalogue complet de composants. Continuer ensuite avec DS-7, DS-8 et DS-9.
+**Reprise du samedi 2 janvier 2027 · [DS-27](https://ahmed-bejaoui.atlassian.net/browse/DS-27?focusedCommentId=10026)** — Sur `feature/DS-27-delivery-services`, vérifier les fichiers avec `git status -sb`. BrandRequest, BrandResponse, BrandMapper, BrandService, BrandServiceImpl et les ajouts à ErrorCodes ont été proposés. Leur intégration et leur compilation restent à confirmer. Depuis delivery-system-api, compiler avec `.\mvnw.cmd clean compile`. Tester ensuite le refus complet d’une sélection de marques des clients 29 et 30 pour un point du client 29.
 
-### Retour au parcours chauffeur
+**Démonstration visée** — Affecter plusieurs marques du client 29 à un point, relire les associations en base puis refuser une marque du client 30 sans affectation partielle. Vérifier les deux modes de réception et le PATCH sans brandIds. Rapprocher les tests Surefire, compléter la recette Postman et le suivi avant commit et push sur les deux dépôts. DS-28 vient ensuite pour les devis.
 
-**Ticket actif — [DS-6 · Première connexion du chauffeur](https://ahmed-bejaoui.atlassian.net/browse/DS-6).** L’envoi asynchrone après validation de la transaction est testé. Le 28 décembre à 18 h 43, Ahmed a obtenu 16 tests réussis, dont 7 pour `AccountAccessServiceIT`.
+**Suite des vérifications · DS-27** — Vérifier les points des clients 29 et 30 puis prévoir un mode de réception par point de la prestation. Aux Galeries Lafayette, chaque marque a son réceptionnaire. Au Bon Marché, le stockiste signe pour les lots regroupés. Vérifier la sauvegarde et la relecture des deux modes. La preuve effective relève de DS-36.
 
-**Dernière archive examinée** — `dashboard-delivery-system-fix-DS-2-driver-update (3).zip` · `23f02570d9c46063fbcc3f186b408deb02271903` (PR #5).
+**DS-28** — Forfait par tournée selon le profil de véhicule convenu pour cette prestation textile. Chauffeur et rippeur inclus. Le commercial chiffre les tournées prévues. Pour un renfort facturable sur la même tournée, préciser les moyens inclus, le supplément et son approbateur.
 
-**Après le socle** — Vérifier sur la révision locale le parcours « Première connexion » depuis Angular jusqu’à la connexion effective du chauffeur. Relever le premier blocage, en vérifiant notamment les routes REST et le traitement du lien reçu.
+### Cas pilote proposé · Équipage du client A à Paris
 
-### Recette DS-6 à effectuer après le socle
+Éviter d’étendre DS-27 à la totalité du parcours qualité. Préparer la fiche d’exigence dans le modèle de prestation client. Les étapes suivantes sont des scénarios à valider avec les tickets concernés.
 
-[DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est la sous-tâche Spring Boot de DS-6. Lors de la consultation de Jira, DS-11 était à faire et DS-6 en cours. Les [résultats des tests](HISTORY.md) concernent la révision testée le 28 décembre.
+- **DS-27** — Retrouver l’exigence de A à Paris après rechargement. Vérifier qu’elle ne s’applique pas automatiquement à B.
+- **DS-28** — Compter le coût interne de chaque équipage sans supplément de main-d’œuvre. Vérifier qu’un troisième camion est compté une seule fois.
+- **DS-36** — Tester six remises distinctes à GL Femme, une remise groupée au Bon Marché et un refus partiel sans validation des lots refusés.
+- **DS-40** — Détecter l’absence d’un rippeur dans le planning. À l’exécution, distinguer un remplacement valide, un départ incomplet et un départ non contrôlé.
+- **Suivi qualité à cadrer** — Afficher les départs conformes, les écarts et les contrôles manquants par prestation. Relier les réclamations pertinentes à DS-48. Préparer un ticket distinct si aucun ticket ne couvre la mesure. Aucun nouveau ticket créé.
 
-- [ ] Créer une fiche sans envoi automatique et vérifier le refus de connexion avant activation.
-- [ ] Demander le lien depuis Angular et comparer les routes de l’API avec le lien reçu dans Mailpit.
-- [ ] Définir le mot de passe, se connecter puis vérifier le refus du même lien.
-- [ ] Consigner la révision et les résultats des contrôles, y compris les liens expirés ou remplacés.
+### Critères pour terminer DS-27
 
-### DS-6 — Activation à la demande
+- [x] Documenter les deux modes de réception et les réponses tarifaires dans BUSINESS_RULES.md.
+- [ ] Relire les deux configurations après sauvegarde sans dupliquer les points par marque. Tester aussi un point historique sans mode renseigné.
+- [ ] Vérifier sur la branche de travail que le dossier du client conserve les points, adresses, contacts, horaires et contraintes d’accès après rechargement.
+- [ ] Reprendre les cas SQL connus. Le client 29 doit retrouver les points 1 et 2 de la destination 34, le client 30 le point 3 de la destination 39. Vérifier l’absence de données étrangères dans les réponses et le refus d’une association étrangère en création et modification.
+- [ ] Vérifier le cas multimarque et l’absence de marque pour une collecte. Consigner ce qui fonctionne déjà et ce qui demande du développement.
+- [ ] Joindre à Jira une preuve reproductible et la révision testée, puis rapprocher les cinq documents du dépôt avant le commit. Les règles de prix et d’équipage relèvent de DS-28 et DS-40.
 
-Voir le [parcours attendu](BUSINESS_RULES.md) et les [indicateurs du compte](ARCHITECTURE.md).
+### Scénarios de validation proposés
 
-- **Périmètre MVP** — Vérifier l’API, les écrans Angular et le parcours complet avant clôture. Les finitions HTML de 12C peuvent attendre si le lien en texte brut fonctionne.
+| Ticket | Scénario | Résultat attendu |
+|---|---|---|
+| [DS-27](https://ahmed-bejaoui.atlassian.net/browse/DS-27?focusedCommentId=10017) | Deux marques au même point, dont une présente aussi dans un atelier | Retrouver les deux liens après rechargement. Refuser un point d’un autre client. |
+| [DS-28](https://ahmed-bejaoui.atlassian.net/browse/DS-28?focusedCommentId=10022) | Deux tournées du même VL 20 m³ et une tournée PL | Deux forfaits VL et un forfait PL, quel que soit le nombre de marques. |
+| [DS-40](https://ahmed-bejaoui.atlassian.net/browse/DS-40?focusedCommentId=10015) | GL Femme et GL Homme avec deux véhicules simultanés | Pour A, deux chauffeurs et deux rippeurs distincts. Signaler toute affectation incomplète. |
+
+### Limites du travail DS-27
+
+- Confirmer la définition de destination puis tester le filtrage sur les clients 29 et 30, y compris les identifiants imbriqués. Vérifier création et modification avec des points de clients différents. La lecture par client du ZIP utilise `findAll()` et la création recherche une destination par prestation seule.
+- Rattachés au backlog existant, DS-46 couvre la récurrence, DS-40 la répartition sur plusieurs véhicules, DS-45 les ensembles tracteur et semi-remorque, DS-54 les biens clients. DS-50 concerne le comptage par activité. Le pilotage d’un événement sur plusieurs jours reste à cadrer séparément.
+
+### Vue du MVP à présenter après chaque tâche
+
+| Parcours restant | Tickets Jira | Résultat métier à démontrer |
+|---|---|---|
+| Client, prestations, devis et commandes | DS-27 à DS-29 | Reprendre la prestation dans un devis et créer une seule commande après acceptation |
+| Missions, planning et livraison | DS-30 à DS-34, DS-36, DS-37 | Affecter les ressources sans conflit, exécuter la tournée et recueillir la preuve |
+| Véhicules, réparations et stock | DS-12 à DS-26 | Écarter un véhicule immobilisé et tracer les pièces consommées |
+| Contrats et personnel | DS-39 à DS-42 | Vérifier les qualifications, les absences et les contrats avant affectation |
+| Facturation et dépenses | DS-35, DS-38, DS-47 | Facturer une fois et suivre les frais de trajet |
+| Prestations fixes et événements | DS-46 et cadrage événementiel | Distinguer les occurrences récurrentes des interventions datées d’une opération |
+| Stockage client | DS-54 | Retrouver le solde après une restitution partielle, séparément des pièces d’atelier |
+| Réclamations et incidents | DS-48 | Suivre un incident jusqu’à sa résolution |
+
+Revoir ces besoins avec le reste du backlog, dont la démonstration complète DS-59. Les statuts Jira ne mesurent pas la quantité de code existant.
+
+### Travaux reportés
+
+- [ ] **Prochaine séance · ErrorCodes.java** — DUPLICATE_DRIVING_LICENSE_EXCEPTION et DELIVERY_DESTINATION_NOT_VALID utilisent 18001. Examiner les usages numériques, choisir une valeur libre et vérifier l’unicité. Ne pas mêler cette correction Java à DS-27.
+
+- [ ] **DS-11 · Postman multi-rôles** — Décision d’Ahmed du 1er janvier. Conserver le script actuel avec `ROLE_DRIVER`. Revoir un autre jour le paramétrage du rôle attendu par profil lors de la recette ADMIN ou MANAGER. Le test chauffeur fonctionne déjà.
+
+### DS-11 · Acquis et critères encore ouverts
+
+**Jira vérifié le 1er janvier 2027.** [DS-11](https://ahmed-bejaoui.atlassian.net/browse/DS-11) est en revue. [DS-6](https://ahmed-bejaoui.atlassian.net/browse/DS-6) reste en cours. La recette complète reste ouverte.
+
+### Acquis à conserver
+
+- [x] Colonnes `driver.operational_active` et `users.activation_pending` ajoutées manuellement sur la base d’Ahmed. Pour une autre base, voir [ARCHITECTURE.md](ARCHITECTURE.md).
+- [x] Test de création sans demande d’envoi automatique, activation à la demande et maintien du statut opérationnel inactif. Les 17 tests ciblés ont réussi le 31 décembre. Voir [HISTORY.md](HISTORY.md).
+- [x] Copie de référence DS-11 contrôlée le 1er janvier 2027 (`96b2f36`). DriverActivationIT vérifie aussi le maintien de ROLE_DRIVER. Les 17 tests précédents n’ont pas été relancés sur cette copie.
+
+Recette locale du 1er janvier, avant publication de `132a154`, SHA de test non relevé. Refus avant activation (401), email reçu dans Mailpit, activation (204), compte activé confirmé en base, lien réutilisé refusé (400 BAD_TOKEN). Connexion réussie (200), deux jetons reçus et ROLE_DRIVER présent. Les trois contrôles Postman ont réussi.
+
+**Points à surveiller pendant la recette** — Dans `96b2f36`, CanReadOwnMissions autorise ADMIN et MANAGER. MissionSpecification vise `chauffeurVehicleList` alors que MissionVehicle déclare `driverVehicles`. Vérifier le filtrage par chauffeur et les données renvoyées avant d’élargir les droits. Ces constats proviennent de la lecture du code. Aucun résultat HTTP n’a été observé.
+
+**Avant clôture de DS-11** — Rattacher la recette à la révision locale, vérifier les liens expirés et remplacés sans changement de mot de passe et la conservation du statut opérationnel. La correction du doublon est suivie séparément.
+
+**Contrôle manuel MVP** — Vérifier aussi qu’un chauffeur autorisé opérationnellement avant activation conserve cette autorisation après activation. Reporter la conversion en `@ParameterizedTest` après le MVP.
+
+### Angular reporté · DS-10 et socle commun
+
+Conserver [la décision d’architecture](ARCHITECTURE.md). Vérifier les routes publiques d’activation, le fragment du lien reçu dans Mailpit et les autorisations du planning pour `ROLE_DRIVER`. Valider le parcours du navigateur jusqu’au planning avant de clôturer DS-6. Les finitions de l’email peuvent attendre.
+
+- [ ] Définir les couleurs, la typographie et les espacements communs.
+- [ ] Préparer les écrans publics et le cadre connecté avec barre latérale rétractable, menu mobile, profil et notifications.
+- [ ] Vérifier la navigation au clavier et l’affichage sur ordinateur, tablette et mobile. Contrôler les routes protégées et l’absence de débordement horizontal.
 
 ### Suite du lot P0
 
@@ -63,7 +123,7 @@ Ces identifiants sont des suggestions de labels pour éviter les doublons. Aucun
 
 ### Revue globale du 28 décembre — écarts à traiter pour le MVP
 
-| Parcours | Constat dans le ZIP (2) | Résultat à vérifier |
+| Parcours | Constat historique à revalider | Résultat à vérifier |
 |---|---|---|
 | Client, prestation et devis | Les écrans et services existent. Les contrôles de modification utilisent en partie le statut transmis par le client. | Contrôler le statut enregistré et figer les prix acceptés. |
 | Devis → commande | Aucun lien direct identifié entre `Quote` et `Order`. Les écritures de l’en-tête, des lignes et des totaux n’ont pas de transaction globale visible dans les services. | Deux validations concurrentes produisent une seule commande. Une erreur sur une ligne annule toute l’opération. |
@@ -76,7 +136,7 @@ Ces identifiants sont des suggestions de labels pour éviter les doublons. Aucun
 
 **Tests dans l’archive (2) du 28 décembre** — Plusieurs classes Java contiennent des tests commentés. Les trois annotations `@Test` actives repérées concernent le statut du chauffeur à l’affectation. Le bilan local plus récent est consigné sous DS-6.
 
-### Ordre de travail proposé pour le MVP
+### Proposition initiale du 28 décembre · À réévaluer après chaque push
 
 1. **Stabiliser la fiche** avec DS-6 à DS-9. Garder les correctifs de contrat, les droits et les données confidentielles vérifiables séparément.
 2. **Relier les ventes à l’exploitation.** Convertir un devis accepté en commande unique, puis planifier une mission depuis une ligne de commande.
@@ -143,7 +203,7 @@ Ce séquencement est une proposition. Les références ci-dessous ne sont pas de
 1. Lire `project = DS ORDER BY updated DESC` et parcourir toutes les pages. Pour une référence précise, rechercher par exemple `project = DS AND labels = "DRV-004"`. Chercher aussi par résumé, parent et critères, y compris les tickets Done.
 2. Pour un besoin déjà couvert, conserver sa clé et proposer le complément. Si seul un ancien ZIP diverge, comparer les révisions avant toute réouverture.
 3. Choisir un résultat observable par ticket. Pour les nouveaux domaines, proposer un epic distinct. Ne pas rattacher la flotte à DS-1. Vérifier les labels disponibles et les dépendances réelles.
-4. Si une écriture est demandée, relire chaque ticket modifié, enregistrer sa clé, son lien et son statut réels. En cas d’échec, laisser le brouillon en attente. Ne jamais inventer un lien ou une transition.
+4. Avant chaque push, synchroniser automatiquement le suivi du ticket existant et les documents CONTEXT, SPRINT et HISTORY. Relire le statut et les commentaires après toute écriture. Enregistrer la clé, le lien et le résultat. Éviter les doublons et signaler toute synchronisation en attente.
 5. Actualiser ce fichier à chaque séance. Consolider le journal de [HISTORY.md](HISTORY.md) pour garder ce dernier sous 5 000 mots. Remplacer les informations obsolètes et conserver le détail dans Git et Jira. Ne pas y copier de secret, pièce RH ou données personnelles de production.
 
 ### Modèle de ticket à copier
